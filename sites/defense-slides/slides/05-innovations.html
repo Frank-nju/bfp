@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<title>P05 核心创新 · 双类配对信息状态设计与证据三分类</title>
+<title>P05 核心方法 · 用双类配对与动作一致约束教 AI 看清手牌</title>
 <link rel="stylesheet" href="../shared/tokens.css">
 <style>
   .inno-wrap {
@@ -21,11 +21,9 @@
   .inno-card.beige .i-pill { background: var(--brown); }
   .i-pill p { font-size: 19px; font-weight: 800; color: #FFFFFF; }
   .inno-card h2 { font-size: 30px; font-weight: 900; color: var(--ink); margin-bottom: 8px; }
-  .inno-desc { font-size: 27px; line-height: 1.48; color: var(--body); }
+  .inno-desc { font-size: 26px; line-height: 1.48; color: var(--body); }
 
-  .sub-trio {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
-  }
+  .sub-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .tbox {
     background: var(--beige-soft); border: 1.5px solid var(--brown-line); border-radius: 4px;
     padding: 14px 16px; display: flex; flex-direction: column; gap: 5px;
@@ -39,86 +37,86 @@
   <div class="slide-canvas">
     <div class="slide-top">
       <div class="kicker-row meta">
-        <div class="kicker-pill brick"><p>第三部分 方法创新点（一与二）</p></div>
-        <div class="kicker-sub"><p>监督微调（SFT）规范动作 ＋ 结果奖励强化学习（RRL）＋ 散度一致性约束</p></div>
+        <div class="kicker-pill brick"><p>第三部分 核心方法设计（创新一与二）</p></div>
+        <div class="kicker-sub"><p>先用监督微调学规范动作，再用结果奖励强化学习与散度约束练出判断力</p></div>
       </div>
-      <h1 class="slide-title">核心创新：用“条件配对”与“等价约束”教 AI 真正学会看菜吃饭</h1>
-      <p class="slide-lead">区分“真新证据”与“换说法重复转载”，让强化学习学会理智停手而非瞎碰运气。</p>
+      <h1 class="slide-title">怎么教 AI 分清甲和乙？我们打算设计“双类配对”训练</h1>
+      <p class="slide-lead">一边用真差异配对教它辨别新事实与重复转载，一边用等价视图约束稳住行动直觉。</p>
       <div class="h-rule-ink" style="margin-top:4px;"></div>
     </div>
 
     <div class="inno-wrap">
       <div class="inno-card">
         <div>
-          <div class="i-pill meta"><p>创新点 1｜同事件同时点配对</p></div>
-          <h2>条件信息配对训练（真差异对照）</h2>
-          <p class="inno-desc">同事件同时点下仅改变“已掌握背景”，面对同一新文章检验它能否因势利导决策。</p>
+          <div class="i-pill meta"><p>创新一｜条件信息配对</p></div>
+          <h2>同一事件同一时点，只换已知手牌</h2>
+          <p class="inno-desc">把同一篇新报道分别递给两种背景状态，借结果奖励强化学习让它学会因势利导。</p>
         </div>
 
         <svg width="810" height="280" viewBox="0 0 810 280">
           <rect x="4" y="12" width="366" height="114" rx="6" fill="#FAF8F4" stroke="#2B2520" stroke-width="1.6"/>
-          <text x="24" y="56" font-size="24" font-weight="900" fill="#221E1B">已有事实：尚缺核心依据</text>
-          <text x="24" y="96" font-size="21" font-weight="600" fill="#615850">重算基础概率后再评估行动</text>
+          <text x="24" y="56" font-size="24" font-weight="900" fill="#221E1B">手牌甲：尚缺核心批文</text>
+          <text x="24" y="96" font-size="21" font-weight="600" fill="#615850">面对新报道重算把握再行动</text>
 
           <line x1="370" y1="69" x2="430" y2="69" stroke="#BD2A1E" stroke-width="2.5"/>
           <polygon points="428,61 444,69 428,77" fill="#BD2A1E"/>
           <rect x="448" y="12" width="356" height="114" rx="6" fill="#BD2A1E"/>
-          <text x="470" y="56" font-size="24" font-weight="900" fill="#FFFFFF">激励：继续查、读或计算</text>
-          <text x="470" y="96" font-size="21" font-weight="600" fill="#FAF8F4">捕捉真正增量信号提升准度</text>
+          <text x="470" y="56" font-size="24" font-weight="900" fill="#FFFFFF">鼓励：继续查、精读或算账</text>
+          <text x="470" y="96" font-size="21" font-weight="600" fill="#FAF8F4">补齐真正的信息缺口</text>
 
           <rect x="4" y="154" width="366" height="114" rx="6" fill="#EAE4D8" stroke="#2B2520" stroke-width="1.6"/>
-          <text x="24" y="198" font-size="24" font-weight="900" fill="#221E1B">已有事实：已读同源公告</text>
-          <text x="24" y="238" font-size="21" font-weight="600" fill="#3D3630">遭遇多篇同源媒体重复转载</text>
+          <text x="24" y="198" font-size="24" font-weight="900" fill="#221E1B">手牌乙：已读同源公告</text>
+          <text x="24" y="238" font-size="21" font-weight="600" fill="#3D3630">再遇多家媒体重复转载</text>
 
           <line x1="370" y1="211" x2="430" y2="211" stroke="#6E533B" stroke-width="2.5"/>
           <polygon points="428,203 444,211 428,219" fill="#6E533B"/>
           <rect x="448" y="154" width="356" height="114" rx="6" fill="#FFFFFF" stroke="#6E533B" stroke-width="2.2"/>
-          <text x="470" y="198" font-size="24" font-weight="900" fill="#6E533B">激励：果断略过并停手</text>
-          <text x="470" y="238" font-size="21" font-weight="600" fill="#3D3630">节省预算并躲开回音误导</text>
+          <text x="470" y="198" font-size="24" font-weight="900" fill="#6E533B">鼓励：果断略过并收手</text>
+          <text x="470" y="238" font-size="21" font-weight="600" fill="#3D3630">省下预算，避开回音误导</text>
         </svg>
 
         <div class="sub-trio meta">
           <div class="tbox">
-            <p class="tb-k">辨别 A｜转载</p>
-            <p class="tb-v">转同一公告零增量，拦！</p>
+            <p class="tb-k">同源转载</p>
+            <p class="tb-v">复述旧公告零增量，直接拦</p>
           </div>
           <div class="tbox good">
-            <p class="tb-k">辨别 B｜同源新据</p>
-            <p class="tb-v">同机构季度修订，留！</p>
+            <p class="tb-k">同源新修订</p>
+            <p class="tb-v">同一机构发新进展，必须留</p>
           </div>
           <div class="tbox good">
-            <p class="tb-k">辨别 C｜独立估</p>
-            <p class="tb-v">不同路径重估降偏差</p>
+            <p class="tb-k">跨源独立估</p>
+            <p class="tb-v">不同路径交叉核验降偏差</p>
           </div>
         </div>
       </div>
 
       <div class="inno-card beige">
         <div>
-          <div class="i-pill meta"><p>创新点 2｜有限动作一致约束</p></div>
-          <h2>等价视图下稳住决策直觉</h2>
-          <p class="inno-desc">事实、来源与预算不变，仅调换顺序或换写法时，约束有限研究动作保持一致。</p>
+          <div class="i-pill meta"><p>创新二｜等价动作一致约束</p></div>
+          <h2>换种说法或打乱顺序，决策不能乱晃</h2>
+          <p class="inno-desc">事实、来源和预算完全相同，仅改排列顺序或措辞时，用散度约束稳住有限研究动作。</p>
         </div>
 
         <svg width="810" height="280" viewBox="0 0 810 280">
           <rect x="4" y="14" width="300" height="112" rx="6" fill="#FFFFFF" stroke="#2B2520" stroke-width="1.6"/>
           <text x="24" y="58" font-size="24" font-weight="900" fill="#221E1B">等价视图 甲</text>
-          <text x="24" y="98" font-size="21" font-weight="600" fill="#615850">排序 [1 → 2]，标准措辞</text>
+          <text x="24" y="98" font-size="21" font-weight="600" fill="#615850">排序 [1 → 2]，标准表述</text>
 
           <rect x="4" y="152" width="300" height="112" rx="6" fill="#FFFFFF" stroke="#2B2520" stroke-width="1.6"/>
           <text x="24" y="196" font-size="24" font-weight="900" fill="#221E1B">等价视图 乙</text>
-          <text x="24" y="236" font-size="21" font-weight="600" fill="#615850">逆序 [2 → 1]，等义表达</text>
+          <text x="24" y="236" font-size="21" font-weight="600" fill="#615850">逆序 [2 → 1]，同义改写</text>
 
           <path d="M 314 70 L 380 140 L 314 210" fill="none" stroke="#2B2520" stroke-width="2.4"/>
           <rect x="394" y="42" width="412" height="196" rx="6" fill="#FFFFFF" stroke="#BD2A1E" stroke-width="2.2"/>
-          <text x="416" y="92" font-size="24" font-weight="900" fill="#BD2A1E">仅约束有限动作分布一致</text>
+          <text x="416" y="92" font-size="24" font-weight="900" fill="#BD2A1E">只约束有限动作概率分布</text>
           <text x="416" y="136" font-size="21" font-weight="700" fill="#221E1B">动作：检索｜阅读｜算账｜停止</text>
-          <text x="416" y="174" font-size="20" font-weight="600" fill="#615850">不强求自由检索词字字相同</text>
-          <text x="416" y="210" font-size="20" font-weight="700" fill="#6E533B">并检验是否损及新信息敏感度</text>
+          <text x="416" y="174" font-size="20" font-weight="600" fill="#615850">不强求自由生成的搜索词字字相同</text>
+          <text x="416" y="210" font-size="20" font-weight="700" fill="#6E533B">并实测是否削弱对真新信息的灵敏度</text>
         </svg>
 
         <div style="background:#FFFFFF; border:1.5px solid #2B2520; border-radius:4px; padding:18px 22px;">
-          <p style="font-size:27px; line-height:1.46; color:#221E1B;"><strong>可证伪对照：</strong>同设无约束训练与简单去重基线——赢不过简单去重就绝不硬吹！</p>
+          <p style="font-size:26px; line-height:1.46; color:#221E1B;"><strong>诚实对照设计：</strong>专门保留无约束训练与确定性去重规则作基线——赢不过简单规则绝不硬夸。</p>
         </div>
       </div>
     </div>
@@ -126,7 +124,7 @@
     <div class="foot-wrap">
       <div class="h-rule-light"></div>
       <footer class="slide-foot meta">
-        <p>理论支撑：依托《开放域事件预测自适应信息获取综述》（ICLR / ICML / EMNLP 2025–2026）</p>
+        <p>方法口径：严格同步《2027 大学生创新训练项目计划申请书》第 7、9–10 页创新条款</p>
         <p>南京大学数字经济与管理学院</p>
       </footer>
     </div>

@@ -1,13 +1,13 @@
 # MANIFEST · 归档清单
 
-本文件记录本仓库收了什么、没收什么、从哪来、怎么核对。打包日期 2026-12-04，来源为上游 BFP 研究仓库 2026-12-03 20:19 的工作区快照。
+本文件记录本仓库收了什么、没收什么、从哪来、怎么核对。打包日期 2026-12-04，来源为上游 BFP 研究仓库 2026-12-03 20:19 的工作区快照，并叠加 2026-12-04 的「预立项答辩叙事重构变更包」（33 个文件）。
 
 ## 一、总量
 
 | 项 | 值 |
 | --- | --- |
 | 文件数 | 309（含本文件） |
-| 未压缩体积 | 约 36.5 MB |
+| 未压缩体积 | 约 35.7 MB |
 | 最大单文件 | 7.58 MB `sites/defense-slides/design-demos/gallery_单文件可分享版.html` |
 | 文本编码 | 全 UTF-8（无 BOM），`.gitattributes` 统一 LF |
 | 密钥扫描 | 0 命中（`sk-…`、`gh[pousr]_…`、`github_pat_…`、`AKIA…`、私钥头） |
@@ -16,7 +16,7 @@
 
 | 路径 | 文件数 | 体积 | 内容 |
 | --- | --- | --- | --- |
-| `sites/defense-slides/` | 98 | 26.14 MB | 答辩 PPT 工程：pptx、pdf、放映台、12 页源码、导出母稿、渲染图、19 页设计样张、原始材料、构建脚本 |
+| `sites/defense-slides/` | 98 | 25.28 MB | 答辩 PPT 工程：pptx、pdf、放映台、12 页源码、导出母稿、渲染图、19 页设计样张、原始材料、构建脚本 |
 | `research/references/huashu-design/` | 159 | 9.88 MB | 视觉/导出工具链（v3.5.0，MIT）：SKILL.md、17 篇规范、19 个脚本、3 组共 52 种样张、vendor 兜底 JS、LICENSE |
 | `research/*.md` | 43 | 0.45 MB | 42 份 `.zh-CN.md` 研究/设计/实验说明 + `research/README.md` |
 | `research/specs/` | 2 | 0.01 MB | 实验规格说明 |
@@ -26,9 +26,18 @@
 ## 三、终稿指纹（SHA-256）
 
 ```
-D4222214EEE3D63EAB4BF2E99EA0B3B6A6984FAB37F303B2112A0FBB6BA487A3  sites/defense-slides/BFP_2027大创预立项答辩_定稿模板.pptx
-CA843637EB2570C386A00D252B71F7422A2E4E8AB203539E0031D8D1E96B57FA  sites/defense-slides/BFP_2027大创预立项答辩_预览版.pdf
+15F208AB37182D1A6BDFA94683E5FB5EEAC1AD3F3CDCDF527A040539E9DFEFF7  sites/defense-slides/BFP_2027大创预立项答辩_定稿模板.pptx  (1,748,887 B / 12 页 / 13.333×7.5 in)
+D0A954CB251950A2174946E7CC70A3131E4500E207AC7E7C428F1BD005043608  sites/defense-slides/BFP_2027大创预立项答辩_预览版.pdf   (2,371,194 B / 12 页 / 1440×810 pt)
 ```
+
+## 版本历史
+
+| 版本 | 日期 | 内容 |
+| --- | --- | --- |
+| v1 | 2026-12-03 21:39 | 上游离线包快照：11 页主讲 + P12，实验/工程导向叙事，pptx 1,846,415 B、pdf 3,195,978 B |
+| v2 | 2026-12-04 14:35 | **叙事重构变更包**：33 个文件整体覆盖，改为「故事开篇 → 拉回前沿 → 拆解打算 → 首尾呼应」，主讲压缩到约 4 分 36 秒；同步重导 pptx/PDF、重绘 12 张单页渲染与 4 张拼版/还原对照、重写 `research/DACHUANG_PRE_DEFENSE_20261214.zh-CN.md`（12,908 → 14,850 B） |
+
+v2 覆盖清单（路径均未新增或删除，只替换内容）：`sites/defense-slides/` 下 `index.html`、`export-deck.html`、`slides/01…12`、`renders/01…12` 与 4 张验证/拼版图、`BFP_…_定稿模板.pptx`、`BFP_…_预览版.pdf`，以及 `research/DACHUANG_PRE_DEFENSE_20261214.zh-CN.md`。未随包变更的 `shared/tokens.css`、`design-demos/`、`materials/`、`scripts/` 保持原样；已核对 12 页源码引用的 CSS 变量全部仍由 `tokens.css` 定义。
 
 ## 四、未收录内容与原因
 
@@ -67,7 +76,7 @@ CA843637EB2570C386A00D252B71F7422A2E4E8AB203539E0031D8D1E96B57FA  sites/defense-
 3. 按 MIT 要求补入 `research/references/huashu-design/LICENSE`（原包遗漏）；
 4. 新增 `README.md`、`MANIFEST.md`、`.gitignore`、`.gitattributes`。
 
-**所有既有文件的路径与内容未改动**，因此包内相对链接（`index.html` → `slides/`、`renders/`、`gallery.html` → `research/...`）依旧可用。
+**既有文件路径未改动**，因此包内相对链接（`index.html` → `slides/`、`renders/`、`gallery.html` → `research/...`）依旧可用。2026-12-04 的 v2 变更包只替换了 33 个文件的内容，不改变上述结构。
 
 ## 六、复核方式
 
@@ -79,4 +88,4 @@ python tools/verify_package.py
 python sites/defense-slides/scripts/build_ppt_zip.py
 ```
 
-本仓库打包时的自检结果：309 个文件、36.5 MB；16 个含链接的文件 0 断链（`about:blank` 与外部 URL 已跳过）；密钥扫描 0 命中；无超过 50 MB 的单文件。
+v2 覆盖后的自检结果：309 个文件、35.7 MB；19 个含链接的文件（放映台、导出母稿、12 页源码、gallery、README/MANIFEST/口播稿的 Markdown 链接）**0 断链**（`about:blank` 与外部 URL 已跳过）；密钥扫描 0 命中；无超过 50 MB 的单文件。12 页源码引用的 CSS 变量全部由未变更的 `shared/tokens.css` 定义。

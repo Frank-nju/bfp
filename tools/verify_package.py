@@ -35,6 +35,13 @@ SECRET_PATTERNS = {
 }
 TEXT_SUFFIX = {".md", ".html", ".py", ".js", ".mjs", ".css", ".json", ".txt", ".yml", ".yaml", ".example", ".css"}
 
+# Markdown files whose relative links must resolve (research docs may legitimately point at the upstream repo)
+MD_TARGETS = [
+    "README.md",
+    "MANIFEST.md",
+    "research/DACHUANG_PRE_DEFENSE_20261214.zh-CN.md",
+]
+
 
 def norm_join(base: str, ref: str) -> str:
     parts: list[str] = []
@@ -71,7 +78,20 @@ def main() -> int:
             target = norm_join(base, ref)
             if target not in names:
                 broken.append((name, ref))
-    print(f"relative links: {len(targets)} files checked, {len(broken)} broken")
+
+    for name in MD_TARGETS:
+        text = (ROOT / name).read_text(encoding="utf-8", errors="ignore")
+        base = str(Path(name).parent.as_posix())
+        for ref in re.findall(r"\[[^\]]*\]\(([^)\s]+)\)", text):
+            if ref.startswith(SKIP_PREFIX):
+                continue
+            ref = ref.split("#")[0].split("?")[0]
+            if not ref:
+                continue
+            target = norm_join(base, ref)
+            if target not in names:
+                broken.append((name, ref))
+    print(f"relative links: {len(targets) + len(MD_TARGETS)} files checked, {len(broken)} broken")
     for item in broken:
         print("  BROKEN", item)
 

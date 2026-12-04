@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<title>P06 经管特色与防泄漏 · 事前封存审计与独立纸面交易评估</title>
+<title>P06 经管特色 · 防偷看审计与独立纸面交易账本</title>
 <link rel="stylesheet" href="../shared/tokens.css">
 <style>
   .eval-zone {
@@ -26,7 +26,7 @@
     padding: 20px 24px; flex: 1; display: flex; align-items: center;
   }
   .track-card.beige .tr-item { background: var(--white); }
-  .tr-item p { font-size: 27px; line-height: 1.48; color: var(--body); }
+  .tr-item p { font-size: 26px; line-height: 1.48; color: var(--body); }
   .tr-item strong { color: var(--ink); font-weight: 900; }
 </style>
 </head>
@@ -34,11 +34,11 @@
   <div class="slide-canvas">
     <div class="slide-top">
       <div class="kicker-row meta">
-        <div class="kicker-pill brown"><p>第三部分 方法创新点（三）｜数经院特色落地</p></div>
-        <div class="kicker-sub"><p>严防后见偏差，把“概率准确率”与“模拟经济净盈亏”严格解耦评估</p></div>
+        <div class="kicker-pill brown"><p>第三部分 经管特色评估（创新三）</p></div>
+        <div class="kicker-sub"><p>把“绝不偷看答案”与“扣完摩擦能不能赚钱”拆成两条独立防线</p></div>
       </div>
-      <h1 class="slide-title">防偷看与算实利：在“概率准”之外，更要过模拟交易净收益关</h1>
-      <p class="slide-lead">预测评分好看不能直接当回报，防泄漏事前封存与计入摩擦成本的纸面账本缺一不可。</p>
+      <h1 class="slide-title">防偷看与算真账：光考分好看不够，还要过纸面净收益关</h1>
+      <p class="slide-lead">我们打算在 FutureX 与 Polymarket 公开事件上拉起事前封存与纸面账本，把预测准度落回真实成本边界。</p>
       <div class="h-rule-ink" style="margin-top:4px;"></div>
     </div>
 
@@ -46,41 +46,41 @@
       <svg width="1776" height="126" viewBox="0 0 1776 126">
         <polygon points="0,0 418,0 448,63 418,126 0,126" fill="#EAE4D8" stroke="#2B2520" stroke-width="2"/>
         <text x="28" y="50" font-size="25" font-weight="900" fill="#221E1B">① 三级市场信号隔离</text>
-        <text x="28" y="92" font-size="21" font-weight="600" fill="#3D3630">剥离价格混杂影响</text>
+        <text x="28" y="92" font-size="21" font-weight="600" fill="#3D3630">剥离市场价格的提前剧透</text>
 
         <polygon points="438,0 864,0 894,63 864,126 438,126 468,63" fill="#D5C7B4" stroke="#2B2520" stroke-width="2"/>
-        <text x="494" y="50" font-size="25" font-weight="900" fill="#221E1B">② 开奖前加密封存</text>
-        <text x="494" y="92" font-size="21" font-weight="600" fill="#3D3630">记录发布与抓取双时间</text>
+        <text x="494" y="50" font-size="25" font-weight="900" fill="#221E1B">② 开奖前封存快照</text>
+        <text x="494" y="92" font-size="21" font-weight="600" fill="#3D3630">记录发布与抓取双时间戳</text>
 
         <polygon points="884,0 1310,0 1340,63 1310,126 884,126 914,63" fill="#8B6D52" stroke="#2B2520" stroke-width="2"/>
         <text x="940" y="50" font-size="25" font-weight="900" fill="#FFFFFF">③ 轨道一：概率体检</text>
-        <text x="940" y="92" font-size="21" font-weight="600" fill="#FAF8F4">Brier、对数损失与校准度</text>
+        <text x="940" y="92" font-size="21" font-weight="600" fill="#FAF8F4">布莱尔分数、对数损失与校准度</text>
 
         <polygon points="1330,0 1776,0 1776,126 1330,126 1360,63" fill="#BD2A1E" stroke="#2B2520" stroke-width="2"/>
-        <text x="1386" y="50" font-size="25" font-weight="900" fill="#FFFFFF">④ 轨道二：纸面净益</text>
-        <text x="1386" y="92" font-size="21" font-weight="600" fill="#FAF8F4">扣交易滑点与检索费用</text>
+        <text x="1386" y="50" font-size="25" font-weight="900" fill="#FFFFFF">④ 轨道二：纸面算账</text>
+        <text x="1386" y="92" font-size="21" font-weight="600" fill="#FAF8F4">扣完滑点、深度与检索费看净利</text>
       </svg>
 
       <div class="eval-split">
         <div class="track-card">
           <div>
-            <div class="tr-tag meta"><p>左轨：可信度底线（绝不作弊）</p></div>
+            <div class="tr-tag meta"><p>左轨｜可信度底线</p></div>
             <h2>全流程防时间泄漏审计</h2>
           </div>
           <div class="tr-list">
-            <div class="tr-item"><p><strong>三级市场信号隔离：</strong>对照研究与预测“全隔离 / 末步融合 / 全读价格”，剥离信号泄露。</p></div>
-            <div class="tr-item"><p><strong>双时间戳整族统计：</strong>详录发布与抓取时间，开奖前封存快照并按事件家族聚类计算区间。</p></div>
+            <div class="tr-item"><p><strong>三级市场可见性对照：</strong>分别测试全隔离、末步融合市场价与全可见，剥离价格自带的混杂影响。</p></div>
+            <div class="tr-item"><p><strong>双时间戳与整族检验：</strong>每条资料留存发布与抓取时间，开奖前封存快照，事后按事件家族聚类算区间。</p></div>
           </div>
         </div>
 
         <div class="track-card beige">
           <div>
-            <div class="tr-tag meta"><p>右轨：数经价值（纯模拟不碰真钱）</p></div>
-            <h2>独立纸面账本算净回报</h2>
+            <div class="tr-tag meta"><p>右轨｜数经特色（纯纸面不碰真钱）</p></div>
+            <h2>独立纸面账本核算净回报</h2>
           </div>
           <div class="tr-list">
-            <div class="tr-item"><p><strong>引入真实交易摩擦：</strong>纳入固定执行延迟、盘口价差、深度（支持部分成交）与费率。</p></div>
-            <div class="tr-item"><p><strong>算透调研投入产出：</strong>扣除模型推理与检索费用后，检验信息改善转化盈利的边界条件。</p></div>
+            <div class="tr-item"><p><strong>计入真实交易摩擦：</strong>把固定执行延迟、盘口买卖价差、订单簿深度（允许部分成交）与手续费全算进去。</p></div>
+            <div class="tr-item"><p><strong>算清调研投入产出：</strong>再扣除模型推理与搜索接口账单，检验概率改善在什么边界下能变成净盈利。</p></div>
           </div>
         </div>
       </div>
@@ -89,7 +89,7 @@
     <div class="foot-wrap">
       <div class="h-rule-light"></div>
       <footer class="slide-foot meta">
-        <p>合规边界：全程仅基于公开基准开展离线与事前纸面模拟，绝不涉及任何真实资金交易</p>
+        <p>合规边界：全程只在公开基准与历史/事前快照上做纯纸面模拟，绝不涉及任何真实资金交易</p>
         <p>南京大学数字经济与管理学院</p>
       </footer>
     </div>
