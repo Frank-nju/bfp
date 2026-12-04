@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>模板 13（单图母图）· P3 黄金圆环核心机制</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #F8F8F6; color: #111214;
+    font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    position: relative; width: 1920px; height: 1080px;
+    padding: 76px 96px 68px;
+    display: grid; grid-template-columns: 730px 1fr; gap: 72px; align-items: center;
+  }
+  .left {
+    height: 920px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .meta-top { font-size: 22px; font-weight: 700; color: #4A4D52; letter-spacing: 0.04em; }
+  h1 {
+    font-size: 62px; font-weight: 900; line-height: 1.24; color: #111214;
+    margin: 20px 0 28px; text-wrap: balance;
+  }
+  .txt {
+    font-size: 27px; line-height: 1.72; color: #26292E; max-width: 680px;
+  }
+  .txt strong { color: #C43628; font-weight: 900; }
+
+  .cmp {
+    border-top: 3px solid #111214; padding-top: 22px;
+    font-size: 24px; line-height: 1.62; color: #26292E;
+  }
+  .cmp b { display: block; font-size: 23px; color: #111214; margin-bottom: 8px; font-weight: 800; }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="left">
+      <div>
+        <header class="meta-top">核心做法：不花钱重训大模型，靠外挂“黄金圆环”逆向把关</header>
+        <h1>好用的取证管家，是从“值不值”的圆心往外长的</h1>
+        <p class="txt">传统做法总是从最外圈入手：先铺天盖地抓满网页，再叫大模型硬总结。我们彻底倒过来——先在圆心问<strong>现在停手省不省、稳不稳</strong>，只有真正划算才往外看独立官网，最外层的底模只需要老实阅读作答。</p>
+      </div>
+
+      <footer class="cmp">
+        <b>实战效果对照</b>
+        传统“全抓硬塞”面对真实问题多花三成六字数却净胜零场；外挂“黄金圆环管家”只花两步预算，还能无缝接任何国产或海外接口。
+      </footer>
+    </div>
+
+    <svg width="920" height="920" viewBox="0 0 920 920">
+      <defs>
+        <marker id="arr" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+          <path d="M 0,1 L 11,6 L 0,11 Z" fill="#111214"/>
+        </marker>
+      </defs>
+
+      <!-- 最外圈 r=405, cy=430 (顶 y=25, 底 y=835) -->
+      <circle cx="430" cy="430" r="405" fill="#FFFFFF" stroke="#111214" stroke-width="3.5"/>
+      <text x="430" y="114" text-anchor="middle" font-size="30" font-weight="900" fill="#111214">最外层：模型只管读与答</text>
+      <text x="430" y="156" text-anchor="middle" font-size="24" font-weight="500" fill="#4A4D52">零重训直接套短答规范</text>
+
+      <!-- 中间环 r=288, cy=508 (顶 y=220, 底 y=796) -->
+      <circle cx="430" cy="508" r="288" fill="#E7E7E2" stroke="#111214" stroke-width="3.5"/>
+      <text x="430" y="294" text-anchor="middle" font-size="28" font-weight="900" fill="#111214">中间环：两步硬把关</text>
+      <text x="430" y="336" text-anchor="middle" font-size="24" font-weight="500" fill="#2A2D32">验独立官网并锁死未来答案</text>
+
+      <!-- 圆心 r=160, cy=595 -->
+      <circle cx="430" cy="595" r="160" fill="#C43628" stroke="#111214" stroke-width="3.5"/>
+      <text x="430" y="576" text-anchor="middle" font-size="40" font-weight="900" fill="#FFFFFF">算边际账</text>
+      <text x="430" y="624" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">够稳直接停手交卷</text>
+
+      <!-- 右侧由内向外弧形指引箭头 -->
+      <path d="M 610,618 C 736,618 756,410 676,248" fill="none" stroke="#111214" stroke-width="3.5" marker-end="url(#arr)"/>
+
+      <!-- 移到圆外底部，彻底绝不碰黑边 -->
+      <text x="430" y="884" text-anchor="middle" font-size="24" font-weight="800" fill="#111214">先决定停不停，才决定查不查（由内向外推演）</text>
+    </svg>
+  </div>
+</body>
+</html>

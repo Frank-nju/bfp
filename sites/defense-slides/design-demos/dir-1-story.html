@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>方向 1 核心反转页 · 瑞士撞色大字报与强网格</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #FFFFFF; color: #121417;
+    font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .layout {
+    width: 1920px; height: 1080px;
+    display: grid; grid-template-columns: 730px 1fr;
+  }
+
+  /* 左侧深海青蓝：三段人话故事 */
+  .left-dossier {
+    background: #132D54; color: #FFFFFF;
+    padding: 52px 54px 52px 64px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .dossier-head {
+    font-size: 20px; font-weight: 700; color: #FF9489;
+    border-bottom: 2px solid rgba(255,255,255,0.24); padding-bottom: 16px;
+  }
+  .beat {
+    padding: 20px 0 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+  }
+  .beat:last-child { border-bottom: 0; padding-bottom: 0; }
+  .flag {
+    display: inline-block; padding: 4px 14px; margin-bottom: 10px;
+    font-size: 18px; font-weight: 800; background: #B82B20; color: #FFFFFF;
+  }
+  .flag.blue { background: #2D67A8; }
+  .beat h2 {
+    font-size: 28px; font-weight: 800; color: #FFFFFF; margin-bottom: 10px; line-height: 1.3;
+  }
+  .beat p {
+    font-size: 24px; line-height: 1.54; color: #E4ECF5; font-weight: 400;
+  }
+
+  /* 右侧纯白：断言标题 + 无裁切高精确条形图 + 12月9日落点 */
+  .right-evidence {
+    padding: 50px 68px 48px 64px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .head-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 20px; color: #4A505A; font-weight: 600;
+  }
+  h1 {
+    font-size: 48px; font-weight: 900; line-height: 1.24; color: #121417;
+    padding: 16px 0 22px; border-bottom: 3px solid #121417;
+    letter-spacing: -0.015em; text-wrap: balance;
+  }
+  .chart-wrap { padding-top: 8px; }
+  .chart-title { font-size: 26px; font-weight: 800; color: #132D54; margin-bottom: 10px; }
+
+  .case-strip {
+    background: #F3F5F8; border-top: 3px solid #132D54;
+    padding: 22px 26px;
+    display: grid; grid-template-columns: 1fr 270px; gap: 28px; align-items: center;
+  }
+  .case-strip p { font-size: 24px; line-height: 1.48; color: #1B212A; }
+  .dec9 {
+    background: #B82B20; color: #FFFFFF; padding: 18px 20px; text-align: center;
+  }
+  .dec9 b { display: block; font-size: 38px; font-weight: 900; line-height: 1.1; white-space: nowrap; }
+  .dec9 span { display: block; font-size: 18px; margin-top: 6px; color: #FFFFFF; font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="layout">
+    <div class="left-dossier">
+      <header class="dossier-head">12 月 3 日真实接口闭环复盘</header>
+
+      <div class="beat">
+        <span class="flag">踩出坑一</span>
+        <h2>盲抓同源第二卡，多烧钱没赢</h2>
+        <p>直测 40 道已开标真题：强塞第二份同源消息后多花 36.2% 字数，答对反从 30.0% 降到 27.5%，净胜零场。</p>
+      </div>
+
+      <div class="beat">
+        <span class="flag">踩出坑二</span>
+        <h2>不锁短答模板时，材料多反而写乱</h2>
+        <p>在 19 题无固定模板原题上，一塞多材料就啰嗦写偏，格式合格率跌到仅 42.1%（8/19），一半废掉。</p>
+      </div>
+
+      <div class="beat">
+        <span class="flag blue">连夜破局</span>
+        <h2>升级两家独立官网交叉核验规矩</h2>
+        <p>严格核对独立机构来源与开奖前安全时刻，立即封存 26 道真未来题，12 月 9 日自动验收交卷。</p>
+      </div>
+    </div>
+
+    <div class="right-evidence">
+      <div>
+        <header class="head-meta">
+          <span>官方轻量非思考接口真实账单实测对比</span>
+          <span>未经人工筛选修饰</span>
+        </header>
+        <h1>真题不给面子：盲抓二手同源消息白烧钱，连夜立下“两家官网交叉把关”新规矩</h1>
+      </div>
+
+      <div class="chart-wrap">
+        <div class="chart-title">对照组与盲加材料表现直方图</div>
+        <svg width="1058" height="440" viewBox="0 0 1058 440">
+          <!-- 实验一 -->
+          <text x="0" y="28" font-size="22" font-weight="800" fill="#121417">一、40 题已开标真题准确率对比</text>
+          <line x1="0" y1="42" x2="1058" y2="42" stroke="#D3D6DC" stroke-width="2"/>
+
+          <text x="0" y="88" font-size="22" font-weight="600" fill="#2A2E34">只读第一份核心线索</text>
+          <rect x="276" y="62" width="270" height="36" fill="#132D54"/>
+          <text x="564" y="88" font-size="22" font-weight="800" fill="#132D54">30.0%（12 / 40 题）</text>
+
+          <text x="0" y="144" font-size="22" font-weight="600" fill="#2A2E34">硬加同源第二份消息</text>
+          <rect x="276" y="118" width="248" height="36" fill="#C43225"/>
+          <text x="542" y="144" font-size="22" font-weight="800" fill="#C43225">27.5%（多花 36.2% 字数）</text>
+
+          <!-- 实验二 -->
+          <text x="0" y="220" font-size="22" font-weight="800" fill="#121417">二、19 题无模板原题按规交卷合格率</text>
+          <line x1="0" y1="234" x2="1058" y2="234" stroke="#D3D6DC" stroke-width="2"/>
+
+          <text x="0" y="280" font-size="22" font-weight="600" fill="#2A2E34">克制直答不加材料</text>
+          <rect x="276" y="254" width="380" height="36" fill="#132D54"/>
+          <text x="674" y="280" font-size="22" font-weight="800" fill="#132D54">57.9%（11 / 19 题）</text>
+
+          <text x="0" y="336" font-size="22" font-weight="600" fill="#2A2E34">固定硬加第一份卡</text>
+          <rect x="276" y="310" width="311" height="36" fill="#636B78"/>
+          <text x="605" y="336" font-size="22" font-weight="700" fill="#32373F">47.4%（9 / 19 题）</text>
+
+          <text x="0" y="392" font-size="22" font-weight="600" fill="#2A2E34">放开老规则二步多读</text>
+          <rect x="276" y="366" width="276" height="36" fill="#C43225"/>
+          <text x="570" y="392" font-size="22" font-weight="800" fill="#C43225">42.1%（8 / 19 题合规）</text>
+
+          <!-- 比例参考底线 -->
+          <line x1="276" y1="422" x2="930" y2="422" stroke="#121417" stroke-width="2"/>
+          <text x="276" y="439" font-size="17" font-weight="600" fill="#4A505A">0%</text>
+          <text x="603" y="439" font-size="17" font-weight="600" fill="#4A505A" text-anchor="middle">50%</text>
+          <text x="930" y="439" font-size="17" font-weight="600" fill="#4A505A" text-anchor="end">100%</text>
+        </svg>
+      </div>
+
+      <div class="case-strip">
+        <p><strong>今晚实战正在检验：</strong>英国流感单看医院监测判不破高点，接入另一家独立社区诊所周报后已果断改判；诺如病毒则拒读宽泛公报省下预算。</p>
+        <div class="dec9">
+          <b>12 月 9 日</b>
+          <span>26 题真未来自动开奖</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

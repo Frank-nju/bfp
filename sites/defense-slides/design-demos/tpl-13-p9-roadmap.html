@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>模板 13（单图母图）· P8-9 账本与明年四月路线</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #F8F8F6; color: #111214;
+    font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    position: relative; width: 1920px; height: 1080px;
+    padding: 76px 96px 68px;
+    display: grid; grid-template-columns: 730px 1fr; gap: 68px; align-items: center;
+  }
+  .left {
+    height: 920px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .meta-top { font-size: 22px; font-weight: 700; color: #4A4D52; letter-spacing: 0.04em; }
+  h1 {
+    font-size: 56px; font-weight: 900; line-height: 1.24; color: #111214;
+    margin: 20px 0 26px; text-wrap: balance;
+  }
+  .txt {
+    font-size: 26px; line-height: 1.7; color: #26292E; max-width: 680px;
+  }
+  .txt strong { color: #C43628; font-weight: 900; }
+
+  .cmp {
+    border-top: 3px solid #111214; padding-top: 22px;
+    font-size: 24px; line-height: 1.62; color: #26292E;
+  }
+  .cmp b { display: block; font-size: 23px; color: #111214; margin-bottom: 8px; font-weight: 800; }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="left">
+      <div>
+        <header class="meta-top">真实花费与全周期计划：冲刺明春四月中期</header>
+        <h1>413 次真实调用仅花 1 毛 8，把正式经费花在思考大对照上</h1>
+        <p class="txt">我们在官方轻量非思考接口跑完 540 条预测、413 次真实物理请求，账户余额仅从 37.93 降到 37.75 元，<strong>真实扣费只有 0.18 元</strong>。工程框架极省钱，未来申报经费用在真正烧钱的地方：明年长思考模型大消融（35%）、全年自动抓数服务器（25%）、文献交流（25%）与物料印制（15%）。</p>
+      </div>
+
+      <footer class="cmp">
+        <b>近期硬时间节点</b>
+        12 月 9 日 26 题真未来自动结算并写进定稿｜12 月 11 日上传系统｜明年 1 月评估主会投稿｜4 月中期决定最终立项等级与经费。
+      </footer>
+    </div>
+
+    <svg width="920" height="900" viewBox="0 0 920 900">
+      <rect x="20" y="60" width="880" height="720" fill="#FFFFFF" stroke="#111214" stroke-width="3.5"/>
+      <text x="58" y="120" font-size="30" font-weight="900" fill="#111214">第四步：2027 年 5–11 月结题冲刺</text>
+      <text x="58" y="164" font-size="24" font-weight="500" fill="#4A4D52">交出工作论文、开源成本工具与软著</text>
+
+      <rect x="65" y="220" width="790" height="560" fill="#E7E7E2" stroke="#111214" stroke-width="3.5"/>
+      <text x="104" y="280" font-size="30" font-weight="900" fill="#111214">第三步：2027 年 4 月中期大考</text>
+      <text x="104" y="324" font-size="24" font-weight="500" fill="#2A2D32">交付 40+ 题多模型思考版与基础版大对照</text>
+
+      <rect x="110" y="380" width="700" height="400" fill="#FFFFFF" stroke="#111214" stroke-width="3.5"/>
+      <text x="148" y="440" font-size="30" font-weight="900" fill="#C43628">第二步：本月 12 月 9 日自动验收</text>
+      <text x="148" y="484" font-size="24" font-weight="500" fill="#2A2D32">26 题真未来提前开奖，第一时间写进定稿</text>
+
+      <rect x="155" y="540" width="610" height="240" fill="#C43628" stroke="#111214" stroke-width="3.5"/>
+      <text x="460" y="628" text-anchor="middle" font-size="56" font-weight="900" fill="#FFFFFF">0.18 元实扣底座</text>
+      <text x="460" y="684" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">今天已跑通防偷看系统与 413 次真实调用</text>
+      <text x="460" y="732" text-anchor="middle" font-size="24" font-weight="600" fill="#FFFFFF">模型 35%｜云 25%｜学术 25%｜印制 15%</text>
+
+      <text x="460" y="846" text-anchor="middle" font-size="24" font-weight="800" fill="#111214">底座极度省钱，每一笔正式经费都花在刀刃验证上</text>
+    </svg>
+  </div>
+</body>
+</html>

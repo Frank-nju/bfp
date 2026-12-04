@@ -1,0 +1,14 @@
+{
+  "name": "bfp-futurex",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Bounded, auditable FutureX forecasting with domestic model APIs",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:cordis": "node --test runtime/cordis/test/*.test.mjs",
+    "bfp": "node src/cli.mjs",
+    "bfp:cordis": "node runtime/cordis/cli.mjs"
+  }
+}

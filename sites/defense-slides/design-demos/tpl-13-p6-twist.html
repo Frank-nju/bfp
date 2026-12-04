@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>模板 13（单图母图）· P6-7 四象限排雷与破局</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #F8F8F6; color: #111214;
+    font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    position: relative; width: 1920px; height: 1080px;
+    padding: 76px 96px 68px;
+    display: grid; grid-template-columns: 730px 1fr; gap: 68px; align-items: center;
+  }
+  .left {
+    height: 920px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .meta-top { font-size: 22px; font-weight: 700; color: #4A4D52; letter-spacing: 0.06em; }
+  h1 {
+    font-size: 56px; font-weight: 900; line-height: 1.24; color: #111214;
+    margin: 20px 0 26px; text-wrap: balance;
+  }
+  .txt {
+    font-size: 26px; line-height: 1.68; color: #26292E; max-width: 680px;
+  }
+  .txt strong { color: #C43628; font-weight: 900; }
+
+  .cmp {
+    border-top: 3px solid #111214; padding-top: 22px;
+    font-size: 24px; line-height: 1.6; color: #26292E;
+  }
+  .cmp b { display: block; font-size: 23px; color: #111214; margin-bottom: 8px; font-weight: 800; }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="left">
+      <div>
+        <header class="meta-top">12 月 3 日最新实战：40 题真题排雷逼出跨机构破局</header>
+        <h1>真题自己打自己的脸，逼出“两家官网交叉把关”</h1>
+        <p class="txt">接通官方轻量接口直测 40 道已开标真题，<strong>塞同源第二卡多花 36.2% 字数却净胜零场</strong>（30.0% 跌到 27.5%）；换成 19 道无模板原题后多读格式合格率跌到仅 <strong>42.1%（8/19 题）</strong>。当晚立下死规矩：必须两家独立官网加安全时间锁才准看。</p>
+      </div>
+
+      <footer class="cmp">
+        <b>今晚正在实战 · 12 月 9 日出真分</b>
+        26 题真未来已赛前锁死：英国流感借医院加社区全科周报已当场改判会破新高，诺如病毒遇宽泛公报果断拒读省钱。
+      </footer>
+    </div>
+
+    <!-- 右侧单图母图：Bauhaus 2×2 四象限决断矩阵 -->
+    <svg width="920" height="900" viewBox="0 0 920 900">
+      <!-- 坐标外轴与象限框 -->
+      <!-- 左下：同源冗余死区（40题踩坑）；左上：无模板格式崩坏；右下：拒读省钱；右上（朱红唯一绿灯！）：26题双官网破局 -->
+      <rect x="90" y="90" width="385" height="340" fill="#E7E7E2" stroke="#111214" stroke-width="3"/>
+      <rect x="475" y="90" width="385" height="340" fill="#C43628" stroke="#111214" stroke-width="3.5"/>
+      <rect x="90" y="430" width="385" height="340" fill="#FFFFFF" stroke="#111214" stroke-width="3"/>
+      <rect x="475" y="430" width="385" height="340" fill="#FFFFFF" stroke="#111214" stroke-width="3"/>
+
+      <!-- 轴向标题 -->
+      <text x="475" y="48" text-anchor="middle" font-size="24" font-weight="900" fill="#111214">纵轴：作答格式规范与信息净价值 ↑</text>
+      <text x="475" y="828" text-anchor="middle" font-size="24" font-weight="900" fill="#111214">横轴：第二份资料是不是互不从属的独立官网 →</text>
+
+      <!-- 左上象限 -->
+      <text x="282" y="218" text-anchor="middle" font-size="28" font-weight="900" fill="#111214">仅单源克制直答</text>
+      <text x="282" y="264" text-anchor="middle" font-size="24" font-weight="700" fill="#3A3D42">30.0%（12/40）</text>
+      <text x="282" y="304" text-anchor="middle" font-size="22" font-weight="500" fill="#4A4D52">原题合格 11 / 19 题</text>
+      <text x="282" y="342" text-anchor="middle" font-size="20" font-weight="600" fill="#4A4D52">稳当但缺交叉证据</text>
+
+      <!-- 右上朱红高亮唯一黄金落区 -->
+      <text x="668" y="198" text-anchor="middle" font-size="34" font-weight="900" fill="#FFFFFF">两家官网交叉破局</text>
+      <text x="668" y="252" text-anchor="middle" font-size="28" font-weight="800" fill="#FFFFFF">已锁死 26 题真未来</text>
+      <text x="668" y="298" text-anchor="middle" font-size="22" font-weight="600" fill="#FFFFFF">英国流感靠社区周报改判</text>
+      <text x="668" y="346" text-anchor="middle" font-size="24" font-weight="900" fill="#FFFFFF">12 月 9 日自动验收</text>
+
+      <!-- 左下踩坑死区 -->
+      <text x="282" y="556" text-anchor="middle" font-size="28" font-weight="900" fill="#C43628">盲塞同源废话死区</text>
+      <text x="282" y="602" text-anchor="middle" font-size="24" font-weight="700" fill="#111214">40 题降到 27.5%</text>
+      <text x="282" y="642" text-anchor="middle" font-size="22" font-weight="500" fill="#2A2D32">多花 +36.2% 字数零净胜</text>
+      <text x="282" y="680" text-anchor="middle" font-size="22" font-weight="600" fill="#C43628">原题仅 8 / 19 题合格</text>
+
+      <!-- 右下象限 -->
+      <text x="668" y="556" text-anchor="middle" font-size="28" font-weight="900" fill="#111214">虽独立但泛噪声</text>
+      <text x="668" y="604" text-anchor="middle" font-size="24" font-weight="700" fill="#111214">果断拒读停手</text>
+      <text x="668" y="648" text-anchor="middle" font-size="22" font-weight="500" fill="#3A3D42">诺如病毒遇泛欧宽泛公报</text>
+      <text x="668" y="688" text-anchor="middle" font-size="22" font-weight="600" fill="#4A4D52">一分钱都不多浪费</text>
+    </svg>
+  </div>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>方向 3 核心机制 · 南大书院双字体手卷</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #F6F4F9; color: #1B181E;
+    font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    width: 1920px; height: 1080px;
+    display: grid; grid-template-rows: 174px 1fr 78px;
+  }
+  .top {
+    padding: 44px 80px 0;
+    border-bottom: 1px solid #CFC6DA;
+  }
+  .kicker { font-size: 20px; font-weight: 700; color: #66266B; margin-bottom: 10px; }
+  h1 {
+    font-family: "Noto Serif SC", "Georgia", serif;
+    font-size: 48px; font-weight: 900; line-height: 1.24; color: #1B181E;
+    text-wrap: balance;
+  }
+
+  .body-zone {
+    padding: 36px 80px 24px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+
+  .notes-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 52px;
+    border-top: 1px solid #CFC6DA; padding-top: 20px;
+  }
+  .note h2 {
+    font-family: "Noto Serif SC", serif;
+    font-size: 26px; font-weight: 800; color: #66266B; margin-bottom: 8px;
+  }
+  .note p { font-size: 24px; line-height: 1.5; color: #2D2933; }
+
+  .mini-ruler {
+    display: grid; grid-template-columns: 1fr 1fr 1fr 1.45fr 1fr;
+    border-top: 1px solid #CFC6DA;
+  }
+  .rseg {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 600; color: #4A4552;
+    background: #EFEBF4; border-right: 1px solid #D3CCDC;
+  }
+  .rseg.cur { background: #66266B; color: #FFFFFF; font-weight: 800; font-size: 20px; }
+  .rseg.next { background: #2D2634; color: #EFEBF4; border-right: 0; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="top">
+      <header class="kicker meta">方法论设计：不动昂贵底模，外部配一位懂边际成本的取证管家</header>
+      <h1>把“该不该继续查”拆成两步轻量决断，再用三道铁门堵死噪声与作弊</h1>
+    </div>
+
+    <div class="body-zone">
+      <svg width="1760" height="540" viewBox="0 0 1760 540">
+        <!-- 左起：第 1 份线索 -->
+        <rect x="0" y="160" width="330" height="210" fill="#FFFFFF" stroke="#66266B" stroke-width="2"/>
+        <text x="26" y="210" font-size="20" font-weight="700" fill="#66266B">第一步：基础起手式</text>
+        <text x="26" y="256" font-size="28" font-weight="900" fill="#1B181E">仅读第一份线索</text>
+        <text x="26" y="302" font-size="22" font-weight="500" fill="#3C3644">底层模型只专注理解作答</text>
+        <text x="26" y="338" font-size="22" font-weight="500" fill="#3C3644">先给初始概率与把握度</text>
+
+        <line x1="330" y1="265" x2="408" y2="265" stroke="#66266B" stroke-width="3"/>
+        <polygon points="408,255 430,265 408,275" fill="#66266B"/>
+
+        <!-- 中央：南大紫决策核心 -->
+        <rect x="434" y="115" width="400" height="300" fill="#66266B"/>
+        <text x="466" y="166" font-size="22" font-weight="700" fill="#EAD7EE">外部轻量化“取证管家”</text>
+        <text x="466" y="218" font-size="30" font-weight="900" fill="#FFFFFF">值不值得看第二份？</text>
+        <line x1="466" y1="242" x2="800" y2="242" stroke="#9B5AA1" stroke-width="1.5"/>
+        <text x="466" y="284" font-size="23" font-weight="600" fill="#F8F4FA">第一门：初始把握够不够稳</text>
+        <text x="466" y="324" font-size="23" font-weight="600" fill="#F8F4FA">第二门：第二源是不是独立官网</text>
+        <text x="466" y="364" font-size="23" font-weight="600" fill="#F8F4FA">第三门：是否卡在开奖前安全窗</text>
+
+        <!-- 分叉 1：停手 -->
+        <path d="M 834,190 L 930,190 L 930,104 L 998,104" fill="none" stroke="#C23B2B" stroke-width="3.5"/>
+        <polygon points="998,94 1020,104 998,114" fill="#C23B2B"/>
+        <rect x="1024" y="24" width="736" height="172" fill="#FFFFFF" stroke="#C23B2B" stroke-width="2"/>
+        <rect x="1024" y="24" width="12" height="172" fill="#C23B2B"/>
+        <text x="1064" y="76" font-size="26" font-weight="900" fill="#C23B2B">情况 A：算清划不来，当场停手交卷</text>
+        <text x="1064" y="122" font-size="24" font-weight="500" fill="#1B181E">把握已足或候选材料同源啰嗦时直接止损，省阅读且避误导</text>
+        <text x="1064" y="164" font-size="20" font-weight="600" fill="#4E4A56">例如：诺如病毒题遇泛欧宽泛公报，管家果断拒读零浪费</text>
+
+        <!-- 分叉 2：跨机构加读 -->
+        <path d="M 834,340 L 930,340 L 930,426 L 998,426" fill="none" stroke="#66266B" stroke-width="3.5"/>
+        <polygon points="998,416 1020,426 998,436" fill="#66266B"/>
+        <rect x="1024" y="336" width="736" height="182" fill="#FFFFFF" stroke="#66266B" stroke-width="2"/>
+        <rect x="1024" y="336" width="12" height="182" fill="#66266B"/>
+        <text x="1064" y="388" font-size="26" font-weight="900" fill="#66266B">情况 B：核验“两家互不从属官网”，放行复核</text>
+        <text x="1064" y="434" font-size="24" font-weight="500" fill="#1B181E">仅放行一手独立信息并锁定短答规范，确保多看真能纠偏</text>
+        <text x="1064" y="476" font-size="20" font-weight="600" fill="#4E4A56">例如：英国流感题接入社区医师独立周报后当场翻盘修正判断</text>
+      </svg>
+
+      <div class="notes-row">
+        <div class="note">
+          <h2>不重训，省下高昂算力</h2>
+          <p>无需改造模型权重，单靠轻量化外挂管家，普通接口也能按预算精打细算。</p>
+        </div>
+        <div class="note">
+          <h2>物理锁死，绝不偷看未来</h2>
+          <p>赛前封存预测并做哈希校验，事件真正落地之前代码层面完全禁止读取答案列。</p>
+        </div>
+        <div class="note">
+          <h2>把经济学账本搬进决策</h2>
+          <p>不再假定越多信息越好，让每次查询都必须拿边际收益说话，错题当即刹车。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mini-ruler">
+      <div class="rseg">一、立意破题</div>
+      <div class="rseg">二、181 周末验证</div>
+      <div class="rseg">三、40 真题排雷</div>
+      <div class="rseg cur">当前：26 题真未来待出分</div>
+      <div class="rseg next">五、明春四月中期</div>
+    </div>
+  </div>
+</body>
+</html>

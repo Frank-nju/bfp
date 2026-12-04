@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>面向开放域事件预测的智能体自适应信息获取与决策优化研究 · 预立项答辩</title>
+<script>
+  window.DECK_MANIFEST = [
+    { file: "slides/01-cover.html", label: "P01 封面：研究全貌与团队核心定位", thumb: "renders/01-cover.png", time: "0:00–0:20", note: "各位老师好，我是数经院 25 级李知非，代表邱新聖、高铭、陈曦及导师黄海涛副教授汇报《面向开放域事件预测的智能体自适应信息获取与决策优化研究》，探讨如何教会 AI 在有限预算下算清已知、理智取证。" },
+    { file: "slides/02-context.html", label: "P02 导言：什么是预测智能及与数经关系", thumb: "renders/02-context.png", time: "0:20–0:52", note: "先说两个前提。第一，什么是预测智能体？不同于靠背书答常识，它要在企业并购或宏观政策未定案前主动搜资料、算把握、报出校准概率。第二，为什么与数字经济相关？因为每次搜索都耗算力与资金，转载像市场噪声，准度更要扣掉滑点与调用费——这正是经典信息搜寻经济学问题。" },
+    { file: "slides/03-problem.html", label: "P03 痛点：同报 70% 的不同命运", thumb: "renders/03-problem.png", time: "0:52–1:15", note: "看一个误区：并购中甲乙都报 70% 成功率，可甲看过批文、乙凭经验猜。再来批文转载时，甲多看既白烧钱又易偏，乙却急需补全。现有做法正是缺少“已知状态”控制，分不清同源转载与真新事实。" },
+    { file: "slides/04-framework.html", label: "P04 构想：三层解耦研究闭环", thumb: "renders/04-framework.png", time: "1:15–1:38", note: "为此我们搭起「上游研究策略 — 固定下游预测器 — 双轨评估」闭环。以已知状态、规则和预算为圆心，让 7B 到 8B 开源策略决定搜、读、算还是停；固定下游预测器只更新概率，改进归因才清清爽爽。" },
+    { file: "slides/05-innovations.html", label: "P05 创新一二：双类配对与证据识别", thumb: "renders/05-innovations.png", time: "1:38–2:02", note: "方法核心是双配对强化学习：一做「条件信息配对」，同事件同时点只改背景，学会区分转载、同源修订与独立估测；二做「等价动作一致」，调换顺序时稳住研究动作，并保留简单去重做诚实对比。" },
+    { file: "slides/06-economic-eval.html", label: "P06 创新三：防偷看与纸面经济账本", thumb: "renders/06-economic-eval.png", time: "2:02–2:24", note: "评估结合数经院特色画两条线：一用三级市场可见性隔离与开奖前封存杜绝泄露；二建纯离线纸面交易账本——不碰真钱，在回放里扣掉延迟、价差、深度和调用费，检验何时能净盈利。" },
+    { file: "slides/07-foundation.html", label: "P07 基础：预印本、综述与最小闭环", thumb: "renders/07-foundation.png", time: "2:24–2:44", note: "团队基础扎实：我在健雄早训完成检索停止配对并提交 arXiv 预印本；团队精读 21 篇顶会写完综述并明确缺口；轻量防泄漏快照与最小闭环也已先行试跑。" },
+    { file: "slides/08-roadmap.html", label: "P08 计划：2026.11 至 2027.10 蓝图", thumb: "renders/08-roadmap.png", time: "2:44–3:06", note: "一年按四季推进：今冬定规范跑通小闭环；明春 2 到 4 月扩至 50 到 100 个事件家族做消融，迎接 4 月中期大考；夏季拓全题型与跨模迁移；秋季清算前瞻与纸面盈利、高质结题。" },
+    { file: "slides/09-outcomes.html", label: "P09 成果与展望：五项产出及应用前景", thumb: "renders/09-outcomes.png", time: "3:06–3:26", note: "预期交五项成果：防漏配对样本集、开源原型代码、系统消融报告、顶会或期刊手稿及纸面经济评估报告。长期将服务并购研判与宏观追踪，打造低成本理性决策 AI。" },
+    { file: "slides/10-team-budget.html", label: "P10 团队与经费：四人梯队与预算思路", thumb: "renders/10-team-budget.png", time: "3:26–3:48", note: "分工清晰互补：邱新聖攻算法、高铭做归因、陈曦搭防漏与账本工程、我统筹执笔，黄老师把关。经费主打 7B 到 8B 训练算力、抓数节点与学术交流，并用 LoRA 与缓存复用控本。" },
+    { file: "slides/11-closing.html", label: "P11 总结致谢：先问值不值再决定查不查", thumb: "renders/11-closing.png", time: "3:48–4:02", note: "最后一句总结：先问值不值得查，再做明智预测人。谢谢各位评委老师，欢迎指正提问！" },
+    { file: "slides/12-appendix.html", label: "P12 备查卡：专家 2-5 分钟追问速查", thumb: "renders/12-appendix.png", time: "Q&A 备查", note: "（仅在评委老师追问创新边界、开源模型对数概率与算力可行性、防泄露细节或纸面模拟合规性时切到本页支撑作答）" }
+  ];
+  window.DECK_WIDTH = 1920;
+  window.DECK_HEIGHT = 1080;
+  window.GALLERY_CARD_W = 300;
+  window.GALLERY_DRIFT_SECONDS = 80;
+  window.DECK_OVERVIEW = 'grid';
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; font-family: "Noto Sans SC", -apple-system, "PingFang SC", sans-serif; background: #0a0a0a; }
+
+  .overview { position: fixed; inset: 0; }
+  body[data-mode="present"] .overview { display: none; }
+  body[data-mode="present"] .start-btn { display: none; }
+  body[data-mode="overview"] #present-ui { display: none; }
+  body[data-ov="grid"]    #ov-gallery { display: none; }
+  body[data-ov="gallery"] #ov-grid    { display: none; }
+  body[data-ov="gallery"][data-mode="overview"] { background: #0a0805; }
+  body[data-ov="grid"][data-mode="overview"]    { background: #F3EFE7; }
+
+  #ov-grid { display: flex; justify-content: center; perspective: 2200px; perspective-origin: 50% 42%;
+    background: radial-gradient(120% 90% at 50% 0%, #FAF8F4, #EAE4D8 82%); }
+  body[data-grid="fit"]    #ov-grid { overflow: hidden;   align-items: center; }
+  body[data-grid="scroll"] #ov-grid { overflow-y: auto; overflow-x: hidden; align-items: flex-start; padding: 74px 0 110px; }
+  body[data-grid="fit"]    .wall-wrap { transform: translateY(-2vh); }
+  .wall { display: grid; gap: 20px; transform-origin: center center; margin: 0 auto; }
+  #ov-grid .card {
+    position: relative; aspect-ratio: 16/9; border-radius: 6px; overflow: hidden; background: #fff; cursor: pointer;
+    border: 1.5px solid #2B2520;
+    box-shadow: 0 14px 28px rgba(43,37,32,0.12);
+    transition: transform .24s cubic-bezier(.2,.7,.2,1), box-shadow .24s;
+  }
+  #ov-grid .card:hover {
+    transform: scale(1.16);
+    box-shadow: 0 36px 72px rgba(43,37,32,0.22); z-index: 20;
+  }
+
+  #ov-gallery { overflow: hidden; perspective: 2200px; perspective-origin: 50% 42%;
+    background: radial-gradient(130% 120% at 50% 38%, #101622, #070a10 82%); }
+  .stage3d { --rx: 18; --rz: 9; position: absolute; inset: 0; transform-style: preserve-3d; transform: scale(1.22) rotateX(18deg) rotateZ(-9deg); transform-origin: center center; }
+  .breathe { position: absolute; inset: 0; animation: breathe 26s ease-in-out infinite; transform-origin: center center; transform-style: preserve-3d; }
+  .drift-layer { position: absolute; top: 0; left: 0; will-change: transform; animation: drift var(--driftSec, 80s) linear infinite; transform-style: preserve-3d; }
+  #ov-gallery:hover .drift-layer { animation-play-state: paused; }
+  .gallery { display: grid; }
+  #ov-gallery .card {
+    position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 8px; overflow: hidden; background: #fff; cursor: pointer;
+    box-shadow: 0 14px 30px rgba(0,0,0,0.42);
+    transition: transform .34s cubic-bezier(.2,.7,.2,1), box-shadow .34s; transform-style: preserve-3d;
+  }
+  #ov-gallery .card:hover {
+    transform: translateZ(60px) rotateX(calc(var(--rx,18)*-1deg)) rotateZ(calc(var(--rz,9)*1deg)) scale(1.06); z-index: 30;
+  }
+  .vignette { position: fixed; inset: 0; pointer-events: none; z-index: 20; box-shadow: inset 0 0 240px 70px rgba(8,10,16,0.62); }
+  @keyframes drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(calc(var(--dx)*-1), calc(var(--dy)*-1), 0); } }
+  @keyframes breathe { 0%,100% { transform: scale(1.0); } 50% { transform: scale(1.045); } }
+
+  .card .thumb { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; transform-origin: top left; pointer-events: none; }
+  .card .thumb iframe { width: 1920px; height: 1080px; border: 0; display: block; background: #fff; pointer-events: none; }
+  .card .thumb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+  .card .num { position: absolute; bottom: 8px; left: 8px; background: rgba(189,42,30,0.92); color: #fff; font-size: 12px; font-weight: 700; line-height: 1; padding: 5px 9px; border-radius: 4px; font-variant-numeric: tabular-nums; z-index: 3; pointer-events: none; max-width: 92%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .overview-title { position: fixed; top: 24px; left: 0; right: 0; text-align: center; font-size: 15px; font-weight: 700; letter-spacing: 0.14em; color: #6E533B; z-index: 40; pointer-events: none; }
+  .start-btn { position: fixed; bottom: 26px; right: 26px; border: 1.5px solid #2B2520; padding: 13px 26px; border-radius: 999px; font-size: 16px; font-weight: 800; font-family: inherit; cursor: pointer; z-index: 200; background: #BD2A1E; color: #fff; box-shadow: 0 8px 24px rgba(189,42,30,0.24); }
+  .start-btn:hover { background: #A12318; }
+
+  /* 演示台与 4:40 配速助手 */
+  #stage { position: fixed; top: 50%; left: 50%; transform-origin: top left; will-change: transform; background: #FAF8F4; box-shadow: 0 10px 60px rgba(43,37,32,0.32); }
+  #stage iframe { width: 100%; height: 100%; border: 0; display: block; background: #FAF8F4; }
+
+  .hud-pill {
+    position: fixed; bottom: 18px; right: 20px; z-index: 120;
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(20,22,26,0.82); color: #fff; padding: 6px 14px; border-radius: 999px;
+    font-size: 13px; font-variant-numeric: tabular-nums; backdrop-filter: blur(6px);
+  }
+  .hud-pill button {
+    background: transparent; border: 1px solid rgba(255,255,255,0.35); color: #fff;
+    border-radius: 999px; padding: 2px 10px; font-size: 12px; cursor: pointer; font-family: inherit;
+  }
+  .hud-pill button:hover { background: rgba(255,255,255,0.18); }
+  .timer-warn { color: #F2C94C; font-weight: 800; }
+
+  .overview-btn {
+    position: fixed; top: 18px; left: 20px; z-index: 120;
+    background: rgba(20,22,26,0.72); color: #fff; border: 0; padding: 7px 14px; border-radius: 999px;
+    font-size: 13px; font-family: inherit; cursor: pointer; opacity: 0.72;
+  }
+  .overview-btn:hover { opacity: 1; }
+
+  .notes-drawer {
+    position: fixed; left: 20px; bottom: 60px; max-width: 780px; z-index: 130;
+    background: rgba(20,22,26,0.94); color: #F4F6FA; border: 2px solid #F2C94C;
+    border-radius: 10px; padding: 16px 20px; font-size: 16px; line-height: 1.6;
+    display: none; box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+  }
+  .notes-drawer.open { display: block; }
+  .notes-drawer b { color: #F2C94C; display: block; margin-bottom: 4px; font-size: 14px; }
+
+  .nav-zone { position: fixed; top: 0; bottom: 0; width: 12%; cursor: pointer; z-index: 50; }
+  .nav-zone.left { left: 0; } .nav-zone.right { right: 0; }
+  .nav-hint { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 999px; background: rgba(20,22,26,0.28); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; opacity: 0; transition: opacity .2s; }
+  .nav-zone.left .nav-hint { left: 18px; } .nav-zone.right .nav-hint { right: 18px; }
+  .nav-zone:hover .nav-hint { opacity: 1; }
+
+  @media print {
+    @page { size: 1920px 1080px; margin: 0; }
+    html, body { background: #fff; overflow: visible; height: auto; }
+    body[data-mode] .overview { display: none !important; }
+    #stage { position: static; transform: none !important; box-shadow: none; }
+    .hud-pill, .nav-zone, .overview-btn, .start-btn, .notes-drawer { display: none !important; }
+    .print-stack { display: block !important; }
+    .print-stack iframe { width: 1920px; height: 1080px; page-break-after: always; display: block; border: 0; }
+  }
+</style>
+</head>
+<body data-mode="overview">
+
+<div id="ov-grid" class="overview">
+  <div class="overview-title">BFP 2027 大创预立项答辩｜点击任意一页进入全屏演练（键盘 ←/→ 翻页 · T 计时 · N 口播词）</div>
+  <div class="wall-wrap"><div class="wall" id="wall"></div></div>
+</div>
+
+<div id="ov-gallery" class="overview">
+  <div class="stage3d"><div class="breathe"><div class="drift-layer" id="driftLayer"><div class="gallery" id="gallery"></div></div></div></div>
+  <div class="vignette"></div>
+  <div class="overview-title" style="color:#E8EFFC;">2027 大创预立项答辩画廊 · 点击任意卡片开始</div>
+</div>
+
+<button class="start-btn" id="startBtn">▶ 从第 1 页开始演示</button>
+
+<div id="present-ui">
+  <div id="stage"><iframe id="frame" src="about:blank"></iframe></div>
+  <button class="overview-btn" id="overviewBtn">⊞ 概览墙 (ESC)</button>
+  <div class="nav-zone left"  id="navL"><div class="nav-hint">‹</div></div>
+  <div class="nav-zone right" id="navR"><div class="nav-hint">›</div></div>
+
+  <div class="notes-drawer" id="notesDrawer">
+    <b id="notesTime">0:00</b>
+    <span id="notesBody"></span>
+  </div>
+
+  <div class="hud-pill">
+    <span id="counter">1 / 11</span>
+    <span id="timerText" class="timer-warn">04:40</span>
+    <button id="timerToggle" title="快捷键 T">开始计时</button>
+    <button id="timerReset">重置</button>
+    <button id="notesToggle" title="快捷键 N">口播词</button>
+  </div>
+</div>
+
+<div class="print-stack" id="printStack" style="display:none;"></div>
+
+<script>
+(function () {
+  const W = window.DECK_WIDTH || 1920;
+  const H = window.DECK_HEIGHT || 1080;
+  const deck = window.DECK_MANIFEST || [];
+  const CARD_W = window.GALLERY_CARD_W || 300;
+  const DRIFT_SEC = window.GALLERY_DRIFT_SECONDS || 80;
+  const stage = document.getElementById('stage');
+  const frame = document.getElementById('frame');
+  const counter = document.getElementById('counter');
+  const printStack = document.getElementById('printStack');
+  const wall = document.getElementById('wall');
+  const gallery = document.getElementById('gallery');
+  const driftLayer = document.getElementById('driftLayer');
+  const notesDrawer = document.getElementById('notesDrawer');
+  const notesTime = document.getElementById('notesTime');
+  const notesBody = document.getElementById('notesBody');
+  const timerText = document.getElementById('timerText');
+  const timerToggle = document.getElementById('timerToggle');
+  const storageKey = 'bfp-fused-deck-idx';
+  let current = 0;
+
+  stage.style.width = W + 'px'; stage.style.height = H + 'px';
+  driftLayer.style.setProperty('--driftSec', DRIFT_SEC + 's');
+
+  const qp = new URLSearchParams(location.search).get('ov');
+  const OVERVIEW = qp || window.DECK_OVERVIEW || 'grid';
+  document.body.setAttribute('data-ov', OVERVIEW === 'gallery' ? 'gallery' : 'grid');
+
+  function setMode(mode) {
+    document.body.setAttribute('data-mode', mode);
+    if (mode === 'present') { fit(); show(current); }
+    else { requestAnimationFrame(buildOverview); }
+  }
+
+  function makeCard(idx, useScale, useImg) {
+    const card = document.createElement('div');
+    card.className = 'card'; card.dataset.idx = idx;
+    const item = deck[idx];
+    if (useImg && item.thumb) {
+      const im = document.createElement('img');
+      im.className = 'thumb-img'; im.src = item.thumb; im.decoding = 'async';
+      card.appendChild(im);
+    } else {
+      const thumb = document.createElement('div');
+      thumb.className = 'thumb';
+      if (useScale != null) thumb.style.transform = 'scale(' + useScale + ')';
+      const ifr = document.createElement('iframe');
+      ifr.src = item.file; ifr.setAttribute('scrolling', 'no');
+      thumb.appendChild(ifr); card.appendChild(thumb);
+    }
+    const num = document.createElement('div');
+    num.className = 'num';
+    num.textContent = item.label || ('P' + (idx + 1));
+    card.appendChild(num);
+    card.addEventListener('click', () => { current = idx; setMode('present'); });
+    return card;
+  }
+
+  function buildOverview() {
+    if (document.body.getAttribute('data-mode') !== 'overview') return;
+    if (OVERVIEW === 'gallery') buildGallery(); else buildGrid();
+  }
+
+  const GRID_PAD = 74;
+  function buildGrid() {
+    const n = deck.length; if (!n) return;
+    wall.innerHTML = '';
+    for (let i = 0; i < n; i++) wall.appendChild(makeCard(i, null, false));
+    layoutWall();
+  }
+  function layoutWall() {
+    const n = deck.length; if (!n) return;
+    const vw = innerWidth, vh = innerHeight, gap = 24;
+    const availW = vw * 0.88;
+    const cols = Math.min(4, Math.max(3, Math.ceil(Math.sqrt(n * 1.4))));
+    const rows = Math.ceil(n / cols);
+    const cardW = Math.min(340, (availW - (cols - 1) * gap) / cols);
+    const cardH = cardW * 9 / 16;
+    const baseW = cols * cardW + (cols - 1) * gap;
+    const wallH = rows * cardH + (rows - 1) * gap;
+    wall.style.gridTemplateColumns = 'repeat(' + cols + ', 1fr)';
+    wall.style.gap = gap + 'px';
+    wall.style.width = baseW + 'px';
+    if (wallH <= vh * 0.80) {
+      document.body.setAttribute('data-grid', 'fit');
+      const tilt = 'rotateX(10deg) rotateZ(-6deg)';
+      wall.style.transformOrigin = 'center center';
+      wall.style.transform = tilt;
+      const r = wall.getBoundingClientRect();
+      let s = Math.min(vw * 0.90 / r.width, vh * 0.78 / r.height);
+      s = Math.max(0.6, Math.min(s, 1.45));
+      wall.style.transform = 'scale(' + s + ') ' + tilt;
+    } else {
+      document.body.setAttribute('data-grid', 'scroll');
+      wall.style.transform = 'rotateX(10deg) rotateZ(-5deg)';
+      updateScrollOrigin();
+    }
+    wall.querySelectorAll('.card .thumb').forEach(t => { const c = t.parentElement; if (c.clientWidth) t.style.transform = 'scale(' + (c.clientWidth / W) + ')'; });
+  }
+  function updateScrollOrigin() {
+    if (document.body.getAttribute('data-grid') !== 'scroll') return;
+    const ovg = document.getElementById('ov-grid');
+    wall.style.transformOrigin = '50% ' + (ovg.scrollTop + window.innerHeight / 2 - GRID_PAD) + 'px';
+  }
+
+  function buildGallery() {
+    const n = deck.length; if (!n) return;
+    const vw = innerWidth, vh = innerHeight, gap = 18;
+    const cardW = CARD_W, cardH = cardW * 9 / 16;
+    const cellW = cardW + gap, cellH = cardH + gap;
+    const visCols = Math.ceil(vw / cellW), visRows = Math.ceil(vh / cellH);
+    const tileCols = visCols + 1, tileRows = Math.max(visRows + 1, Math.ceil(n / tileCols));
+    const cols = tileCols * 2, rows = tileRows * 2;
+    driftLayer.style.setProperty('--dx', (tileCols * cellW) + 'px');
+    driftLayer.style.setProperty('--dy', (tileRows * cellH) + 'px');
+    gallery.style.gridTemplateColumns = 'repeat(' + cols + ', ' + cardW + 'px)';
+    gallery.style.gridAutoRows = cardH + 'px'; gallery.style.gap = gap + 'px';
+    gallery.innerHTML = '';
+    const scale = cardW / W;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) gallery.appendChild(makeCard(((r % tileRows) * tileCols + (c % tileCols)) % n, scale, true));
+  }
+
+  function fit() {
+    const s = Math.min(innerWidth / W, innerHeight / H);
+    stage.style.transform = 'translate(' + ((innerWidth - W * s) / 2) + 'px, ' + ((innerHeight - H * s) / 2) + 'px) scale(' + s + ')';
+    stage.style.top = '0'; stage.style.left = '0';
+  }
+  function show(idx) {
+    if (idx < 0 || idx >= deck.length) return;
+    current = idx;
+    if (frame.getAttribute('src') !== deck[idx].file) frame.src = deck[idx].file;
+    counter.textContent = (idx + 1) + ' / ' + deck.length + ' · ' + (deck[idx].label || '');
+    notesTime.textContent = (deck[idx].time || '') + ' ｜ ' + (deck[idx].label || '');
+    notesBody.textContent = deck[idx].note || '';
+    try { localStorage.setItem(storageKey, String(idx)); } catch (_) {}
+    if (location.hash !== '#' + (idx + 1)) history.replaceState(null, '', '#' + (idx + 1));
+  }
+  function next() { show(Math.min(current + 1, deck.length - 1)); }
+  function prev() { show(Math.max(current - 1, 0)); }
+
+  // 4:40 配速计时器
+  let remain = 280, timerId = null;
+  function fmt(sec) {
+    const s = Math.max(0, sec);
+    const m = Math.floor(s / 60), r = s % 60;
+    return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+  }
+  function tickTimer() {
+    if (remain > 0) { remain--; timerText.textContent = fmt(remain); }
+    else { clearInterval(timerId); timerId = null; timerToggle.textContent = '已到 4:40'; }
+  }
+  function toggleTimer() {
+    if (timerId) { clearInterval(timerId); timerId = null; timerToggle.textContent = '继续计时'; }
+    else { timerId = setInterval(tickTimer, 1000); timerToggle.textContent = '暂停'; }
+  }
+  function resetTimer() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    remain = 280; timerText.textContent = fmt(remain); timerToggle.textContent = '开始计时';
+  }
+
+  timerToggle.addEventListener('click', toggleTimer);
+  document.getElementById('timerReset').addEventListener('click', resetTimer);
+  document.getElementById('notesToggle').addEventListener('click', () => notesDrawer.classList.toggle('open'));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'Escape') { if (document.body.getAttribute('data-mode') === 'present') { e.preventDefault(); setMode('overview'); } return; }
+    if (e.key === 'p' || e.key === 'P') { window.print(); return; }
+    if (document.body.getAttribute('data-mode') !== 'present') return;
+    if (e.key === 't' || e.key === 'T') { toggleTimer(); return; }
+    if (e.key === 'n' || e.key === 'N') { notesDrawer.classList.toggle('open'); return; }
+    switch (e.key) {
+      case 'ArrowRight': case ' ': case 'PageDown': e.preventDefault(); next(); break;
+      case 'ArrowLeft': case 'PageUp': e.preventDefault(); prev(); break;
+      case 'Home': e.preventDefault(); show(0); break;
+      case 'End': e.preventDefault(); show(deck.length - 1); break;
+      default: if (e.key >= '1' && e.key <= '9') { const i = parseInt(e.key, 10) - 1; if (i < deck.length) { e.preventDefault(); show(i); } }
+    }
+  });
+  document.getElementById('navL').addEventListener('click', prev);
+  document.getElementById('navR').addEventListener('click', next);
+  document.getElementById('startBtn').addEventListener('click', () => { current = 0; setMode('present'); });
+  document.getElementById('overviewBtn').addEventListener('click', () => setMode('overview'));
+  let rT;
+  window.addEventListener('resize', () => { fit(); clearTimeout(rT); rT = setTimeout(buildOverview, 140); });
+  document.getElementById('ov-grid').addEventListener('scroll', updateScrollOrigin, { passive: true });
+  window.addEventListener('hashchange', () => { const m = location.hash.match(/^#(\d+)$/); if (m) { current = Math.min(parseInt(m[1], 10) - 1, deck.length - 1); setMode('present'); } });
+
+  const hashMatch = location.hash.match(/^#(\d+)$/);
+  if (hashMatch) current = Math.min(parseInt(hashMatch[1], 10) - 1, deck.length - 1);
+  else { try { const v = parseInt(localStorage.getItem(storageKey), 10); if (!isNaN(v) && v >= 0 && v < deck.length) current = v; } catch (_) {} }
+
+  fit(); show(current);
+  if (hashMatch) setMode('present'); else { setMode('overview'); buildOverview(); }
+  window.addEventListener('blur', () => { setTimeout(() => window.focus(), 100); });
+  window.addEventListener('beforeprint', () => { printStack.innerHTML = ''; deck.forEach(item => { const f = document.createElement('iframe'); f.src = item.file; printStack.appendChild(f); }); printStack.style.display = 'block'; stage.style.display = 'none'; });
+  window.addEventListener('afterprint', () => { printStack.innerHTML = ''; printStack.style.display = 'none'; stage.style.display = ''; });
+})();
+</script>
+</body>
+</html>

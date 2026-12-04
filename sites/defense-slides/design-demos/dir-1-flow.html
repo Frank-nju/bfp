@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>方向 1 核心机制 · 瑞士撞色大字报与强网格</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #FFFFFF; color: #121417;
+    font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    width: 1920px; height: 1080px;
+    display: grid; grid-template-rows: 224px 1fr 226px;
+  }
+
+  /* 顶部全幅普鲁士深青断言横幅 */
+  .top-banner {
+    background: #132D54; color: #FFFFFF;
+    padding: 40px 72px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .meta-head { font-size: 20px; font-weight: 700; color: #FF9489; }
+  h1 {
+    font-size: 50px; font-weight: 900; line-height: 1.24; color: #FFFFFF;
+    text-wrap: balance;
+  }
+
+  /* 中部全宽取证止损流程 SVG 图 */
+  .diagram-zone {
+    padding: 30px 72px 20px;
+    display: flex; align-items: center; justify-content: center;
+    border-bottom: 2px solid #121417;
+  }
+
+  /* 底部三根硬线支柱 */
+  .pillars {
+    padding: 28px 72px 42px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 52px;
+  }
+  .pil { border-left: 4px solid #132D54; padding-left: 24px; }
+  .pil.red { border-left-color: #B82B20; }
+  .pil h2 { font-size: 26px; font-weight: 800; color: #121417; margin-bottom: 10px; }
+  .pil p { font-size: 24px; line-height: 1.5; color: #2B3038; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="top-banner">
+      <header class="meta-head">核心机制：不花重金改写大模型，只在外层配一个会算账的“取证管家”</header>
+      <h1>稳住底模老实看材料作答，所有“查不查、停不停”由外部管家两步拍板</h1>
+    </div>
+
+    <div class="diagram-zone">
+      <svg width="1776" height="540" viewBox="0 0 1776 540">
+        <!-- 步骤 1：起点 -->
+        <rect x="0" y="160" width="320" height="190" fill="#F3F5F8" stroke="#121417" stroke-width="2.5"/>
+        <rect x="0" y="160" width="320" height="44" fill="#121417"/>
+        <text x="20" y="190" font-size="20" font-weight="800" fill="#FFFFFF">第一步：先看基本面</text>
+        <text x="20" y="246" font-size="24" font-weight="800" fill="#121417">只读第一份核心线索</text>
+        <text x="20" y="286" font-size="22" font-weight="500" fill="#323740">先立初始判断与把握度</text>
+        <text x="20" y="322" font-size="20" font-weight="600" fill="#132D54">省钱基线，零多余废话</text>
+
+        <!-- 连接箭头 1 -> 2 -->
+        <line x1="320" y1="255" x2="395" y2="255" stroke="#121417" stroke-width="3.5"/>
+        <polygon points="395,244 418,255 395,266" fill="#121417"/>
+
+        <!-- 步骤 2：管家判断门 -->
+        <rect x="422" y="130" width="370" height="250" fill="#132D54"/>
+        <text x="452" y="178" font-size="22" font-weight="800" fill="#FF9489">外部轻量化“取证管家”</text>
+        <text x="452" y="226" font-size="28" font-weight="900" fill="#FFFFFF">先算下一份划不划算</text>
+        <line x1="452" y1="250" x2="760" y2="250" stroke="#4D6E9E" stroke-width="1.5"/>
+        <text x="452" y="288" font-size="22" font-weight="500" fill="#E6EEF7">算清三道关卡才准多看：</text>
+        <text x="452" y="324" font-size="22" font-weight="600" fill="#FFFFFF">1. 把握已够稳？ 2. 花费超限？</text>
+        <text x="452" y="358" font-size="22" font-weight="600" fill="#FFFFFF">3. 新线索真能纠偏而非噪声？</text>
+
+        <!-- 分支上路：果断停手 -->
+        <path d="M 792,200 L 890,200 L 890,104 L 960,104" fill="none" stroke="#B82B20" stroke-width="4"/>
+        <polygon points="960,93 984,104 960,115" fill="#B82B20"/>
+        <rect x="988" y="24" width="788" height="162" fill="#FFF4F2" stroke="#B82B20" stroke-width="2.5"/>
+        <rect x="988" y="24" width="176" height="162" fill="#B82B20"/>
+        <text x="1076" y="102" text-anchor="middle" font-size="26" font-weight="900" fill="#FFFFFF">分支一</text>
+        <text x="1076" y="138" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF">果断停手</text>
+        <text x="1194" y="76" font-size="26" font-weight="900" fill="#B82B20">够稳或材料偏吵时直接止损交卷</text>
+        <text x="1194" y="118" font-size="24" font-weight="500" fill="#121417">立即停读省下预算，挡住滞后消息把对改错</text>
+        <text x="1194" y="156" font-size="21" font-weight="700" fill="#4A505A">少看 15.19% 资料，七成六拦下的真会误导</text>
+
+        <!-- 分支下路：跨官网交叉核验才放行 -->
+        <path d="M 792,315 L 890,315 L 890,414 L 960,414" fill="none" stroke="#132D54" stroke-width="4"/>
+        <polygon points="960,403 984,414 960,425" fill="#132D54"/>
+        <rect x="988" y="330" width="788" height="170" fill="#F3F5F8" stroke="#132D54" stroke-width="2.5"/>
+        <rect x="988" y="330" width="176" height="170" fill="#132D54"/>
+        <text x="1076" y="408" text-anchor="middle" font-size="26" font-weight="900" fill="#FFFFFF">分支二</text>
+        <text x="1076" y="446" text-anchor="middle" font-size="22" font-weight="700" fill="#FF9489">放行复核</text>
+        <text x="1194" y="382" font-size="26" font-weight="900" fill="#132D54">验明“两家独立官网 + 发生前安全锁”</text>
+        <text x="1194" y="426" font-size="24" font-weight="500" fill="#121417">必须来自互不从属的官方发布源且早于开奖</text>
+        <text x="1194" y="466" font-size="20" font-weight="700" fill="#4A505A">杜绝二手转发拼凑，从代码底层物理隔绝未来标准答案</text>
+      </svg>
+    </div>
+
+    <div class="pillars">
+      <div class="pil">
+        <h2>底座零重训、换模型就能用</h2>
+        <p>大语言模型只管阅读和填空作答，不需要昂贵显卡微调，任何国产或海外接口都能直接插上。</p>
+      </div>
+      <div class="pil red">
+        <h2>新版铁律：来源必须真独立</h2>
+        <p>针对昨天 40 题教训升级规矩：同网站重复消息一律挡掉，只有另一家官方一手信息才准加读。</p>
+      </div>
+      <div class="pil">
+        <h2>全链路时间戳死锁防作弊</h2>
+        <p>所有题目先做哈希封存、事件落地后才准对账计分，彻底封死偷看未来结果的事后诸葛亮。</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

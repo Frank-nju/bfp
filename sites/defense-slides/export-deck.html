@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>BFP · 2027 大创预立项答辩（11 页导出母稿）</title>
+<style>
+/* Warm Academic Linework System (Larger Projection Typography + Lower Density + Balanced Box Fill) */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --paper: #FAF8F4;
+  --white: #FFFFFF;
+  --beige: #EAE4D8;
+  --beige-soft: #F3EFE7;
+  --brown: #6E533B;
+  --brown-line: #B59F89;
+  --brick: #BD2A1E;
+  --brick-soft: #F9EAE8;
+  --ink: #221E1B;
+  --body: #3D3630;
+  --muted: #615850;
+  --line: #2B2520;
+  --hairline: #D8CFC2;
+}
+
+html, body { margin: 0; padding: 0;
+  width: 1920px; overflow-x: hidden;
+  background: var(--paper); color: var(--ink);
+  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.slide-canvas {
+  position: relative; width: 1920px; height: 1080px;
+  background: var(--paper);
+  padding: 44px 72px 36px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+
+/* 顶部统一学术页眉：放大字号提升教室可读性 */
+.slide-top { display: flex; flex-direction: column; gap: 10px; }
+.kicker-row { display: flex; align-items: center; gap: 16px; }
+.kicker-pill {
+  background: var(--beige); border: 1.5px solid var(--line);
+  padding: 5px 15px; border-radius: 999px; width: fit-content;
+}
+.kicker-pill p { font-size: 20px; font-weight: 800; color: var(--ink); }
+.kicker-pill.brick { background: var(--brick); border-color: var(--brick); }
+.kicker-pill.brick p { color: #FFFFFF; }
+.kicker-pill.brown { background: var(--brown); border-color: var(--brown); }
+.kicker-pill.brown p { color: #FFFFFF; }
+.kicker-sub p { font-size: 21px; font-weight: 700; color: var(--muted); }
+
+h1.slide-title {
+  font-size: 50px; font-weight: 900; line-height: 1.18;
+  color: var(--ink); letter-spacing: -0.015em;
+}
+.slide-lead { font-size: 27px; line-height: 1.46; color: var(--body); font-weight: 500; }
+
+/* 显式实心分隔线，保证 PPTX 原生图形高保真 */
+.h-rule-ink { width: 100%; height: 2px; background: var(--line); }
+.h-rule-warm { width: 100%; height: 1.5px; background: var(--brown-line); }
+.h-rule-light { width: 100%; height: 1px; background: var(--hairline); }
+
+.foot-wrap { display: flex; flex-direction: column; gap: 8px; }
+.slide-foot { display: flex; justify-content: space-between; align-items: center; }
+.slide-foot p { font-size: 19px; font-weight: 600; color: var(--muted); }
+
+section.slide { width: 1920px; height: 1080px; overflow: hidden; page-break-after: always; position: relative; }
+
+#s01 .cover-canvas { width: 1920px; height: 1080px; background: var(--paper);
+    padding: 58px 76px 52px;
+    display: grid; grid-template-columns: 860px 1fr; gap: 48px; align-items: stretch; }
+#s01 .left-pane { height: 100%; display: flex; flex-direction: column; justify-content: space-between;
+    padding: 8px 0; }
+#s01 .uni-pill { width: fit-content; padding: 7px 18px; border-radius: 999px;
+    background: var(--beige); border: 1.5px solid var(--line);
+    margin-bottom: 30px; }
+#s01 .uni-pill p { font-size: 21px; font-weight: 800; color: var(--ink); }
+#s01 h1.cover-h1 { font-size: 56px; font-weight: 900; line-height: 1.24; color: var(--ink);
+    letter-spacing: -0.02em; margin-bottom: 28px; }
+#s01 .cover-lead { font-size: 30px; line-height: 1.58; color: var(--body); font-weight: 500; }
+#s01 .cover-lead strong { color: var(--brick); font-weight: 900; }
+#s01 .team-card { display: flex; flex-direction: column; gap: 18px; }
+#s01 .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 32px; }
+#s01 .tg-item { display: flex; flex-direction: column; gap: 4px; }
+#s01 .tg-k { font-size: 20px; font-weight: 800; color: var(--brown); }
+#s01 .tg-v { font-size: 26px; font-weight: 800; color: var(--ink); }
+#s01 .ring-pane { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#s02 .intro-grid { flex: 1; display: grid; grid-template-columns: 790px 1fr; gap: 36px;
+    padding: 10px 0; align-items: stretch; }
+#s02 .obj-box { background: var(--beige-soft); border: 1.5px solid var(--line); border-radius: 6px;
+    padding: 24px 28px; display: flex; flex-direction: column; justify-content: space-between; }
+#s02 .sec-tag { width: fit-content; padding: 4px 14px; border-radius: 4px; background: var(--brown);
+    margin-bottom: 8px; }
+#s02 .sec-tag.brick { background: var(--brick); }
+#s02 .sec-tag p { font-size: 20px; font-weight: 800; color: #FFFFFF; }
+#s02 .obj-box h2 { font-size: 31px; font-weight: 900; color: var(--ink); margin-bottom: 4px; }
+#s02 .obj-sub { font-size: 23px; line-height: 1.42; color: var(--body); }
+#s02 .scene-foot { background: var(--white); border: 1.5px solid var(--brown-line); border-radius: 4px;
+    padding: 18px 22px; }
+#s02 .scene-foot p { font-size: 27px; line-height: 1.45; color: var(--ink); }
+#s02 .scene-foot strong { color: var(--brick); }
+#s02 .de-col { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+#s02 .de-header h2 { font-size: 31px; font-weight: 900; color: var(--ink); }
+#s02 .de-card { background: var(--white); border: 1.5px solid var(--line); border-radius: 6px;
+    padding: 20px 26px; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+#s02 .de-card.beige { background: var(--beige-soft); }
+#s02 .de-top { display: flex; align-items: center; gap: 14px; }
+#s02 .epill { width: fit-content; padding: 4px 12px; border-radius: 4px; background: var(--brick); flex-shrink: 0; }
+#s02 .de-card.beige .epill { background: var(--brown); }
+#s02 .epill p { font-size: 19px; font-weight: 800; color: #FFFFFF; }
+#s02 .de-card h3 { font-size: 28px; font-weight: 900; color: var(--ink); }
+#s02 .de-card p.etxt { font-size: 27px; line-height: 1.46; color: var(--body); }
+#s03 .prob-grid { flex: 1; display: grid; grid-template-columns: 1fr 780px; gap: 40px;
+    padding: 12px 0; align-items: stretch; }
+#s03 .pain-list { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+#s03 .pain-item { background: var(--white); border: 1.5px solid var(--line); border-radius: 6px;
+    padding: 24px 28px; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+#s03 .pain-item.beige { background: var(--beige-soft); }
+#s03 .pain-head { display: flex; align-items: center; gap: 12px; }
+#s03 .ptag { padding: 4px 12px; border-radius: 4px; background: var(--brick); flex-shrink: 0; }
+#s03 .pain-item.beige .ptag { background: var(--brown); }
+#s03 .ptag p { font-size: 19px; font-weight: 800; color: #FFFFFF; }
+#s03 .pain-item h2 { font-size: 28px; font-weight: 900; color: var(--ink); }
+#s03 .pain-item p.ptxt { font-size: 27px; line-height: 1.48; color: var(--body); }
+#s03 .story-box { background: var(--beige-soft); border: 1.5px solid var(--line); border-radius: 6px;
+    padding: 24px 28px; display: flex; flex-direction: column; justify-content: space-between; }
+#s03 .sb-title { font-size: 29px; font-weight: 900; color: var(--ink); margin-bottom: 4px; }
+#s03 .sb-sub { font-size: 22px; line-height: 1.42; color: var(--brown); font-weight: 700; }
+#s03 .sb-note { background: var(--white); border: 1.5px solid var(--brown-line); border-radius: 4px;
+    padding: 18px 22px; }
+#s03 .sb-note p { font-size: 27px; line-height: 1.46; color: var(--ink); }
+#s03 .sb-note strong { color: var(--brick); }
+#s04 .core-grid { flex: 1; display: grid; grid-template-columns: 790px 1fr; gap: 44px;
+    padding: 10px 0; align-items: stretch; }
+#s04 .core-left { display: flex; flex-direction: column; justify-content: space-between; }
+#s04 .big-concept { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+#s04 .big-concept p { font-size: 36px; font-weight: 900; line-height: 1.3; color: var(--ink); }
+#s04 .big-concept strong { color: var(--brick); font-weight: 900; }
+#s04 .core-p { font-size: 27px; line-height: 1.5; color: var(--body); }
+#s04 .three-roles { display: flex; flex-direction: column; gap: 16px; flex: 1; justify-content: center; margin-top: 14px; }
+#s04 .role-row { background: var(--white); border: 1.5px solid var(--line); border-radius: 6px;
+    padding: 20px 24px; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+#s04 .role-row.beige { background: var(--beige-soft); }
+#s04 .role-row strong { font-size: 24px; color: var(--brick); font-weight: 900; }
+#s04 .role-row p { font-size: 27px; line-height: 1.46; color: var(--ink); }
+#s04 .ring-right { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+#s05 .inno-wrap { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 34px;
+    padding: 10px 0; align-items: stretch; }
+#s05 .inno-card { background: var(--white); border: 1.5px solid var(--line); border-radius: 6px;
+    padding: 24px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+#s05 .inno-card.beige { background: var(--beige-soft); }
+#s05 .i-pill { width: fit-content; padding: 4px 14px; border-radius: 4px; background: var(--brick);
+    margin-bottom: 8px; }
+#s05 .inno-card.beige .i-pill { background: var(--brown); }
+#s05 .i-pill p { font-size: 19px; font-weight: 800; color: #FFFFFF; }
+#s05 .inno-card h2 { font-size: 30px; font-weight: 900; color: var(--ink); margin-bottom: 8px; }
+#s05 .inno-desc { font-size: 27px; line-height: 1.48; color: var(--body); }
+#s05 .sub-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+#s05 .tbox { background: var(--beige-soft); border: 1.5px solid var(--brown-line); border-radius: 4px;
+    padding: 14px 16px; display: flex; flex-direction: column; gap: 5px; }
+#s05 .tbox .tb-k { font-size: 20px; font-weight: 900; color: var(--brick); }
+#s05 .tbox.good .tb-k { color: var(--brown); }
+#s05 .tbox .tb-v { font-size: 22px; line-height: 1.38; color: var(--ink); font-weight: 700; }
+#s06 .eval-zone { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 10px 0; }
+#s06 .eval-split { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: stretch; margin-top: 18px; }
+#s06 .track-card { background: var(--white); border: 1.5px solid var(--line); border-radius: 6px;
+    padding: 26px 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+#s06 .track-card.beige { background: var(--beige-soft); }
+#s06 .tr-tag { width: fit-content; padding: 5px 14px; border-radius: 4px; background: var(--brown); margin-bottom: 8px; }
+#s06 .track-card.beige .tr-tag { background: var(--brick); }
+#s06 .tr-tag p { font-size: 19px; font-weight: 800; color: #FFFFFF; }
+#s06 .track-card h2 { font-size: 30px; font-weight: 900; color: var(--ink); }
+#s06 .tr-list { display: flex; flex-direction: column; gap: 16px; flex: 1; justify-content: center; }
+#s06 .tr-item { background: var(--paper); border: 1.5px solid var(--brown-line); border-radius: 6px;
+    padding: 20px 24px; flex: 1; display: flex; align-items: center; }
+#s06 .track-card.beige .tr-item { background: var(--white); }
+#s06 .tr-item p { font-size: 27px; line-height: 1.48; color: var(--body); }
+#s06 .tr-item strong { color: var(--ink); font-weight: 900; }
+#s07 .found-grid { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    padding: 12px 0; align-items: stretch; }
+#s07 .fcard { background: var(--white); border: 1.5px solid var(--line); border-radius: 6px;
+    padding: 26px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+#s07 .fcard.beige { background: var(--beige-soft); }
+#s07 .ftag { width: fit-content; padding: 4px 13px; border-radius: 4px; background: var(--brown); }
+#s07 .fcard.accent .ftag { background: var(--brick); }
+#s07 .ftag p { font-size: 19px; font-weight: 800; color: #FFFFFF; }
+#s07 .fbig { font-family: "Bahnschrift", "Noto Sans SC", sans-serif;
+    font-size: 58px; font-weight: 900; color: var(--brick); line-height: 1.05; margin-top: 8px; }
+#s07 .fcard.beige .fbig { color: var(--brown); }
+#s07 .fcard h2 { font-size: 29px; font-weight: 900; color: var(--ink); margin: 10px 0 8px; }
+#s07 .fcard p.fdesc { font-size: 27px; line-height: 1.48; color: var(--body); }
+#s07 .ffoot { border: 1.5px solid var(--hairline); background: var(--paper); border-radius: 4px;
+    padding: 16px 20px; min-height: 98px; display: flex; align-items: center; }
+#s07 .fcard.beige .ffoot { background: var(--white); }
+#s07 .ffoot p { font-size: 23px; line-height: 1.42; color: var(--ink); font-weight: 700; }
+#s07 .future-strip { background: var(--beige); border: 1.5px solid var(--line); border-radius: 6px;
+    padding: 18px 28px; }
+#s07 .future-strip p { font-size: 27px; line-height: 1.45; color: var(--ink); font-weight: 700; }
+#s07 .future-strip strong { color: var(--brick); }
+#s08 .road-zone { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 10px 0; gap: 18px; }
+#s08 .stage-grid { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; align-items: stretch; }
+#s08 .scard { background: var(--white); border: 1.5px solid var(--line); border-radius: 6px;
+    padding: 24px 24px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+#s08 .scard.beige { background: var(--beige-soft); }
+#s08 .scard.mid { background: var(--beige); }
+#s08 .scard.focus { background: var(--brick-soft); border-color: var(--brick); }
+#s08 .s-pill { width: fit-content; padding: 4px 13px; border-radius: 4px; background: var(--brown); }
+#s08 .scard.beige .s-pill { background: var(--ink); }
+#s08 .scard.mid .s-pill { background: var(--brown); }
+#s08 .scard.focus .s-pill { background: var(--brick); }
+#s08 .s-pill p { font-size: 19px; font-weight: 800; color: #FFFFFF; }
+#s08 .scard h2 { font-size: 28px; font-weight: 900; color: var(--ink); }
+#s08 .scard p.stxt { font-size: 26px; line-height: 1.48; color: var(--body); }
+#s08 .milestone-band { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+#s08 .mbox { background: var(--beige-soft); border: 1.5px solid var(--line); border-radius: 6px;
+    padding: 22px 26px; display: flex; flex-direction: column; gap: 8px; }
+#s08 .mbox.brick { background: var(--brick); border-color: var(--line); }
+#s08 .mbox h3 { font-size: 27px; font-weight: 900; color: var(--ink); }
+#s08 .mbox.brick h3 { color: #FFFFFF; }
+#s08 .mbox p { font-size: 26px; line-height: 1.46; color: var(--body); }
+#s08 .mbox.brick p { color: #FAF8F4; }
+#s09 .out-grid { flex: 1; display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 38px;
+    padding: 10px 0; align-items: stretch; }
+#s09 .deliv-list { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+#s09 .drow { flex: 1; background: var(--white); border: 1.5px solid var(--line); border-radius: 6px;
+    padding: 14px 22px; display: grid; grid-template-columns: 104px 1fr; gap: 18px; align-items: center; }
+#s09 .drow.beige { background: var(--beige-soft); }
+#s09 .dbadge { background: var(--beige); border: 1.5px solid var(--line); border-radius: 4px;
+    padding: 8px 0; text-align: center; }
+#s09 .drow.hot .dbadge { background: var(--brick); border-color: var(--brick); }
+#s09 .dbadge p { font-size: 20px; font-weight: 900; color: var(--ink); }
+#s09 .drow.hot .dbadge p { color: #FFFFFF; }
+#s09 .dbody h2 { font-size: 26px; font-weight: 900; color: var(--ink); margin-bottom: 4px; }
+#s09 .dbody p { font-size: 25px; line-height: 1.38; color: var(--body); }
+#s09 .vision-box { background: var(--beige-soft); border: 1.5px solid var(--line); border-radius: 6px;
+    padding: 24px 28px; display: flex; flex-direction: column; justify-content: space-between; }
+#s09 .vb-head h2 { font-size: 29px; font-weight: 900; color: var(--ink); margin-bottom: 4px; }
+#s09 .vb-head p { font-size: 22px; font-weight: 700; color: var(--brown); }
+#s09 .vb-foot { background: var(--white); border: 1.5px solid var(--brick); border-radius: 4px;
+    padding: 18px 22px; }
+#s09 .vb-foot p { font-size: 26px; line-height: 1.46; color: var(--ink); }
+#s09 .vb-foot strong { color: var(--brick); }
+#s10 .tb-grid { flex: 1; display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 36px;
+    padding: 10px 0; align-items: stretch; }
+#s10 .col-panel { background: var(--white); border: 1.5px solid var(--line); border-radius: 6px;
+    padding: 24px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+#s10 .col-panel.beige { background: var(--beige-soft); }
+#s10 .cp-pill { width: fit-content; padding: 4px 14px; border-radius: 4px; background: var(--brown); margin-bottom: 8px; }
+#s10 .col-panel.beige .cp-pill { background: var(--brick); }
+#s10 .cp-pill p { font-size: 19px; font-weight: 800; color: #FFFFFF; }
+#s10 .col-panel h2 { font-size: 29px; font-weight: 900; color: var(--ink); margin-bottom: 10px; }
+#s10 .member-list { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+#s10 .mrow { flex: 1; background: var(--paper); border: 1px solid var(--brown-line); border-radius: 4px;
+    padding: 12px 18px; display: grid; grid-template-columns: 162px 1fr; gap: 14px; align-items: center; }
+#s10 .mrow.lead { background: var(--beige); border-color: var(--line); }
+#s10 .m-who { display: flex; flex-direction: column; gap: 2px; }
+#s10 .m-name { font-size: 24px; font-weight: 900; color: var(--ink); }
+#s10 .mrow.lead .m-name { color: var(--brick); }
+#s10 .m-grade { font-size: 18px; font-weight: 700; color: var(--brown); }
+#s10 .m-duty { font-size: 26px; line-height: 1.38; color: var(--body); }
+#s10 .advisor-bar { background: var(--beige); border: 1.5px solid var(--line); border-radius: 4px;
+    padding: 16px 20px; }
+#s10 .advisor-bar p { font-size: 26px; line-height: 1.44; color: var(--ink); }
+#s10 .advisor-bar strong { color: var(--brick); }
+#s10 .budget-stack { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+#s10 .bitem { flex: 1; background: var(--white); border: 1px solid var(--brown-line); border-radius: 4px;
+    padding: 16px 20px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+#s10 .bitem-head { display: flex; justify-content: space-between; align-items: center; }
+#s10 .bitem-head h3 { font-size: 26px; font-weight: 900; color: var(--ink); }
+#s10 .btag { padding: 3px 11px; border-radius: 4px; background: var(--beige); flex-shrink: 0; }
+#s10 .btag.hot { background: var(--brick); }
+#s10 .btag p { font-size: 18px; font-weight: 800; color: var(--ink); }
+#s10 .btag.hot p { color: #FFFFFF; }
+#s10 .bitem p.btxt { font-size: 26px; line-height: 1.4; color: var(--body); }
+#s10 .solve-note { background: var(--white); border: 1.5px solid var(--brick); border-radius: 4px;
+    padding: 16px 20px; }
+#s10 .solve-note p { font-size: 26px; line-height: 1.44; color: var(--ink); }
+#s10 .solve-note strong { color: var(--brick); }
+#s11 .close-grid { flex: 1; display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 38px;
+    padding: 12px 0; align-items: stretch; }
+#s11 .recap-stack { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+#s11 .rcard { background: var(--white); border: 1.5px solid var(--line); border-radius: 6px;
+    padding: 24px 28px; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+#s11 .rcard.beige { background: var(--beige-soft); }
+#s11 .rtag { width: fit-content; padding: 4px 13px; border-radius: 4px; background: var(--brown); }
+#s11 .rcard.red .rtag { background: var(--brick); }
+#s11 .rtag p { font-size: 19px; font-weight: 800; color: #FFFFFF; line-height: 1.2; }
+#s11 .rcard h2 { font-size: 29px; font-weight: 900; color: var(--ink); }
+#s11 .rcard p.rtxt { font-size: 27px; line-height: 1.46; color: var(--body); }
+#s11 .vision-end { background: var(--beige); border: 2px solid var(--line); border-radius: 6px;
+    padding: 40px 44px; display: flex; flex-direction: column; justify-content: space-between; }
+#s11 .ve-pill { width: fit-content; padding: 7px 18px; border-radius: 999px; background: var(--brick); }
+#s11 .ve-pill p { font-size: 20px; font-weight: 800; color: #FFFFFF; }
+#s11 .ve-quote { margin: 12px 0; display: flex; flex-direction: column; gap: 8px; }
+#s11 .ve-quote p { font-size: 52px; font-weight: 900; line-height: 1.26; color: var(--ink); }
+#s11 .ve-quote p.hl { color: var(--brick); }
+#s11 .ve-team { background: var(--white); border: 1.5px solid var(--brown-line); border-radius: 6px;
+    padding: 24px 28px; display: flex; flex-direction: column; gap: 10px; }
+#s11 .ve-team .vt-k { font-size: 21px; font-weight: 900; color: var(--brown); margin-bottom: 2px; }
+#s11 .ve-team p { font-size: 26px; line-height: 1.44; color: var(--ink); font-weight: 600; }
+#s11 .ve-ask p { font-size: 32px; font-weight: 900; color: var(--ink); }
+#s12 .qa-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    gap: 24px; padding: 12px 0; }
+#s12 .qbox { background: var(--white); border: 1.5px solid var(--line); border-radius: 6px;
+    padding: 26px 30px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+#s12 .qbox.beige { background: var(--beige-soft); }
+#s12 .qhead { display: flex; align-items: center; gap: 14px; }
+#s12 .qbadge { padding: 5px 14px; border-radius: 4px; background: var(--brown); flex-shrink: 0; }
+#s12 .qbadge.brick { background: var(--brick); }
+#s12 .qbadge p { font-size: 20px; font-weight: 800; color: #FFFFFF; line-height: 1.2; }
+#s12 .qbox h2 { font-size: 28px; font-weight: 900; color: var(--ink); line-height: 1.3; }
+#s12 .qbox p.qans { font-size: 27px; line-height: 1.5; color: var(--body); }
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  body { margin: 0; }
+}
+</style>
+</head>
+<body>
+<section class="slide" id="s01">
+<div class="cover-canvas">
+    <div class="left-pane">
+      <div>
+        <div class="uni-pill meta"><p>南京大学数字经济与管理学院（2027 大创预立项答辩）</p></div>
+        <h1 class="cover-h1">面向开放域事件预测的<br>智能体自适应信息获取<br>与决策优化研究</h1>
+        <p class="cover-lead">不靠盲目抓新闻堆参数，我们教会 AI 看清<strong>手里已知什么、值不值得再查</strong>，把概率改善转化为扣除调研成本后的真实决策收益。</p>
+      </div>
+
+      <div class="team-card">
+        <div class="h-rule-ink"></div>
+        <div class="team-grid meta">
+          <div class="tg-item">
+            <p class="tg-k">项目负责人</p>
+            <p class="tg-v">李知非</p>
+          </div>
+          <div class="tg-item">
+            <p class="tg-k">指导教师</p>
+            <p class="tg-v">黄海涛 副教授</p>
+          </div>
+          <div class="tg-item">
+            <p class="tg-k">团队成员</p>
+            <p class="tg-v">邱新聖、高铭、陈曦</p>
+          </div>
+          <div class="tg-item">
+            <p class="tg-k">项目定位与期限</p>
+            <p class="tg-v">一年期（2026.11—2027.10）</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右侧：放大同心圆环占满右栏，减少多余留白 -->
+    <div class="ring-pane">
+      <svg width="860" height="860" viewBox="0 0 860 860">
+        <circle cx="430" cy="430" r="410" fill="#FFFFFF" stroke="#2B2520" stroke-width="2.5"/>
+        <text x="430" y="96" text-anchor="middle" font-size="29" font-weight="900" fill="#221E1B">外环问题：盲搜越查越乱</text>
+        <text x="430" y="138" text-anchor="middle" font-size="23" font-weight="600" fill="#615850">同源转载堆砌，缺成本与时间边界</text>
+
+        <circle cx="430" cy="524" r="296" fill="#EAE4D8" stroke="#2B2520" stroke-width="2.2"/>
+        <text x="430" y="318" text-anchor="middle" font-size="28" font-weight="900" fill="#221E1B">中环：解耦研究策略闭环</text>
+        <text x="430" y="358" text-anchor="middle" font-size="22" font-weight="700" fill="#3D3630">条件配对、等价约束与防泄漏</text>
+
+        <circle cx="430" cy="624" r="176" fill="#BD2A1E" stroke="#2B2520" stroke-width="2.2"/>
+        <text x="430" y="588" text-anchor="middle" font-size="38" font-weight="900" fill="#FFFFFF">真决策价值</text>
+        <text x="430" y="640" text-anchor="middle" font-size="23" font-weight="700" fill="#FAF8F4">省预算、辨真伪、看实益</text>
+        <text x="430" y="680" text-anchor="middle" font-size="21" font-weight="600" fill="#F9EAE8">直奔明春四月中期大考</text>
+      </svg>
+      <p class="meta" style="font-size:24px; font-weight:800; color:#6E533B; margin-top:12px;">不硬拼参数大小，专攻“理智取材、创造净收益”</p>
+    </div>
+  </div>
+</section>
+<section class="slide" id="s02">
+<div class="slide-canvas">
+    <div class="slide-top">
+      <div class="kicker-row meta">
+        <div class="kicker-pill"><p>第一部分 概念界定与数经视角</p></div>
+        <div class="kicker-sub"><p>先界定“预测智能体”，再说明它为何属于数字经济学研究</p></div>
+      </div>
+      <h1 class="slide-title">开放域事件预测智能体：结局揭晓前“权衡成本取证”的决策者</h1>
+      <p class="slide-lead">不是靠背书回答静态常识，而是在事件定案前主动调研、甄别信号并输出概率。</p>
+      <div class="h-rule-ink" style="margin-top:4px;"></div>
+    </div>
+
+    <div class="intro-grid">
+      <div class="obj-box">
+        <div>
+          <div class="sec-tag meta"><p>一、研究对象定位</p></div>
+          <h2>从“静态背题”转向“动态前瞻预测”</h2>
+          <p class="obj-sub meta">横跨金融、政策与产业预期，支持是非、单选与数值研判</p>
+        </div>
+
+        <svg width="730" height="390" viewBox="0 0 730 390">
+          <rect x="6" y="10" width="718" height="114" rx="6" fill="#FFFFFF" stroke="#B59F89" stroke-width="1.6"/>
+          <text x="26" y="52" font-size="24" font-weight="900" fill="#615850">传统大模型静态问答（事实已成过去）</text>
+          <text x="26" y="94" font-size="21" font-weight="600" fill="#615850">靠参数记忆作答，静态题库易背题、无取材约束</text>
+
+          <rect x="6" y="144" width="718" height="232" rx="6" fill="#FFFFFF" stroke="#BD2A1E" stroke-width="2.2"/>
+          <rect x="24" y="164" width="246" height="40" rx="4" fill="#BD2A1E"/>
+          <text x="147" y="191" text-anchor="middle" font-size="21" font-weight="900" fill="#FFFFFF">开放域事件预测智能体</text>
+          <text x="286" y="191" font-size="21" font-weight="800" fill="#6E533B">核心：开奖前自主决定怎么查</text>
+
+          <rect x="24" y="226" width="146" height="126" rx="5" fill="#FAF8F4" stroke="#2B2520" stroke-width="1.6"/>
+          <text x="97" y="276" text-anchor="middle" font-size="23" font-weight="900" fill="#221E1B">① 主动检索</text>
+          <text x="97" y="318" text-anchor="middle" font-size="19" font-weight="600" fill="#615850">搜寻新闻线索</text>
+
+          <line x1="170" y1="289" x2="196" y2="289" stroke="#2B2520" stroke-width="2.2"/>
+          <polygon points="194,282 206,289 194,296" fill="#2B2520"/>
+
+          <rect x="208" y="226" width="146" height="126" rx="5" fill="#EAE4D8" stroke="#2B2520" stroke-width="1.6"/>
+          <text x="281" y="276" text-anchor="middle" font-size="23" font-weight="900" fill="#221E1B">② 辨明增量</text>
+          <text x="281" y="318" text-anchor="middle" font-size="19" font-weight="600" fill="#3D3630">剔除重复噪音</text>
+
+          <line x1="354" y1="289" x2="380" y2="289" stroke="#2B2520" stroke-width="2.2"/>
+          <polygon points="378,282 390,289 378,296" fill="#2B2520"/>
+
+          <rect x="392" y="226" width="146" height="126" rx="5" fill="#FAF8F4" stroke="#2B2520" stroke-width="1.6"/>
+          <text x="465" y="276" text-anchor="middle" font-size="23" font-weight="900" fill="#221E1B">③ 适时停手</text>
+          <text x="465" y="318" text-anchor="middle" font-size="19" font-weight="600" fill="#615850">守住预算红线</text>
+
+          <line x1="538" y1="289" x2="564" y2="289" stroke="#BD2A1E" stroke-width="2.4"/>
+          <polygon points="562,282 574,289 562,296" fill="#BD2A1E"/>
+
+          <rect x="576" y="226" width="128" height="126" rx="5" fill="#BD2A1E"/>
+          <text x="640" y="276" text-anchor="middle" font-size="23" font-weight="900" fill="#FFFFFF">④ 报概率</text>
+          <text x="640" y="318" text-anchor="middle" font-size="19" font-weight="600" fill="#FAF8F4">开奖前封存</text>
+        </svg>
+
+        <div class="scene-foot">
+          <p><strong>典型场景：</strong>企业并购审批、利率政策转向与市场价格跟踪。</p>
+        </div>
+      </div>
+
+      <div class="de-col">
+        <div class="de-header">
+          <div class="sec-tag brick meta"><p>二、为什么由数字经济团队来做</p></div>
+          <h2>信息经济学在智能体时代的三个核心映射</h2>
+        </div>
+
+        <div class="de-card">
+          <div class="de-top"><div class="epill meta"><p>命题 1｜搜寻成本</p></div><h3>信息并非免费，必须权衡边际成本与收益</h3></div>
+          <p class="etxt">每次检索和推理都有真实资金与算力成本，核心正是在边际收益下寻找最优停手点。</p>
+        </div>
+
+        <div class="de-card beige">
+          <div class="de-top"><div class="epill meta"><p>命题 2｜信号独立性</p></div><h3>媒体广泛转载不等于真有新消息</h3></div>
+          <p class="etxt">数字平台充斥二手回音室，需像市场辨识噪声交易那样，严格区分重复转载与独立新据。</p>
+        </div>
+
+        <div class="de-card">
+          <div class="de-top"><div class="epill meta"><p>命题 3｜经济转化</p></div><h3>概率分好看未必真能在市场赚回成本</h3></div>
+          <p class="etxt">计入交易滑点、价差与检索费用后还能否净盈利？这需要借助经管交易账本实证检验。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-wrap">
+      <div class="h-rule-light"></div>
+      <footer class="slide-foot meta">
+        <p>导言承接：确立“搜寻有成本、信号看独立、准度算实益”的数经视角后，下一页剖析现有盲搜为何失灵</p>
+        <p>南京大学数字经济与管理学院</p>
+      </footer>
+    </div>
+  </div>
+</section>
+<section class="slide" id="s03">
+<div class="slide-canvas">
+    <div class="slide-top">
+      <div class="kicker-row meta">
+        <div class="kicker-pill"><p>第一部分 痛点剖析与研究切口</p></div>
+        <div class="kicker-sub"><p>基于 20 余篇前沿文献综述，直击现有智能体的三大预测误区</p></div>
+      </div>
+      <h1 class="slide-title">直觉以为“搜得越多越准”，可动态预测中却踩进三大误区</h1>
+      <p class="slide-lead">信息未定前盲目叠加新闻不但白烧钱，还常混入重复噪音与时间泄露，很难科学判断功过。</p>
+      <div class="h-rule-ink" style="margin-top:4px;"></div>
+    </div>
+
+    <div class="prob-grid">
+      <div class="pain-list">
+        <div class="pain-item">
+          <div class="pain-head"><div class="ptag meta"><p>痛点 1｜证据混杂</p></div><h2>分不清“反复转载”与“实质新进展”</h2></div>
+          <p class="ptxt">多家媒体转同一公告看似声量大其实零增量；粗暴按来源去重又会漏掉同一机构新修订。</p>
+        </div>
+
+        <div class="pain-item beige">
+          <div class="pain-head"><div class="ptag meta"><p>痛点 2｜收益倒挂</p></div><h2>概率分变低，扣掉摩擦与搜索费反亏本</h2></div>
+          <p class="ptxt">Prophet Arena 已证实概率分高未必模拟回本，乱搜多烧调用费，甚至把稳健初判推偏。</p>
+        </div>
+
+        <div class="pain-item">
+          <div class="pain-head"><div class="ptag meta"><p>痛点 3｜归因不清</p></div><h2>端到端比分数，分不出谁真起作用</h2></div>
+          <p class="ptxt">搜索策略与大模型微调混测，加之历史网页事后改版，无法审计智能体是否看懂增量。</p>
+        </div>
+      </div>
+
+      <div class="story-box">
+        <div>
+          <p class="sb-title">思想实验：同报“并购 70%”，下一步相同吗？</p>
+          <p class="sb-sub meta">面对新流出的一篇批文报道，两种状态截然相反</p>
+        </div>
+
+        <svg width="722" height="390" viewBox="0 0 722 390">
+          <rect x="6" y="14" width="326" height="156" rx="6" fill="#FFFFFF" stroke="#2B2520" stroke-width="1.8"/>
+          <text x="26" y="58" font-size="24" font-weight="900" fill="#221E1B">状态甲：已读监管批文</text>
+          <text x="26" y="98" font-size="21" font-weight="600" fill="#615850">手握核心事实（估 70%）</text>
+          <text x="26" y="138" font-size="21" font-weight="700" fill="#6E533B">再看批文转载 ＝ 浪费钱</text>
+
+          <line x1="332" y1="92" x2="394" y2="92" stroke="#6E533B" stroke-width="2.5"/>
+          <polygon points="392,84 408,92 392,100" fill="#6E533B"/>
+          <rect x="412" y="24" width="302" height="136" rx="6" fill="#EAE4D8" stroke="#2B2520" stroke-width="1.8"/>
+          <text x="434" y="78" font-size="24" font-weight="900" fill="#6E533B">应立即降级停手</text>
+          <text x="434" y="120" font-size="21" font-weight="600" fill="#3D3630">把预算留给别的新行动</text>
+
+          <rect x="6" y="212" width="326" height="156" rx="6" fill="#FFFFFF" stroke="#BD2A1E" stroke-width="2.2"/>
+          <text x="26" y="256" font-size="24" font-weight="900" fill="#BD2A1E">状态乙：仅靠历史先验</text>
+          <text x="26" y="296" font-size="21" font-weight="600" fill="#615850">尚未读过批文（估 70%）</text>
+          <text x="26" y="336" font-size="21" font-weight="700" fill="#BD2A1E">遇批文报道 ＝ 重要缺口</text>
+
+          <line x1="332" y1="290" x2="394" y2="290" stroke="#BD2A1E" stroke-width="2.5"/>
+          <polygon points="392,282 408,290 392,298" fill="#BD2A1E"/>
+          <rect x="412" y="222" width="302" height="136" rx="6" fill="#BD2A1E"/>
+          <text x="434" y="276" font-size="24" font-weight="900" fill="#FFFFFF">应立刻阅读吸收</text>
+          <text x="434" y="318" font-size="21" font-weight="600" fill="#FAF8F4">虽属转载但补全空白</text>
+        </svg>
+
+        <div class="sb-note">
+          <p><strong>核心启示：</strong>只靠概率不够决策，必须将<strong>“已掌握信息状态”</strong>设为控制变量。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-wrap">
+      <div class="h-rule-light"></div>
+      <footer class="slide-foot meta">
+        <p>文献切口：填补“同事件同时点改变已知背景条件下的增量取证与归因”空白</p>
+        <p>南京大学数字经济与管理学院</p>
+      </footer>
+    </div>
+  </div>
+</section>
+<section class="slide" id="s04">
+<div class="slide-canvas">
+    <div class="slide-top">
+      <div class="kicker-row meta">
+        <div class="kicker-pill"><p>第二部分 总体研究构想（我们打算做什么）</p></div>
+        <div class="kicker-sub"><p>构建可重放、可审计、可替换的三层解耦研究型智能体闭环</p></div>
+      </div>
+      <h1 class="slide-title">不瞎堆模型参数：搭建“上游找证据 — 固定预测器 — 双轨评估”闭环</h1>
+      <p class="slide-lead">把“什么时候继续找”与“拿证据怎么估”彻底拆开，才能科学度量每次调研动作的价值。</p>
+      <div class="h-rule-ink" style="margin-top:4px;"></div>
+    </div>
+
+    <div class="core-grid">
+      <div class="core-left">
+        <div>
+          <div class="big-concept">
+            <p>好用的预测智能体，</p>
+            <p>是从<strong>“已知状态”</strong>圆心往外长的</p>
+          </div>
+          <p class="core-p">三大模块解耦运转，支持单事件回放与跨模型迁移：</p>
+        </div>
+
+        <div class="three-roles">
+          <div class="role-row">
+            <p><strong>① 上游研究策略（7B–8B 开源底座）</strong>看清已知与预算，自主决定检索、精读、算账或停手。</p>
+          </div>
+          <div class="role-row beige">
+            <p><strong>② 固定下游预测器（保持冻结）</strong>只按初始状态与结构化报告更新概率，保证干净归因。</p>
+          </div>
+          <div class="role-row">
+            <p><strong>③ 独立防泄漏双轨评估器</strong>开奖后才解锁结局，同时检验概率准度与纸面净收益。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ring-right">
+        <svg width="920" height="700" viewBox="0 0 920 700">
+          <defs>
+            <marker id="arr-warm" markerWidth="11" markerHeight="11" refX="8" refY="5.5" orient="auto">
+              <path d="M 0,1 L 10,5.5 L 0,10 Z" fill="#2B2520"/>
+            </marker>
+          </defs>
+          <circle cx="460" cy="350" r="340" fill="#FFFFFF" stroke="#2B2520" stroke-width="2.5"/>
+          <text x="460" y="96" text-anchor="middle" font-size="27" font-weight="900" fill="#221E1B">最外层：固定预测器与双轨评估</text>
+          <text x="460" y="134" text-anchor="middle" font-size="22" font-weight="600" fill="#615850">概率误差、校准度与模拟净收益</text>
+
+          <circle cx="460" cy="422" r="254" fill="#EAE4D8" stroke="#2B2520" stroke-width="2.2"/>
+          <text x="460" y="252" text-anchor="middle" font-size="25" font-weight="900" fill="#6E533B">中环：行动调度与识重</text>
+          <text x="460" y="288" text-anchor="middle" font-size="22" font-weight="700" fill="#3D3630">检索、精读、算账与止损</text>
+
+          <circle cx="460" cy="500" r="134" fill="#BD2A1E" stroke="#2B2520" stroke-width="2.2"/>
+          <text x="460" y="490" text-anchor="middle" font-size="34" font-weight="900" fill="#FFFFFF">已知状态</text>
+          <text x="460" y="532" text-anchor="middle" font-size="21" font-weight="700" fill="#FAF8F4">规则、时点与预算</text>
+
+          <line x1="606" y1="500" x2="682" y2="500" stroke="#2B2520" stroke-width="2.5" marker-end="url(#arr-warm)"/>
+          <line x1="726" y1="366" x2="778" y2="366" stroke="#2B2520" stroke-width="2.5" marker-end="url(#arr-warm)"/>
+        </svg>
+        <p class="meta" style="font-size:23px; font-weight:800; color:#6E533B; text-align:center;">由“已知状态”出发决策，不把下游模型能力混算为搜索功劳</p>
+      </div>
+    </div>
+
+    <div class="foot-wrap">
+      <div class="h-rule-light"></div>
+      <footer class="slide-foot meta">
+        <p>题型支持：训练重点聚焦二元与单选，底层接口同步支持多选、数值与排名全题型</p>
+        <p>南京大学数字经济与管理学院</p>
+      </footer>
+    </div>
+  </div>
+</section>
+<section class="slide" id="s05">
+<div class="slide-canvas">
+    <div class="slide-top">
+      <div class="kicker-row meta">
+        <div class="kicker-pill brick"><p>第三部分 方法创新点（一与二）</p></div>
+        <div class="kicker-sub"><p>监督微调（SFT）规范动作 ＋ 结果奖励强化学习（RRL）＋ 散度一致性约束</p></div>
+      </div>
+      <h1 class="slide-title">核心创新：用“条件配对”与“等价约束”教 AI 真正学会看菜吃饭</h1>
+      <p class="slide-lead">区分“真新证据”与“换说法重复转载”，让强化学习学会理智停手而非瞎碰运气。</p>
+      <div class="h-rule-ink" style="margin-top:4px;"></div>
+    </div>
+
+    <div class="inno-wrap">
+      <div class="inno-card">
+        <div>
+          <div class="i-pill meta"><p>创新点 1｜同事件同时点配对</p></div>
+          <h2>条件信息配对训练（真差异对照）</h2>
+          <p class="inno-desc">同事件同时点下仅改变“已掌握背景”，面对同一新文章检验它能否因势利导决策。</p>
+        </div>
+
+        <svg width="810" height="280" viewBox="0 0 810 280">
+          <rect x="4" y="12" width="366" height="114" rx="6" fill="#FAF8F4" stroke="#2B2520" stroke-width="1.6"/>
+          <text x="24" y="56" font-size="24" font-weight="900" fill="#221E1B">已有事实：尚缺核心依据</text>
+          <text x="24" y="96" font-size="21" font-weight="600" fill="#615850">重算基础概率后再评估行动</text>
+
+          <line x1="370" y1="69" x2="430" y2="69" stroke="#BD2A1E" stroke-width="2.5"/>
+          <polygon points="428,61 444,69 428,77" fill="#BD2A1E"/>
+          <rect x="448" y="12" width="356" height="114" rx="6" fill="#BD2A1E"/>
+          <text x="470" y="56" font-size="24" font-weight="900" fill="#FFFFFF">激励：继续查、读或计算</text>
+          <text x="470" y="96" font-size="21" font-weight="600" fill="#FAF8F4">捕捉真正增量信号提升准度</text>
+
+          <rect x="4" y="154" width="366" height="114" rx="6" fill="#EAE4D8" stroke="#2B2520" stroke-width="1.6"/>
+          <text x="24" y="198" font-size="24" font-weight="900" fill="#221E1B">已有事实：已读同源公告</text>
+          <text x="24" y="238" font-size="21" font-weight="600" fill="#3D3630">遭遇多篇同源媒体重复转载</text>
+
+          <line x1="370" y1="211" x2="430" y2="211" stroke="#6E533B" stroke-width="2.5"/>
+          <polygon points="428,203 444,211 428,219" fill="#6E533B"/>
+          <rect x="448" y="154" width="356" height="114" rx="6" fill="#FFFFFF" stroke="#6E533B" stroke-width="2.2"/>
+          <text x="470" y="198" font-size="24" font-weight="900" fill="#6E533B">激励：果断略过并停手</text>
+          <text x="470" y="238" font-size="21" font-weight="600" fill="#3D3630">节省预算并躲开回音误导</text>
+        </svg>
+
+        <div class="sub-trio meta">
+          <div class="tbox">
+            <p class="tb-k">辨别 A｜转载</p>
+            <p class="tb-v">转同一公告零增量，拦！</p>
+          </div>
+          <div class="tbox good">
+            <p class="tb-k">辨别 B｜同源新据</p>
+            <p class="tb-v">同机构季度修订，留！</p>
+          </div>
+          <div class="tbox good">
+            <p class="tb-k">辨别 C｜独立估</p>
+            <p class="tb-v">不同路径重估降偏差</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="inno-card beige">
+        <div>
+          <div class="i-pill meta"><p>创新点 2｜有限动作一致约束</p></div>
+          <h2>等价视图下稳住决策直觉</h2>
+          <p class="inno-desc">事实、来源与预算不变，仅调换顺序或换写法时，约束有限研究动作保持一致。</p>
+        </div>
+
+        <svg width="810" height="280" viewBox="0 0 810 280">
+          <rect x="4" y="14" width="300" height="112" rx="6" fill="#FFFFFF" stroke="#2B2520" stroke-width="1.6"/>
+          <text x="24" y="58" font-size="24" font-weight="900" fill="#221E1B">等价视图 甲</text>
+          <text x="24" y="98" font-size="21" font-weight="600" fill="#615850">排序 [1 → 2]，标准措辞</text>
+
+          <rect x="4" y="152" width="300" height="112" rx="6" fill="#FFFFFF" stroke="#2B2520" stroke-width="1.6"/>
+          <text x="24" y="196" font-size="24" font-weight="900" fill="#221E1B">等价视图 乙</text>
+          <text x="24" y="236" font-size="21" font-weight="600" fill="#615850">逆序 [2 → 1]，等义表达</text>
+
+          <path d="M 314 70 L 380 140 L 314 210" fill="none" stroke="#2B2520" stroke-width="2.4"/>
+          <rect x="394" y="42" width="412" height="196" rx="6" fill="#FFFFFF" stroke="#BD2A1E" stroke-width="2.2"/>
+          <text x="416" y="92" font-size="24" font-weight="900" fill="#BD2A1E">仅约束有限动作分布一致</text>
+          <text x="416" y="136" font-size="21" font-weight="700" fill="#221E1B">动作：检索｜阅读｜算账｜停止</text>
+          <text x="416" y="174" font-size="20" font-weight="600" fill="#615850">不强求自由检索词字字相同</text>
+          <text x="416" y="210" font-size="20" font-weight="700" fill="#6E533B">并检验是否损及新信息敏感度</text>
+        </svg>
+
+        <div style="background:#FFFFFF; border:1.5px solid #2B2520; border-radius:4px; padding:18px 22px;">
+          <p style="font-size:27px; line-height:1.46; color:#221E1B;"><strong>可证伪对照：</strong>同设无约束训练与简单去重基线——赢不过简单去重就绝不硬吹！</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-wrap">
+      <div class="h-rule-light"></div>
+      <footer class="slide-foot meta">
+        <p>理论支撑：依托《开放域事件预测自适应信息获取综述》（ICLR / ICML / EMNLP 2025–2026）</p>
+        <p>南京大学数字经济与管理学院</p>
+      </footer>
+    </div>
+  </div>
+</section>
+<section class="slide" id="s06">
+<div class="slide-canvas">
+    <div class="slide-top">
+      <div class="kicker-row meta">
+        <div class="kicker-pill brown"><p>第三部分 方法创新点（三）｜数经院特色落地</p></div>
+        <div class="kicker-sub"><p>严防后见偏差，把“概率准确率”与“模拟经济净盈亏”严格解耦评估</p></div>
+      </div>
+      <h1 class="slide-title">防偷看与算实利：在“概率准”之外，更要过模拟交易净收益关</h1>
+      <p class="slide-lead">预测评分好看不能直接当回报，防泄漏事前封存与计入摩擦成本的纸面账本缺一不可。</p>
+      <div class="h-rule-ink" style="margin-top:4px;"></div>
+    </div>
+
+    <div class="eval-zone">
+      <svg width="1776" height="126" viewBox="0 0 1776 126">
+        <polygon points="0,0 418,0 448,63 418,126 0,126" fill="#EAE4D8" stroke="#2B2520" stroke-width="2"/>
+        <text x="28" y="50" font-size="25" font-weight="900" fill="#221E1B">① 三级市场信号隔离</text>
+        <text x="28" y="92" font-size="21" font-weight="600" fill="#3D3630">剥离价格混杂影响</text>
+
+        <polygon points="438,0 864,0 894,63 864,126 438,126 468,63" fill="#D5C7B4" stroke="#2B2520" stroke-width="2"/>
+        <text x="494" y="50" font-size="25" font-weight="900" fill="#221E1B">② 开奖前加密封存</text>
+        <text x="494" y="92" font-size="21" font-weight="600" fill="#3D3630">记录发布与抓取双时间</text>
+
+        <polygon points="884,0 1310,0 1340,63 1310,126 884,126 914,63" fill="#8B6D52" stroke="#2B2520" stroke-width="2"/>
+        <text x="940" y="50" font-size="25" font-weight="900" fill="#FFFFFF">③ 轨道一：概率体检</text>
+        <text x="940" y="92" font-size="21" font-weight="600" fill="#FAF8F4">Brier、对数损失与校准度</text>
+
+        <polygon points="1330,0 1776,0 1776,126 1330,126 1360,63" fill="#BD2A1E" stroke="#2B2520" stroke-width="2"/>
+        <text x="1386" y="50" font-size="25" font-weight="900" fill="#FFFFFF">④ 轨道二：纸面净益</text>
+        <text x="1386" y="92" font-size="21" font-weight="600" fill="#FAF8F4">扣交易滑点与检索费用</text>
+      </svg>
+
+      <div class="eval-split">
+        <div class="track-card">
+          <div>
+            <div class="tr-tag meta"><p>左轨：可信度底线（绝不作弊）</p></div>
+            <h2>全流程防时间泄漏审计</h2>
+          </div>
+          <div class="tr-list">
+            <div class="tr-item"><p><strong>三级市场信号隔离：</strong>对照研究与预测“全隔离 / 末步融合 / 全读价格”，剥离信号泄露。</p></div>
+            <div class="tr-item"><p><strong>双时间戳整族统计：</strong>详录发布与抓取时间，开奖前封存快照并按事件家族聚类计算区间。</p></div>
+          </div>
+        </div>
+
+        <div class="track-card beige">
+          <div>
+            <div class="tr-tag meta"><p>右轨：数经价值（纯模拟不碰真钱）</p></div>
+            <h2>独立纸面账本算净回报</h2>
+          </div>
+          <div class="tr-list">
+            <div class="tr-item"><p><strong>引入真实交易摩擦：</strong>纳入固定执行延迟、盘口价差、深度（支持部分成交）与费率。</p></div>
+            <div class="tr-item"><p><strong>算透调研投入产出：</strong>扣除模型推理与检索费用后，检验信息改善转化盈利的边界条件。</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-wrap">
+      <div class="h-rule-light"></div>
+      <footer class="slide-foot meta">
+        <p>合规边界：全程仅基于公开基准开展离线与事前纸面模拟，绝不涉及任何真实资金交易</p>
+        <p>南京大学数字经济与管理学院</p>
+      </footer>
+    </div>
+  </div>
+</section>
+<section class="slide" id="s07">
+<div class="slide-canvas">
+    <div class="slide-top">
+      <div class="kicker-row meta">
+        <div class="kicker-pill"><p>第四部分 已有基础与项目可行性支撑</p></div>
+        <div class="kicker-sub"><p>不从零画饼：已有早训论文方法论、前沿综述库与首批试点闭环打底</p></div>
+      </div>
+      <h1 class="slide-title">既有稳固科研积淀，又已跑通“配对分叉＋防泄漏”最小可行闭环</h1>
+      <p class="slide-lead">团队并非停留在设想阶段——核心停读范式已在前序早训验证，首批原型已启动试跑。</p>
+      <div class="h-rule-ink" style="margin-top:4px;"></div>
+    </div>
+
+    <div class="found-grid">
+      <div class="fcard accent">
+        <div>
+          <div class="ftag meta"><p>基础一｜早训同源积累</p></div>
+          <p class="fbig">arXiv 预印本</p>
+          <h2>共享起点停止方法验证</h2>
+          <p class="fdesc">李知非主持健雄书院早期科研项目，完成搜索过程诊断与停读盈亏验证，论文已提交预印本。</p>
+        </div>
+        <div class="ffoot meta"><p>外加“数智长三角”数智经济调研<br>实战经验支撑真实市场建模</p></div>
+      </div>
+
+      <div class="fcard beige">
+        <div>
+          <div class="ftag meta"><p>基础二｜文献与规范</p></div>
+          <p class="fbig">21 篇精读</p>
+          <h2>综述图谱与防漏清单就位</h2>
+          <p class="fdesc">完成 ForecastBench、FutureX、Prophet Arena 等 21 篇前沿精读，精准界定已知状态配对缺口。</p>
+        </div>
+        <div class="ffoot meta"><p>已沉淀完整《文献综述与研究界定报告》直接指导实现</p></div>
+      </div>
+
+      <div class="fcard">
+        <div>
+          <div class="ftag meta"><p>基础三｜首轮原型跑通</p></div>
+          <p class="fbig">最小闭环</p>
+          <h2>双源校核与前瞻锁已落地</h2>
+          <p class="fdesc">已在真实事件接口搭起独立源过滤、短格式约束与开奖前时间戳锁，低成本跑通初版闭环。</p>
+        </div>
+        <div class="ffoot meta"><p>首批前瞻试点正随 12 月开奖进入验证，衔接近期扩样</p></div>
+      </div>
+    </div>
+
+    <div class="future-strip">
+      <p><strong>推进时机成熟：</strong>最小闭环已低成本跑通，后续重点转向<strong>扩充 50–100 事件家族、配对强化学习与纸面交易实证</strong>。</p>
+    </div>
+
+    <div class="foot-wrap">
+      <div class="h-rule-light"></div>
+      <footer class="slide-foot meta">
+        <p>可行性判断：方法源自团队已有配对研究脉络，数据接口、时间戳审计与可复现框架基础扎实</p>
+        <p>南京大学数字经济与管理学院</p>
+      </footer>
+    </div>
+  </div>
+</section>
+<section class="slide" id="s08">
+<div class="slide-canvas">
+    <div class="slide-top">
+      <div class="kicker-row meta">
+        <div class="kicker-pill"><p>第五部分 一年期研究实施计划</p></div>
+        <div class="kicker-sub"><p>严格对照申请书年度排期：先跑通单事件闭环，再扩展家族规模与多模型迁移</p></div>
+      </div>
+      <h1 class="slide-title">2026.11 至 2027.10 四阶段稳步推进，紧扣明年四月中期核心大考</h1>
+      <p class="slide-lead">将最小闭环试点、多基线配对深化、全题型迁移与长周期结算拆解为节奏分明的四季节点。</p>
+      <div class="h-rule-ink" style="margin-top:4px;"></div>
+    </div>
+
+    <div class="road-zone">
+      <svg width="1776" height="126" viewBox="0 0 1776 126">
+        <polygon points="0,0 418,0 448,63 418,126 0,126" fill="#F3EFE7" stroke="#2B2520" stroke-width="2"/>
+        <text x="28" y="50" font-size="24" font-weight="900" fill="#221E1B">阶段一：2026.11–2027.01</text>
+        <text x="28" y="92" font-size="21" font-weight="600" fill="#3D3630">规范定义与最小闭环试点</text>
+
+        <polygon points="438,0 864,0 894,63 864,126 438,126 468,63" fill="#BD2A1E" stroke="#2B2520" stroke-width="2"/>
+        <text x="490" y="50" font-size="24" font-weight="900" fill="#FFFFFF">阶段二：2027.02–04 中期</text>
+        <text x="490" y="92" font-size="21" font-weight="700" fill="#FAF8F4">配对训练扩展与多基线</text>
+
+        <polygon points="884,0 1310,0 1340,63 1310,126 884,126 914,63" fill="#D8CABB" stroke="#2B2520" stroke-width="2"/>
+        <text x="936" y="50" font-size="24" font-weight="900" fill="#221E1B">阶段三：2027.05–2027.07</text>
+        <text x="936" y="92" font-size="21" font-weight="600" fill="#3D3630">全题型与跨预测器迁移</text>
+
+        <polygon points="1330,0 1776,0 1776,126 1330,126 1360,63" fill="#6E533B" stroke="#2B2520" stroke-width="2"/>
+        <text x="1382" y="50" font-size="24" font-weight="900" fill="#FFFFFF">阶段四：2027.08–2027.10</text>
+        <text x="1382" y="92" font-size="21" font-weight="600" fill="#FAF8F4">长周期结算与项目验收</text>
+      </svg>
+
+      <div class="stage-grid">
+        <div class="scard beige">
+          <div class="s-pill meta"><p>当前首期推进</p></div>
+          <h2>定规范与小闭环</h2>
+          <p class="stxt">冻结状态与等价核验规则，搭好防泄漏沙盒与初始强化学习试点。</p>
+        </div>
+
+        <div class="scard focus">
+          <div class="s-pill meta"><p>关键冲刺期</p></div>
+          <h2>4 月中期核心对照</h2>
+          <p class="stxt">扩至更多事件家族，跑通配对约束、多基线与三级市场可见性实验。</p>
+        </div>
+
+        <div class="scard mid">
+          <div class="s-pill meta"><p>横向扩展期</p></div>
+          <h2>全题型与跨模迁移</h2>
+          <p class="stxt">扩向多选、数值与排名题型，检验策略迁移新预测器的稳健性。</p>
+        </div>
+
+        <div class="scard">
+          <div class="s-pill meta"><p>收官验收期</p></div>
+          <h2>结算与成果交卷</h2>
+          <p class="stxt">集中清算封存前瞻，核算出纸面盈亏，完成开源代码与论文收尾。</p>
+        </div>
+      </div>
+
+      <div class="milestone-band">
+        <div class="mbox brick">
+          <h3>2027 年 4 月中期节点（决定正式立项等级）</h3>
+          <p>交付可复现配对训练代码、多基线对比及阶段分析报告，全力冲刺优良评级。</p>
+        </div>
+        <div class="mbox">
+          <h3>2027 年 1 月阶段快照与滚动前瞻积累</h3>
+          <p>1 月中旬固定首期分析快照形成初稿，同期滚存开奖前预测档案。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-wrap">
+      <div class="h-rule-light"></div>
+      <footer class="slide-foot meta">
+        <p>进度设计：首期细化排期已逐周分解至次年 1 月，确保预立项后无缝衔接春季扩样阶段</p>
+        <p>南京大学数字经济与管理学院</p>
+      </footer>
+    </div>
+  </div>
+</section>
+<section class="slide" id="s09">
+<div class="slide-canvas">
+    <div class="slide-top">
+      <div class="kicker-row meta">
+        <div class="kicker-pill brick"><p>第六部分 预期成果与未来前景展望</p></div>
+        <div class="kicker-sub"><p>兼顾高水平学术成果、开源生态复现与经济金融实务应用前景</p></div>
+      </div>
+      <h1 class="slide-title">不止一篇论文：交付“样本规范 ＋ 开源原型 ＋ 经济评估”五项成果</h1>
+      <p class="slide-lead">力争交出一套能冲刺顶会、也能供经管与智能决策研究者复用的自适应取证底座。</p>
+      <div class="h-rule-ink" style="margin-top:4px;"></div>
+    </div>
+
+    <div class="out-grid">
+      <div class="deliv-list">
+        <div class="drow beige">
+          <div class="dbadge meta"><p>成果 1</p></div>
+          <div class="dbody">
+            <h2>防泄漏配对样本集与核验规范</h2>
+            <p>覆盖 50–100 个事件家族的来源依赖标注集。</p>
+          </div>
+        </div>
+
+        <div class="drow">
+          <div class="dbadge meta"><p>成果 2</p></div>
+          <div class="dbody">
+            <h2>三层解耦原型系统与开源代码</h2>
+            <p>全链路沙盒回放、训练配置与双轨评测脚本。</p>
+          </div>
+        </div>
+
+        <div class="drow beige">
+          <div class="dbadge meta"><p>成果 3</p></div>
+          <div class="dbody">
+            <h2>系统消融与跨模型迁移报告</h2>
+            <p>量化 Brier、校准度、开销与事件家族置信区间。</p>
+          </div>
+        </div>
+
+        <div class="drow hot">
+          <div class="dbadge meta"><p>成果 4</p></div>
+          <div class="dbody">
+            <h2>高水平学术论文手稿与结题报告</h2>
+            <p>瞄准 ICML / NeurIPS / ICLR 或权威交叉期刊发表。</p>
+          </div>
+        </div>
+
+        <div class="drow">
+          <div class="dbadge meta"><p>成果 5</p></div>
+          <div class="dbody">
+            <h2>真实事件纸面交易应用评估报告</h2>
+            <p>揭示交易摩擦与调用开销下的商业应用边界。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="vision-box">
+        <div class="vb-head">
+          <h2>未来应用前景：走向数字经济决策一线</h2>
+          <p class="meta">让 AI 从被动对话者成长为“懂成本、明边界的理性研究员”</p>
+        </div>
+
+        <svg width="744" height="440" viewBox="0 0 744 440">
+          <line x1="372" y1="215" x2="158" y2="88" stroke="#6E533B" stroke-width="2.2" stroke-dasharray="7 5"/>
+          <line x1="372" y1="215" x2="586" y2="88" stroke="#6E533B" stroke-width="2.2" stroke-dasharray="7 5"/>
+          <line x1="372" y1="215" x2="372" y2="365" stroke="#BD2A1E" stroke-width="2.4" stroke-dasharray="7 5"/>
+
+          <rect x="14" y="24" width="286" height="96" rx="6" fill="#FFFFFF" stroke="#2B2520" stroke-width="1.8"/>
+          <text x="157" y="64" text-anchor="middle" font-size="24" font-weight="900" fill="#221E1B">企业并购与金融研判</text>
+          <text x="157" y="100" text-anchor="middle" font-size="20" font-weight="600" fill="#615850">区分公告新进展与媒体噪音</text>
+
+          <rect x="444" y="24" width="286" height="96" rx="6" fill="#FFFFFF" stroke="#2B2520" stroke-width="1.8"/>
+          <text x="587" y="64" text-anchor="middle" font-size="24" font-weight="900" fill="#221E1B">宏观政策与产业跟踪</text>
+          <text x="587" y="100" text-anchor="middle" font-size="20" font-weight="600" fill="#615850">动态修订前瞻严控调研费</text>
+
+          <rect x="142" y="324" width="460" height="96" rx="6" fill="#EAE4D8" stroke="#2B2520" stroke-width="1.8"/>
+          <text x="372" y="364" text-anchor="middle" font-size="24" font-weight="900" fill="#6E533B">可审计决策智能体底座</text>
+          <text x="372" y="400" text-anchor="middle" font-size="20" font-weight="600" fill="#3D3630">防泄密快照、成本可控、底模即插即换</text>
+
+          <circle cx="372" cy="212" r="88" fill="#BD2A1E" stroke="#2B2520" stroke-width="2.2"/>
+          <text x="372" y="206" text-anchor="middle" font-size="26" font-weight="900" fill="#FFFFFF">自适应取证</text>
+          <text x="372" y="242" text-anchor="middle" font-size="22" font-weight="700" fill="#FAF8F4">理性决策引擎</text>
+        </svg>
+
+        <div class="vb-foot">
+          <p><strong>前景定位：</strong>为大模型迈向主动、可验证且算清经济账的智能助手提供实证路线。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-wrap">
+      <div class="h-rule-light"></div>
+      <footer class="slide-foot meta">
+        <p>预期交付指标完全同步自大创申报书第 11 页五个预期成果条款</p>
+        <p>南京大学数字经济与管理学院</p>
+      </footer>
+    </div>
+  </div>
+</section>
+<section class="slide" id="s10">
+<div class="slide-canvas">
+    <div class="slide-top">
+      <div class="kicker-row meta">
+        <div class="kicker-pill"><p>第七部分 团队支撑与经费使用设想</p></div>
+        <div class="kicker-sub"><p>高年级算法研究与系统工程搭档，兼顾务实算力与接口降本预案</p></div>
+      </div>
+      <h1 class="slide-title">数经院四人梯队＋导师把关，资助聚焦算力训练与前瞻验证</h1>
+      <p class="slide-lead">团队背景与工程能力高度互补，并对尚未齐备的高阶算力与沙盒条件定好务实解决路径。</p>
+      <div class="h-rule-ink" style="margin-top:4px;"></div>
+    </div>
+
+    <div class="tb-grid">
+      <div class="col-panel">
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="cp-pill meta"><p>团队协同分工（数字经济与管理学院）</p></div>
+          <h2>研究｜算法｜评测｜工程四位一体</h2>
+          <div class="member-list">
+            <div class="mrow lead">
+              <div class="m-who"><p class="m-name">李知非</p><p class="m-grade meta">负责人（25 级）</p></div>
+              <p class="m-duty">统筹方案、配对状态设计、停止分析与执笔。</p>
+            </div>
+            <div class="mrow">
+              <div class="m-who"><p class="m-name">邱新聖</p><p class="m-grade meta">核心算法（24 级）</p></div>
+              <p class="m-duty">训练流程构建、条件状态建模与一致性约束。</p>
+            </div>
+            <div class="mrow">
+              <div class="m-who"><p class="m-name">高铭</p><p class="m-grade meta">评测分析（24 级）</p></div>
+              <p class="m-duty">多基线对比、消融统计与典型失败案例归因。</p>
+            </div>
+            <div class="mrow">
+              <div class="m-who"><p class="m-name">陈曦</p><p class="m-grade meta">工程底座（25 级）</p></div>
+              <p class="m-duty">多源数据清洗、防泄漏过滤与纸面账本工程。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="advisor-bar">
+          <p><strong>指导教师：黄海涛 副教授</strong>（主持南大社科、参研国自科面上，曾指导国创/省创及金科国二，全程把关选题与方法论证）。</p>
+        </div>
+      </div>
+
+      <div class="col-panel beige">
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="cp-pill meta"><p>拟资助经费结构规划（待学院统一核定额度）</p></div>
+          <h2>预算集中投向配对实验与前瞻评估</h2>
+          <div class="budget-stack">
+            <div class="bitem">
+              <div class="bitem-head">
+                <h3>1. 计算、分析、测试与 API 费</h3>
+                <div class="btag hot meta"><p>主力支出</p></div>
+              </div>
+              <p class="btxt">支撑 7B–8B 模型 LoRA/RL 训练算力、检索接口与跨底模迁移。</p>
+            </div>
+
+            <div class="bitem">
+              <div class="bitem-head">
+                <h3>2. 文献检索、云节点与出版费</h3>
+                <div class="btag meta"><p>前瞻与发表</p></div>
+              </div>
+              <p class="btxt">支撑全年前瞻防泄漏快照运行、文献下载及学术会议交流润色。</p>
+            </div>
+
+            <div class="bitem">
+              <div class="bitem-head">
+                <h3>3. 调研与报告材料印制费</h3>
+                <div class="btag meta"><p>中期与验收</p></div>
+              </div>
+              <p class="btxt">保障中期、结题报告装订与现场演示物料，按规范专款专用。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="solve-note">
+          <p><strong>算力降本预案：</strong>小样本先行实测单轨成本，依托导师平台＋LoRA 微调＋离线缓存复用稳控开销。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-wrap">
+      <div class="h-rule-light"></div>
+      <footer class="slide-foot meta">
+        <p>说明：正式申报表预算当前为核定前零值占位，将严格依据学校与学院明年批复额度统筹执行</p>
+        <p>南京大学数字经济与管理学院</p>
+      </footer>
+    </div>
+  </div>
+</section>
+<section class="slide" id="s11">
+<div class="slide-canvas">
+    <div class="slide-top">
+      <div class="kicker-row meta">
+        <div class="kicker-pill"><p>第八部分 总结回顾与展望致谢</p></div>
+        <div class="kicker-sub"><p>面向开放域事件预测的智能体自适应信息获取与决策优化研究</p></div>
+      </div>
+      <h1 class="slide-title">认清“手牌现状”、辨明“真新证据”、算出“实际回报”</h1>
+      <p class="slide-lead">将配对强化学习与防泄密纸面经济评估结合，为未来一年扎实科研与经管应用打牢基础。</p>
+      <div class="h-rule-ink" style="margin-top:4px;"></div>
+    </div>
+
+    <div class="close-grid">
+      <div class="recap-stack">
+        <div class="rcard red">
+          <div class="rtag meta"><p>立一个真问题</p></div>
+          <h2>从“无脑多搜”转向“知进退算经济账”</h2>
+          <p class="rtxt">破解同源转载放大与概率不盈利痛点，聚焦已知状态破题。</p>
+        </div>
+
+        <div class="rcard beige">
+          <div class="rtag meta"><p>造一套硬方法</p></div>
+          <h2>三层解耦闭环 ＋ 双配对 ＋ 纸面交易</h2>
+          <p class="rtxt">策略与预测彻底隔离归因，兼顾学术严谨与经管价值。</p>
+        </div>
+
+        <div class="rcard">
+          <div class="rtag meta"><p>交五项实成果</p></div>
+          <h2>紧咬 4 月中期大考，交付开源与论文</h2>
+          <p class="rtxt">依托早训预印本与四季清晰排期，稳健冲刺优质结题。</p>
+        </div>
+      </div>
+
+      <div class="vision-end">
+        <div>
+          <div class="ve-pill meta"><p>汇报完毕，恳请指导</p></div>
+          <div class="ve-quote">
+            <p>先问值不值得查，</p>
+            <p class="hl">再做明智的预测人。</p>
+          </div>
+        </div>
+
+        <div class="ve-team">
+          <p class="vt-k">项目团队与指导支持</p>
+          <p>项目负责人与汇报人：李知非</p>
+          <p>团队核心成员：邱新聖、高铭、陈曦</p>
+          <p>指导教师：黄海涛 副教授</p>
+        </div>
+
+        <div class="ve-ask"><p>敬请各位评委老师批评指正，欢迎提问！</p></div>
+      </div>
+    </div>
+
+    <div class="foot-wrap">
+      <div class="h-rule-light"></div>
+      <footer class="slide-foot meta">
+        <p>备注：自述控制于 5 分钟红线之内；下一页附 2—5 分钟专家问答备查要点供自由切换查阅</p>
+        <p>南京大学数字经济与管理学院</p>
+      </footer>
+    </div>
+  </div>
+</section>
+<section class="slide" id="s12">
+<div class="slide-canvas">
+    <div class="slide-top">
+      <div class="kicker-row meta">
+        <div class="kicker-pill brick"><p>附录备查卡（仅专家 2—5 分钟追问时翻出）</p></div>
+        <div class="kicker-sub"><p>围绕研究创新边界、技术可行性与经管评价严谨性的四问回应</p></div>
+      </div>
+      <h1 class="slide-title">高频评委追问精准防守与方法细节速查表</h1>
+      <p class="slide-lead">台上陈述重在讲顺前景与思路；评委追问细节时，成员可根据以下要点从容作答。</p>
+      <div class="h-rule-ink" style="margin-top:4px;"></div>
+    </div>
+
+    <div class="qa-grid">
+      <div class="qbox">
+        <div class="qhead"><div class="qbadge brick meta"><p>追问 1</p></div><h2>与 CoBRA、AlphaBet 相比，本项目创新在哪？</h2></div>
+        <p class="qans">已有工作侧重单步工具触发；我们在同事件同时点改变已掌握事实，构建条件信息配对＋等价动作散度约束，精细区分转载与新修订。</p>
+      </div>
+
+      <div class="qbox beige">
+        <div class="qhead"><div class="qbadge meta"><p>追问 2</p></div><h2>API 不返概率、7B–8B 算力有限怎么落地训练？</h2></div>
+        <p class="qans">在本地开源底座读有限动作词元对数概率，先跑通无约束配对 SFT/RL 底线，辅以 LoRA、离线缓存复用与小样本成本实测扩容。</p>
+      </div>
+
+      <div class="qbox beige">
+        <div class="qhead"><div class="qbadge meta"><p>追问 3</p></div><h2>怎么防止回放历史新闻里隐含的“未来泄露”？</h2></div>
+        <p class="qans">实施三级市场可见性隔离、发布与抓取双时间戳记录，以及开奖前快照加密封存，检验时按事件家族聚类计算区间，绝不后见造假。</p>
+      </div>
+
+      <div class="qbox">
+        <div class="qhead"><div class="qbadge brick meta"><p>追问 4</p></div><h2>纸面交易测试涉不涉及真钱？低 Brier 也会亏？</h2></div>
+        <p class="qans">全程仅离线事前纸面回放，零真实资金交易。Prophet Arena 证明低 Brier 不必盈利，计入滑点、延迟、盘口深度与调用费才客观。</p>
+      </div>
+    </div>
+
+    <div class="foot-wrap">
+      <div class="h-rule-light"></div>
+      <footer class="slide-foot meta">
+        <p>备查依据：《南京大学大学生创新训练项目计划申请书（2026.11.13）》第 7–15 页与文献综述全稿</p>
+        <p>南京大学数字经济与管理学院</p>
+      </footer>
+    </div>
+  </div>
+</section>
+</body>
+</html>

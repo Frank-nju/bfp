@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P12 专家提问备查 · 2-5 分钟核心学术质疑精准应对</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .qa-grid {
+    flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    gap: 24px; padding: 12px 0;
+  }
+  .qbox {
+    background: var(--white); border: 1.5px solid var(--line); border-radius: 6px;
+    padding: 26px 30px; display: flex; flex-direction: column; justify-content: center; gap: 12px;
+  }
+  .qbox.beige { background: var(--beige-soft); }
+  .qhead { display: flex; align-items: center; gap: 14px; }
+  .qbadge { padding: 5px 14px; border-radius: 4px; background: var(--brown); flex-shrink: 0; }
+  .qbadge.brick { background: var(--brick); }
+  .qbadge p { font-size: 20px; font-weight: 800; color: #FFFFFF; line-height: 1.2; }
+  .qbox h2 { font-size: 28px; font-weight: 900; color: var(--ink); line-height: 1.3; }
+  .qbox p.qans { font-size: 27px; line-height: 1.5; color: var(--body); }
+</style>
+</head>
+<body>
+  <div class="slide-canvas">
+    <div class="slide-top">
+      <div class="kicker-row meta">
+        <div class="kicker-pill brick"><p>附录备查卡（仅专家 2—5 分钟追问时翻出）</p></div>
+        <div class="kicker-sub"><p>围绕研究创新边界、技术可行性与经管评价严谨性的四问回应</p></div>
+      </div>
+      <h1 class="slide-title">高频评委追问精准防守与方法细节速查表</h1>
+      <p class="slide-lead">台上陈述重在讲顺前景与思路；评委追问细节时，成员可根据以下要点从容作答。</p>
+      <div class="h-rule-ink" style="margin-top:4px;"></div>
+    </div>
+
+    <div class="qa-grid">
+      <div class="qbox">
+        <div class="qhead"><div class="qbadge brick meta"><p>追问 1</p></div><h2>与 CoBRA、AlphaBet 相比，本项目创新在哪？</h2></div>
+        <p class="qans">已有工作侧重单步工具触发；我们在同事件同时点改变已掌握事实，构建条件信息配对＋等价动作散度约束，精细区分转载与新修订。</p>
+      </div>
+
+      <div class="qbox beige">
+        <div class="qhead"><div class="qbadge meta"><p>追问 2</p></div><h2>API 不返概率、7B–8B 算力有限怎么落地训练？</h2></div>
+        <p class="qans">在本地开源底座读有限动作词元对数概率，先跑通无约束配对 SFT/RL 底线，辅以 LoRA、离线缓存复用与小样本成本实测扩容。</p>
+      </div>
+
+      <div class="qbox beige">
+        <div class="qhead"><div class="qbadge meta"><p>追问 3</p></div><h2>怎么防止回放历史新闻里隐含的“未来泄露”？</h2></div>
+        <p class="qans">实施三级市场可见性隔离、发布与抓取双时间戳记录，以及开奖前快照加密封存，检验时按事件家族聚类计算区间，绝不后见造假。</p>
+      </div>
+
+      <div class="qbox">
+        <div class="qhead"><div class="qbadge brick meta"><p>追问 4</p></div><h2>纸面交易测试涉不涉及真钱？低 Brier 也会亏？</h2></div>
+        <p class="qans">全程仅离线事前纸面回放，零真实资金交易。Prophet Arena 证明低 Brier 不必盈利，计入滑点、延迟、盘口深度与调用费才客观。</p>
+      </div>
+    </div>
+
+    <div class="foot-wrap">
+      <div class="h-rule-light"></div>
+      <footer class="slide-foot meta">
+        <p>备查依据：《南京大学大学生创新训练项目计划申请书（2026.11.13）》第 7–15 页与文献综述全稿</p>
+        <p>南京大学数字经济与管理学院</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

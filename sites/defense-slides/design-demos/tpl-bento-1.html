@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>新模板 A（苹果 Bento 便当格）· 全局总览页</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #F2F2F5; color: #1D1D1F;
+    font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    width: 1920px; height: 1080px;
+    padding: 48px 64px 48px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .header-row {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-size: 52px; font-weight: 900; line-height: 1.18; color: #1D1D1F;
+    letter-spacing: -0.02em;
+  }
+  .meta-right { font-size: 20px; font-weight: 600; color: #4A4A50; text-align: right; }
+
+  .bento {
+    flex: 1;
+    display: grid; gap: 22px;
+    grid-template-columns: 1.25fr 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 0.92fr;
+    grid-template-areas:
+      "a b b c"
+      "a d e c"
+      "f f e g";
+  }
+  .tile {
+    background: #FFFFFF; border-radius: 26px;
+    border: 1px solid #DFDFE5;
+    padding: 28px 32px;
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .label { font-size: 20px; font-weight: 700; color: #4E4E56; }
+  .val {
+    font-family: "Bahnschrift", "Noto Sans SC", sans-serif;
+    font-size: 68px; font-weight: 900; line-height: 1; letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums; margin-top: 10px;
+  }
+  .val small { font-size: 30px; font-weight: 700; margin-left: 6px; }
+  .desc { font-size: 24px; line-height: 1.46; color: #2D2D32; margin-top: 10px; }
+
+  .a { grid-area: a; background: #0052CC; color: #FFFFFF; border-color: #0052CC; justify-content: space-between; }
+  .a .label { color: #DAE8FF; }
+  .a .val { font-size: 132px; color: #FFFFFF; margin: 18px 0; }
+  .a .val small { font-size: 46px; }
+  .a .desc { color: #F0F5FF; font-size: 26px; line-height: 1.5; }
+  .a .sub-pill {
+    display: inline-block; width: fit-content;
+    background: rgba(255,255,255,0.18); color: #FFFFFF;
+    padding: 8px 18px; border-radius: 999px; font-size: 20px; font-weight: 700;
+  }
+
+  .b { grid-area: b; }
+  .b .val { color: #B82B20; font-size: 64px; }
+  .c { grid-area: c; }
+  .c .val { color: #0052CC; }
+  .d { grid-area: d; }
+  .d .val { color: #1D1D1F; }
+  .e { grid-area: e; }
+  .e .val { color: #0F6E50; font-size: 60px; }
+  .f { grid-area: f; }
+  .g { grid-area: g; background: #1D1D1F; color: #FFFFFF; border-color: #1D1D1F; }
+  .g .label { color: #C2C2CA; }
+  .g .val { color: #FF8C69; font-size: 54px; }
+  .g .desc { color: #ECECF0; font-size: 24px; }
+
+  .bar-bg { height: 14px; border-radius: 7px; background: #E6E6EC; overflow: hidden; margin: 14px 0 8px; }
+  .bar-fill { height: 100%; width: 76.4%; background: #B82B20; border-radius: 7px; }
+  .dots { display: grid; grid-template-columns: repeat(13, 1fr); gap: 8px; margin-top: 12px; }
+  .dots i { height: 22px; border-radius: 11px; background: #0052CC; display: block; }
+  .dots i.alt { background: #0F6E50; }
+  .dots i.dim { background: #DFDFE6; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="header-row">
+      <h1>BFP 智能取证止损决策系统：一张图看清全部实证进展</h1>
+      <header class="meta-right">南京大学数字经济与管理学院 / 2027 大创预立项</header>
+    </div>
+
+    <div class="bento">
+      <div class="tile a">
+        <div>
+          <div class="label">核心省读实证（181 周末对照）</div>
+          <div class="val">-15.19<small>%</small></div>
+          <p class="desc">不盲目抓废料，少读 165 次额外资料，概率误差反而明显更小。</p>
+        </div>
+        <div class="sub-pill">电影《紫色》同款躲过误判</div>
+      </div>
+
+      <div class="tile b">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <div>
+            <div class="label">昨天真题排雷并连夜锁定未来</div>
+            <div class="val">40 → 26<small>题</small></div>
+          </div>
+          <svg width="260" height="90" viewBox="0 0 260 90">
+            <path d="M 10,30 C 55,25 85,72 135,70 C 180,68 205,22 250,16" fill="none" stroke="#B82B20" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="135" cy="70" r="6" fill="#B82B20"/>
+            <circle cx="250" cy="16" r="7" fill="#0052CC"/>
+          </svg>
+        </div>
+        <p class="desc">发现盲读同源二卡无效及格式失真后，立刻启用两家独立官网把关。</p>
+      </div>
+
+      <div class="tile c">
+        <div>
+          <div class="label">事后核验被拦下来的 165 次查询</div>
+          <div class="val" style="color:#B82B20;">76.4<small>%</small></div>
+          <div class="bar-bg"><div class="bar-fill"></div></div>
+        </div>
+        <p class="desc">165 次停读里，有 126 次只要真读了就会把对的判断推错，只有 39 次略有帮助。</p>
+      </div>
+
+      <div class="tile d">
+        <div class="label">官网实时账单消耗</div>
+        <div class="val">0.18<small>元</small></div>
+        <p class="desc">413 次真实物理调用实扣总费用。</p>
+      </div>
+
+      <div class="tile e">
+        <div>
+          <div class="label">近期出分与大考节奏</div>
+          <div class="val">12 月 9 日</div>
+        </div>
+        <p class="desc">26 题真未来自动验收，赶在 12-11 提交前写进定稿；明春四月冲刺中期大考。</p>
+      </div>
+
+      <div class="tile f">
+        <div>
+          <div class="label">26 题真未来构成（19 基线加 7 跨机构新题）</div>
+          <div class="dots">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i class="alt"></i><i class="alt"></i><i class="alt"></i><i class="alt"></i><i class="alt"></i><i class="alt"></i><i class="alt"></i>
+          </div>
+        </div>
+        <p class="desc">绿点代表全新跨独立机构新题：今晚英国流感已实战翻盘修正，诺如病毒果断拒读。</p>
+      </div>
+
+      <div class="tile g">
+        <div class="label">原题直测教训</div>
+        <div class="val">8 / 19<small>合规</small></div>
+        <p class="desc">无模板加读半数写乱格式。</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

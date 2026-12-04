@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P02 概念界定与数经视角 · 什么是开放域事件预测智能体</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .intro-grid {
+    flex: 1; display: grid; grid-template-columns: 790px 1fr; gap: 36px;
+    padding: 10px 0; align-items: stretch;
+  }
+  .obj-box {
+    background: var(--beige-soft); border: 1.5px solid var(--line); border-radius: 6px;
+    padding: 24px 28px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .sec-tag {
+    width: fit-content; padding: 4px 14px; border-radius: 4px; background: var(--brown);
+    margin-bottom: 8px;
+  }
+  .sec-tag.brick { background: var(--brick); }
+  .sec-tag p { font-size: 20px; font-weight: 800; color: #FFFFFF; }
+  .obj-box h2 { font-size: 31px; font-weight: 900; color: var(--ink); margin-bottom: 4px; }
+  .obj-sub { font-size: 23px; line-height: 1.42; color: var(--body); }
+
+  .scene-foot {
+    background: var(--white); border: 1.5px solid var(--brown-line); border-radius: 4px;
+    padding: 18px 22px;
+  }
+  .scene-foot p { font-size: 27px; line-height: 1.45; color: var(--ink); }
+  .scene-foot strong { color: var(--brick); }
+
+  .de-col {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+  }
+  .de-header h2 { font-size: 31px; font-weight: 900; color: var(--ink); }
+  .de-card {
+    background: var(--white); border: 1.5px solid var(--line); border-radius: 6px;
+    padding: 20px 26px; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px;
+  }
+  .de-card.beige { background: var(--beige-soft); }
+  .de-top { display: flex; align-items: center; gap: 14px; }
+  .epill { width: fit-content; padding: 4px 12px; border-radius: 4px; background: var(--brick); flex-shrink: 0; }
+  .de-card.beige .epill { background: var(--brown); }
+  .epill p { font-size: 19px; font-weight: 800; color: #FFFFFF; }
+  .de-card h3 { font-size: 28px; font-weight: 900; color: var(--ink); }
+  .de-card p.etxt { font-size: 27px; line-height: 1.46; color: var(--body); }
+</style>
+</head>
+<body>
+  <div class="slide-canvas">
+    <div class="slide-top">
+      <div class="kicker-row meta">
+        <div class="kicker-pill"><p>第一部分 概念界定与数经视角</p></div>
+        <div class="kicker-sub"><p>先界定“预测智能体”，再说明它为何属于数字经济学研究</p></div>
+      </div>
+      <h1 class="slide-title">开放域事件预测智能体：结局揭晓前“权衡成本取证”的决策者</h1>
+      <p class="slide-lead">不是靠背书回答静态常识，而是在事件定案前主动调研、甄别信号并输出概率。</p>
+      <div class="h-rule-ink" style="margin-top:4px;"></div>
+    </div>
+
+    <div class="intro-grid">
+      <div class="obj-box">
+        <div>
+          <div class="sec-tag meta"><p>一、研究对象定位</p></div>
+          <h2>从“静态背题”转向“动态前瞻预测”</h2>
+          <p class="obj-sub meta">横跨金融、政策与产业预期，支持是非、单选与数值研判</p>
+        </div>
+
+        <svg width="730" height="390" viewBox="0 0 730 390">
+          <rect x="6" y="10" width="718" height="114" rx="6" fill="#FFFFFF" stroke="#B59F89" stroke-width="1.6"/>
+          <text x="26" y="52" font-size="24" font-weight="900" fill="#615850">传统大模型静态问答（事实已成过去）</text>
+          <text x="26" y="94" font-size="21" font-weight="600" fill="#615850">靠参数记忆作答，静态题库易背题、无取材约束</text>
+
+          <rect x="6" y="144" width="718" height="232" rx="6" fill="#FFFFFF" stroke="#BD2A1E" stroke-width="2.2"/>
+          <rect x="24" y="164" width="246" height="40" rx="4" fill="#BD2A1E"/>
+          <text x="147" y="191" text-anchor="middle" font-size="21" font-weight="900" fill="#FFFFFF">开放域事件预测智能体</text>
+          <text x="286" y="191" font-size="21" font-weight="800" fill="#6E533B">核心：开奖前自主决定怎么查</text>
+
+          <rect x="24" y="226" width="146" height="126" rx="5" fill="#FAF8F4" stroke="#2B2520" stroke-width="1.6"/>
+          <text x="97" y="276" text-anchor="middle" font-size="23" font-weight="900" fill="#221E1B">① 主动检索</text>
+          <text x="97" y="318" text-anchor="middle" font-size="19" font-weight="600" fill="#615850">搜寻新闻线索</text>
+
+          <line x1="170" y1="289" x2="196" y2="289" stroke="#2B2520" stroke-width="2.2"/>
+          <polygon points="194,282 206,289 194,296" fill="#2B2520"/>
+
+          <rect x="208" y="226" width="146" height="126" rx="5" fill="#EAE4D8" stroke="#2B2520" stroke-width="1.6"/>
+          <text x="281" y="276" text-anchor="middle" font-size="23" font-weight="900" fill="#221E1B">② 辨明增量</text>
+          <text x="281" y="318" text-anchor="middle" font-size="19" font-weight="600" fill="#3D3630">剔除重复噪音</text>
+
+          <line x1="354" y1="289" x2="380" y2="289" stroke="#2B2520" stroke-width="2.2"/>
+          <polygon points="378,282 390,289 378,296" fill="#2B2520"/>
+
+          <rect x="392" y="226" width="146" height="126" rx="5" fill="#FAF8F4" stroke="#2B2520" stroke-width="1.6"/>
+          <text x="465" y="276" text-anchor="middle" font-size="23" font-weight="900" fill="#221E1B">③ 适时停手</text>
+          <text x="465" y="318" text-anchor="middle" font-size="19" font-weight="600" fill="#615850">守住预算红线</text>
+
+          <line x1="538" y1="289" x2="564" y2="289" stroke="#BD2A1E" stroke-width="2.4"/>
+          <polygon points="562,282 574,289 562,296" fill="#BD2A1E"/>
+
+          <rect x="576" y="226" width="128" height="126" rx="5" fill="#BD2A1E"/>
+          <text x="640" y="276" text-anchor="middle" font-size="23" font-weight="900" fill="#FFFFFF">④ 报概率</text>
+          <text x="640" y="318" text-anchor="middle" font-size="19" font-weight="600" fill="#FAF8F4">开奖前封存</text>
+        </svg>
+
+        <div class="scene-foot">
+          <p><strong>典型场景：</strong>企业并购审批、利率政策转向与市场价格跟踪。</p>
+        </div>
+      </div>
+
+      <div class="de-col">
+        <div class="de-header">
+          <div class="sec-tag brick meta"><p>二、为什么由数字经济团队来做</p></div>
+          <h2>信息经济学在智能体时代的三个核心映射</h2>
+        </div>
+
+        <div class="de-card">
+          <div class="de-top"><div class="epill meta"><p>命题 1｜搜寻成本</p></div><h3>信息并非免费，必须权衡边际成本与收益</h3></div>
+          <p class="etxt">每次检索和推理都有真实资金与算力成本，核心正是在边际收益下寻找最优停手点。</p>
+        </div>
+
+        <div class="de-card beige">
+          <div class="de-top"><div class="epill meta"><p>命题 2｜信号独立性</p></div><h3>媒体广泛转载不等于真有新消息</h3></div>
+          <p class="etxt">数字平台充斥二手回音室，需像市场辨识噪声交易那样，严格区分重复转载与独立新据。</p>
+        </div>
+
+        <div class="de-card">
+          <div class="de-top"><div class="epill meta"><p>命题 3｜经济转化</p></div><h3>概率分好看未必真能在市场赚回成本</h3></div>
+          <p class="etxt">计入交易滑点、价差与检索费用后还能否净盈利？这需要借助经管交易账本实证检验。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-wrap">
+      <div class="h-rule-light"></div>
+      <footer class="slide-foot meta">
+        <p>导言承接：确立“搜寻有成本、信号看独立、准度算实益”的数经视角后，下一页剖析现有盲搜为何失灵</p>
+        <p>南京大学数字经济与管理学院</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

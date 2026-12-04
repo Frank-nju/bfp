@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>新模板 A（苹果 Bento 便当格）· 真题反转与破局页</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #F2F2F5; color: #1D1D1F;
+    font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    width: 1920px; height: 1080px;
+    padding: 48px 64px 48px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .top { margin-bottom: 18px; }
+  .meta-top { font-size: 20px; font-weight: 700; color: #0052CC; margin-bottom: 8px; }
+  h1 { font-size: 48px; font-weight: 900; line-height: 1.22; color: #1D1D1F; }
+
+  .bento {
+    flex: 1;
+    display: grid; gap: 22px;
+    grid-template-columns: 1.05fr 1fr 1fr;
+    grid-template-rows: 1fr 0.92fr;
+    grid-template-areas:
+      "left chart1 chart2"
+      "left flu dec9";
+  }
+  .tile {
+    background: #FFFFFF; border-radius: 26px; border: 1px solid #DFDFE5;
+    padding: 30px 34px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .left {
+    grid-area: left; background: #1D1D1F; color: #FFFFFF; border-color: #1D1D1F;
+  }
+  .chart1 { grid-area: chart1; }
+  .chart2 { grid-area: chart2; }
+  .flu { grid-area: flu; background: #EAF2FF; border-color: #C3D8FA; }
+  .dec9 { grid-area: dec9; background: #B82B20; color: #FFFFFF; border-color: #B82B20; }
+
+  .left h2 { font-size: 34px; font-weight: 900; color: #FFFFFF; margin-bottom: 12px; }
+  .left .blk { border-top: 1px solid #3A3A40; padding-top: 18px; }
+  .left b { font-size: 26px; font-weight: 800; color: #FF8C69; display: block; margin-bottom: 8px; }
+  .left p { font-size: 24px; line-height: 1.5; color: #E2E2E8; }
+
+  .k { font-size: 20px; font-weight: 700; color: #4E4E56; }
+  .n { font-family: "Bahnschrift", "Noto Sans SC", sans-serif; font-size: 56px; font-weight: 900; line-height: 1.05; color: #1D1D1F; margin: 8px 0; }
+  .p24 { font-size: 24px; line-height: 1.48; color: #2D2D32; }
+  .dec9 .k { color: #FFE5E2; }
+  .dec9 .n { color: #FFFFFF; font-size: 72px; }
+  .dec9 .p24 { color: #FFF5F4; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="top">
+      <header class="meta-top">昨天官方非思考接口实时闭环（2026 年 12 月 3 日）</header>
+      <h1>真题不给面子：盲抓二手同源消息白烧钱，连夜立下“两家官网交叉把关”新规矩</h1>
+    </div>
+
+    <div class="bento">
+      <div class="tile left">
+        <h2>真实接口踩出的两个坑</h2>
+        <div class="blk">
+          <b>坑一：同源二卡花冤枉钱没净胜</b>
+          <p>40 道已开标真题实测，塞入第二份同源消息后字数多烧 +36.2%，答对反从 30.0% 掉到 27.5%。</p>
+        </div>
+        <div class="blk">
+          <b>坑二：不锁模板时多读就写乱</b>
+          <p>换成 19 道贴近现实的原题直测，一多塞材料模型就写串格式或截断，仅剩 8 到 9 题合格。</p>
+        </div>
+        <div class="blk">
+          <b style="color:#69B3FF;">当晚立规升级</b>
+          <p>第二条来源必须来自互不从属的官方机构且卡在开奖前安全窗，随即封存 26 道真未来新题。</p>
+        </div>
+      </div>
+
+      <div class="tile chart1">
+        <div>
+          <div class="k">40 题已开标准确率对比</div>
+          <div class="n" style="color:#B82B20;">30.0% → 27.5%</div>
+        </div>
+        <svg width="520" height="120" viewBox="0 0 520 120">
+          <text x="0" y="34" font-size="22" font-weight="700" fill="#1D1D1F">单看核心</text>
+          <rect x="116" y="10" width="180" height="32" rx="8" fill="#0052CC"/>
+          <text x="310" y="34" font-size="22" font-weight="800" fill="#0052CC">12 / 40</text>
+          <text x="0" y="92" font-size="22" font-weight="700" fill="#B82B20">硬加同源</text>
+          <rect x="116" y="68" width="165" height="32" rx="8" fill="#B82B20"/>
+          <text x="295" y="92" font-size="22" font-weight="800" fill="#B82B20">11 / 40（多烧 36% 字）</text>
+        </svg>
+        <p class="p24">多花字数净胜场数为零。</p>
+      </div>
+
+      <div class="tile chart2">
+        <div>
+          <div class="k">19 题原题按规交卷率</div>
+          <div class="n" style="color:#0052CC;">57.9% → 42.1%</div>
+        </div>
+        <svg width="500" height="120" viewBox="0 0 500 120">
+          <text x="0" y="34" font-size="22" font-weight="700" fill="#1D1D1F">克制直答</text>
+          <rect x="130" y="10" width="270" height="32" rx="8" fill="#0052CC"/>
+          <text x="414" y="34" font-size="22" font-weight="800" fill="#0052CC">11 / 19</text>
+          <text x="0" y="92" font-size="22" font-weight="700" fill="#B82B20">老规多读</text>
+          <rect x="130" y="68" width="196" height="32" rx="8" fill="#B82B20"/>
+          <text x="340" y="92" font-size="22" font-weight="800" fill="#B82B20">8 / 19 合规</text>
+        </svg>
+        <p class="p24">材料过多直接挤爆回答长度。</p>
+      </div>
+
+      <div class="tile flu">
+        <div>
+          <div class="k" style="color:#0052CC;">今晚实战：英国流感与诺如病毒</div>
+          <div class="n" style="color:#0052CC;">两家官网改判</div>
+        </div>
+        <p class="p24">医院单源判不会创新高，接入社区全科医师周报后改判会；诺如病毒遇泛欧噪声果断拒读。</p>
+      </div>
+
+      <div class="tile dec9">
+        <div>
+          <div class="k">定时结算大考验收</div>
+          <div class="n">12 月 9 日</div>
+        </div>
+        <p class="p24">26 题真未来将在交 PPT 截止前两天自动开奖定稿。</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

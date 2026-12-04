@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P10 团队梯队与经费思路 · 优势互补配置与关键瓶颈解决路径</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .tb-grid {
+    flex: 1; display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 36px;
+    padding: 10px 0; align-items: stretch;
+  }
+  .col-panel {
+    background: var(--white); border: 1.5px solid var(--line); border-radius: 6px;
+    padding: 24px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+  }
+  .col-panel.beige { background: var(--beige-soft); }
+  .cp-pill { width: fit-content; padding: 4px 14px; border-radius: 4px; background: var(--brown); margin-bottom: 8px; }
+  .col-panel.beige .cp-pill { background: var(--brick); }
+  .cp-pill p { font-size: 19px; font-weight: 800; color: #FFFFFF; }
+  .col-panel h2 { font-size: 29px; font-weight: 900; color: var(--ink); margin-bottom: 10px; }
+
+  .member-list { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+  .mrow {
+    flex: 1; background: var(--paper); border: 1px solid var(--brown-line); border-radius: 4px;
+    padding: 12px 18px; display: grid; grid-template-columns: 162px 1fr; gap: 14px; align-items: center;
+  }
+  .mrow.lead { background: var(--beige); border-color: var(--line); }
+  .m-who { display: flex; flex-direction: column; gap: 2px; }
+  .m-name { font-size: 24px; font-weight: 900; color: var(--ink); }
+  .mrow.lead .m-name { color: var(--brick); }
+  .m-grade { font-size: 18px; font-weight: 700; color: var(--brown); }
+  .m-duty { font-size: 26px; line-height: 1.38; color: var(--body); }
+
+  .advisor-bar {
+    background: var(--beige); border: 1.5px solid var(--line); border-radius: 4px;
+    padding: 16px 20px;
+  }
+  .advisor-bar p { font-size: 26px; line-height: 1.44; color: var(--ink); }
+  .advisor-bar strong { color: var(--brick); }
+
+  .budget-stack { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+  .bitem {
+    flex: 1; background: var(--white); border: 1px solid var(--brown-line); border-radius: 4px;
+    padding: 16px 20px; display: flex; flex-direction: column; justify-content: center; gap: 6px;
+  }
+  .bitem-head { display: flex; justify-content: space-between; align-items: center; }
+  .bitem-head h3 { font-size: 26px; font-weight: 900; color: var(--ink); }
+  .btag { padding: 3px 11px; border-radius: 4px; background: var(--beige); flex-shrink: 0; }
+  .btag.hot { background: var(--brick); }
+  .btag p { font-size: 18px; font-weight: 800; color: var(--ink); }
+  .btag.hot p { color: #FFFFFF; }
+  .bitem p.btxt { font-size: 26px; line-height: 1.4; color: var(--body); }
+
+  .solve-note {
+    background: var(--white); border: 1.5px solid var(--brick); border-radius: 4px;
+    padding: 16px 20px;
+  }
+  .solve-note p { font-size: 26px; line-height: 1.44; color: var(--ink); }
+  .solve-note strong { color: var(--brick); }
+</style>
+</head>
+<body>
+  <div class="slide-canvas">
+    <div class="slide-top">
+      <div class="kicker-row meta">
+        <div class="kicker-pill"><p>第七部分 团队支撑与经费使用设想</p></div>
+        <div class="kicker-sub"><p>高年级算法研究与系统工程搭档，兼顾务实算力与接口降本预案</p></div>
+      </div>
+      <h1 class="slide-title">数经院四人梯队＋导师把关，资助聚焦算力训练与前瞻验证</h1>
+      <p class="slide-lead">团队背景与工程能力高度互补，并对尚未齐备的高阶算力与沙盒条件定好务实解决路径。</p>
+      <div class="h-rule-ink" style="margin-top:4px;"></div>
+    </div>
+
+    <div class="tb-grid">
+      <div class="col-panel">
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="cp-pill meta"><p>团队协同分工（数字经济与管理学院）</p></div>
+          <h2>研究｜算法｜评测｜工程四位一体</h2>
+          <div class="member-list">
+            <div class="mrow lead">
+              <div class="m-who"><p class="m-name">李知非</p><p class="m-grade meta">负责人（25 级）</p></div>
+              <p class="m-duty">统筹方案、配对状态设计、停止分析与执笔。</p>
+            </div>
+            <div class="mrow">
+              <div class="m-who"><p class="m-name">邱新聖</p><p class="m-grade meta">核心算法（24 级）</p></div>
+              <p class="m-duty">训练流程构建、条件状态建模与一致性约束。</p>
+            </div>
+            <div class="mrow">
+              <div class="m-who"><p class="m-name">高铭</p><p class="m-grade meta">评测分析（24 级）</p></div>
+              <p class="m-duty">多基线对比、消融统计与典型失败案例归因。</p>
+            </div>
+            <div class="mrow">
+              <div class="m-who"><p class="m-name">陈曦</p><p class="m-grade meta">工程底座（25 级）</p></div>
+              <p class="m-duty">多源数据清洗、防泄漏过滤与纸面账本工程。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="advisor-bar">
+          <p><strong>指导教师：黄海涛 副教授</strong>（主持南大社科、参研国自科面上，曾指导国创/省创及金科国二，全程把关选题与方法论证）。</p>
+        </div>
+      </div>
+
+      <div class="col-panel beige">
+        <div style="flex:1; display:flex; flex-direction:column;">
+          <div class="cp-pill meta"><p>拟资助经费结构规划（待学院统一核定额度）</p></div>
+          <h2>预算集中投向配对实验与前瞻评估</h2>
+          <div class="budget-stack">
+            <div class="bitem">
+              <div class="bitem-head">
+                <h3>1. 计算、分析、测试与 API 费</h3>
+                <div class="btag hot meta"><p>主力支出</p></div>
+              </div>
+              <p class="btxt">支撑 7B–8B 模型 LoRA/RL 训练算力、检索接口与跨底模迁移。</p>
+            </div>
+
+            <div class="bitem">
+              <div class="bitem-head">
+                <h3>2. 文献检索、云节点与出版费</h3>
+                <div class="btag meta"><p>前瞻与发表</p></div>
+              </div>
+              <p class="btxt">支撑全年前瞻防泄漏快照运行、文献下载及学术会议交流润色。</p>
+            </div>
+
+            <div class="bitem">
+              <div class="bitem-head">
+                <h3>3. 调研与报告材料印制费</h3>
+                <div class="btag meta"><p>中期与验收</p></div>
+              </div>
+              <p class="btxt">保障中期、结题报告装订与现场演示物料，按规范专款专用。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="solve-note">
+          <p><strong>算力降本预案：</strong>小样本先行实测单轨成本，依托导师平台＋LoRA 微调＋离线缓存复用稳控开销。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-wrap">
+      <div class="h-rule-light"></div>
+      <footer class="slide-foot meta">
+        <p>说明：正式申报表预算当前为核定前零值占位，将严格依据学校与学院明年批复额度统筹执行</p>
+        <p>南京大学数字经济与管理学院</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

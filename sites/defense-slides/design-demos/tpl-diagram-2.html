@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>新模板 C（图谱箭头企业架构版）· 实施计划与经费账本</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #F3F7FC; color: #0B2545;
+    font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    width: 1920px; height: 1080px;
+    padding: 50px 72px 46px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  h1 { font-size: 50px; font-weight: 900; line-height: 1.2; color: #0B2545; }
+  .sub { font-size: 24px; color: #364E6B; margin-top: 8px; }
+  .sec-label { font-size: 20px; font-weight: 800; color: #165EB8; margin-bottom: 12px; }
+
+  .roadmap { display: flex; height: 144px; width: 1776px; }
+  .node {
+    flex: 1; height: 144px; background: #165EB8; color: #FFFFFF;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 0 34px 0 60px;
+    clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 50%, calc(100% - 34px) 100%, 0 100%, 34px 50%);
+    margin-right: -16px;
+  }
+  .node:first-child {
+    clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 50%, calc(100% - 34px) 100%, 0 100%);
+    padding-left: 34px; background: #B54B0D;
+  }
+  .node:nth-child(3) { background: #0E6E58; }
+  .node:nth-child(4) { background: #0B2545; margin-right: 0; }
+  .node b { font-size: 28px; font-weight: 900; }
+  .node span { font-size: 20px; color: #F0F6FC; margin-top: 6px; line-height: 1.35; }
+
+  .budget-grid {
+    display: grid; grid-template-columns: 760px 1fr; gap: 48px; align-items: stretch;
+  }
+  .real-bill {
+    background: #0B2545; color: #FFFFFF; padding: 36px 40px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .real-bill h2 { font-size: 28px; font-weight: 800; color: #90C2FF; }
+  .bill-num {
+    font-family: "Bahnschrift", "Noto Sans SC", sans-serif;
+    font-size: 96px; font-weight: 900; line-height: 1; color: #FFFFFF;
+    margin: 12px 0;
+  }
+  .real-bill p { font-size: 24px; line-height: 1.56; color: #DCE6F2; }
+
+  .alloc {
+    background: #FFFFFF; border: 2.5px solid #0B2545; padding: 32px 38px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .alloc h2 { font-size: 28px; font-weight: 800; color: #0B2545; margin-bottom: 12px; }
+  .row { display: grid; grid-template-columns: 290px 1fr 100px; gap: 18px; align-items: center; margin-bottom: 14px; }
+  .row b { font-size: 22px; color: #0B2545; }
+  .track { height: 22px; background: #E3ECF7; }
+  .fill { height: 100%; background: #165EB8; }
+  .pct { font-size: 24px; font-weight: 900; text-align: right; color: #165EB8; font-variant-numeric: tabular-nums; }
+  .alloc p { font-size: 24px; line-height: 1.48; color: #243C5A; border-top: 1px solid #CFDCEB; padding-top: 14px; }
+
+  .foot { font-size: 18px; color: #405978; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div>
+      <h1>路线图与经费账本：今年先看真结果，明春冲刺中期硬指标</h1>
+      <p class="sub">预立项分数将与明年 4 月中期平均计算，我们已用极低真实耗费把工程跑通</p>
+    </div>
+
+    <div>
+      <div class="sec-label">全周期刚性时间节点（紧贴交稿与学院中期评审）</div>
+      <div class="roadmap">
+        <div class="node"><b>2026.12.09</b><span>26 题真未来出分，抢在 12-11 前写入定稿</span></div>
+        <div class="node"><b>2027.01</b><span>评估主会窗口（摘要 1-14、全文 1-22）</span></div>
+        <div class="node"><b>2027.02–04 中期</b><span>保底交付：40+ 题多底模与思考版大对照</span></div>
+        <div class="node"><b>2027.05–11 结题</b><span>冲刺工作论文、成本工具与软著</span></div>
+      </div>
+    </div>
+
+    <div class="budget-grid">
+      <div class="real-bill">
+        <div>
+          <h2>真实账号实扣基准</h2>
+          <div class="bill-num">0.18 元</div>
+        </div>
+        <p>截至 12 月 3 日跑完 540 条预测、413 次官方实时调用，余额从 37.93 降至 37.75 元。这证明工程框架极端省钱，绝不拿预算乱烧废话。</p>
+      </div>
+
+      <div class="alloc">
+        <h2>正式申报经费按工作量据实配比（金额据申报书填入）</h2>
+        <div>
+          <div class="row"><b>多思考模型消融调用</b><div class="track"><div class="fill" style="width:35%"></div></div><div class="pct">~35%</div></div>
+          <div class="row"><b>云主机定时抓数存储</b><div class="track"><div class="fill" style="width:25%;background:#0E6E58"></div></div><div class="pct" style="color:#0E6E58">~25%</div></div>
+          <div class="row"><b>文献资料与学术交流</b><div class="track"><div class="fill" style="width:25%;background:#5A4099"></div></div><div class="pct" style="color:#5A4099">~25%</div></div>
+          <div class="row"><b>报告印制与现场物料</b><div class="track"><div class="fill" style="width:15%;background:#B54B0D"></div></div><div class="pct" style="color:#B54B0D">~15%</div></div>
+        </div>
+        <p>后续开支核心落在高单价长思考模型对照及全年服务器自动封存运维，严格按核定额度执行。</p>
+      </div>
+    </div>
+
+    <footer class="foot">注：预立项阶段不淘汰项目，明春 4 月中期考核分将决定正式立项等级与拨款。</footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>方向 3 案例与规模验证 · 南大书院双字体手卷</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #F6F4F9; color: #1B181E;
+    font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    width: 1920px; height: 1080px;
+    display: grid; grid-template-rows: 162px minmax(0, 1fr) 78px;
+  }
+  .top {
+    padding: 38px 80px 0;
+    border-bottom: 1px solid #CFC6DA;
+  }
+  .kicker { font-size: 20px; font-weight: 700; color: #66266B; margin-bottom: 8px; }
+  h1 {
+    font-family: "Noto Serif SC", "Georgia", serif;
+    font-size: 46px; font-weight: 900; line-height: 1.22; color: #1B181E;
+    text-wrap: balance;
+  }
+
+  .grid {
+    padding: 24px 80px 18px;
+    min-height: 0;
+    display: grid; grid-template-columns: 740px 1fr; gap: 60px;
+  }
+
+  /* 左侧：《紫色》票房个案叙事 */
+  .story-side {
+    min-height: 0;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .story-head {
+    font-family: "Noto Serif SC", serif;
+    font-size: 27px; font-weight: 800; color: #66266B;
+    border-bottom: 2px solid #66266B; padding-bottom: 10px;
+  }
+  .case-step {
+    border-left: 4px solid #66266B; padding-left: 20px; margin: 4px 0;
+  }
+  .case-step.bad { border-left-color: #C23B2B; }
+  .case-step b {
+    font-family: "Georgia", "Noto Serif SC", serif;
+    font-size: 40px; font-weight: 700; color: #66266B; display: block; line-height: 1.05;
+  }
+  .case-step.bad b { color: #C23B2B; }
+  .case-step span { font-size: 24px; font-weight: 800; color: #1B181E; display: block; margin: 4px 0; }
+  .case-step p { font-size: 24px; line-height: 1.42; color: #2D2933; }
+  .lead-footnote { font-size: 18px; color: #4E4A56; }
+
+  /* 右侧：181 周末 Tufte 点阵 + 结论图版 */
+  .plate-side {
+    min-height: 0;
+    border-left: 1px solid #CFC6DA; padding-left: 52px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .bignums {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 36px;
+    border-bottom: 1px solid #CFC6DA; padding-bottom: 14px;
+  }
+  .bignum b {
+    font-family: "Georgia", "Noto Serif SC", serif;
+    font-size: 56px; font-weight: 700; line-height: 1.02; color: #66266B; display: block;
+  }
+  .bignum.warn b { color: #C23B2B; }
+  .bignum span { font-size: 24px; line-height: 1.38; color: #2D2933; display: block; margin-top: 6px; }
+  .plate-note { font-size: 18px; color: #4E4A56; }
+
+  .mini-ruler {
+    display: grid; grid-template-columns: 1fr 1fr 1fr 1.45fr 1fr;
+    border-top: 1px solid #CFC6DA; height: 78px;
+  }
+  .rseg {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 600; color: #4A4552;
+    background: #EFEBF4; border-right: 1px solid #D3CCDC;
+  }
+  .rseg.cur { background: #66266B; color: #FFFFFF; font-weight: 800; font-size: 20px; }
+  .rseg.next { background: #2D2634; color: #EFEBF4; border-right: 0; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="top">
+      <header class="kicker meta">案例铁证与规模算账：1986 年票房真实一幕到 181 个未见周末</header>
+      <h1>电影《紫色》少读一次躲过误判，放大到千次决策里七成六被拦材料都会带偏</h1>
+    </div>
+
+    <div class="grid">
+      <div class="story-side">
+        <div class="story-head">真实一幕：1986 年北美《紫色》连庄预测</div>
+
+        <div class="case-step">
+          <b>46.42%</b>
+          <span>未看附加卡片：保持克制不瞎押</span>
+          <p>只凭基本票房表现判断连庄概率低于一半，拒绝贸然押注卫冕。</p>
+        </div>
+
+        <div class="case-step bad">
+          <b>49.08%</b>
+          <span>强行加读卡片：反而误抬至错判边缘</span>
+          <p>看完附加卡被局部利好冲昏头脑，结果下周真把冠军丢给了《比弗利山落魄记》。</p>
+        </div>
+
+        <div class="case-step">
+          <b>果断停手</b>
+          <span>停读开关一算收益太低直接止损</span>
+          <p>既没花那笔多余查询预算，又原地保住了不押错的冷静判断。</p>
+        </div>
+
+        <footer class="lead-footnote">另注：补充票房竞争差距与连胜周数特征后，历史基线误差已由 0.245 降至 0.204。</footer>
+      </div>
+
+      <div class="plate-side">
+        <div class="bignums">
+          <div class="bignum">
+            <b>-15.19%</b>
+            <span>181 个未见周末总阅读量由 1,086 降到 921 次，净省 165 次查询</span>
+          </div>
+          <div class="bignum warn">
+            <b>-0.00395</b>
+            <span>相比同选材强制必读首选卡，概率误差显著下降</span>
+          </div>
+        </div>
+
+        <svg id="waffle" width="966" height="334" viewBox="0 0 966 334">
+          <text x="0" y="28" font-size="24" font-weight="800" fill="#66266B">事后核验被管家拦下的 165 次读取（每圆点代表 1 次真实决策）</text>
+        </svg>
+
+        <footer class="plate-note">对照说明：相比固定永远只读首选卡，同样省读 15.19% 且误差均值更低，推动后续继续强化门控。</footer>
+      </div>
+    </div>
+
+    <div class="mini-ruler">
+      <div class="rseg">一、立意破题</div>
+      <div class="rseg">二、181 周末验证</div>
+      <div class="rseg">三、40 真题排雷</div>
+      <div class="rseg cur">当前：26 题真未来待出分</div>
+      <div class="rseg next">五、明春四月中期</div>
+    </div>
+  </div>
+  <script>
+    const svg = document.getElementById('waffle');
+    const cols = 22, r = 11.5, gap = 36;
+    let out = '';
+    for (let i = 0; i < 165; i++) {
+      const row = Math.floor(i / cols);
+      const col = i % cols;
+      const cx = 22 + col * gap;
+      const cy = 66 + row * 31;
+      const bad = i < 126;
+      out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${bad ? '#C23B2B' : '#CFC6DA'}"/>`;
+    }
+    out += `<text x="0" y="320" font-size="24" font-weight="800" fill="#C23B2B">126 次一读就推错（占 76.4%）</text>`;
+    out += `<text x="950" y="320" text-anchor="end" font-size="21" font-weight="600" fill="#4E4A56">浅灰 39 次略有帮助（+0.026 避险）</text>`;
+    svg.innerHTML += out;
+  </script>
+</body>
+</html>

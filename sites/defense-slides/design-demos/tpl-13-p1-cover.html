@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>模板 13（单图母图）· P1 封面</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #F8F8F6; color: #111214;
+    font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    position: relative; width: 1920px; height: 1080px;
+    padding: 76px 96px 68px;
+    display: grid; grid-template-columns: 790px 1fr; gap: 60px; align-items: center;
+  }
+  .left {
+    height: 920px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .meta-top { font-size: 22px; font-weight: 700; color: #4A4D52; letter-spacing: 0.04em; }
+  h1 {
+    font-size: 68px; font-weight: 900; line-height: 1.22; color: #111214;
+    letter-spacing: -0.02em; margin: 22px 0 28px; text-wrap: balance;
+  }
+  .lead {
+    font-size: 28px; line-height: 1.66; color: #26292E; max-width: 755px;
+  }
+  .lead strong { color: #C43628; font-weight: 900; }
+
+  .cmp {
+    border-top: 3px solid #111214; padding-top: 22px;
+    font-size: 24px; line-height: 1.62; color: #26292E;
+  }
+  .cmp b { display: block; font-size: 22px; color: #111214; margin-bottom: 6px; font-weight: 800; }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="left">
+      <div>
+        <header class="meta-top">南京大学数字经济与管理学院｜2027 大创预立项答辩</header>
+        <h1>有限预算下的智能预测与取证止损决策系统</h1>
+        <p class="lead">做经济预测时，大家总觉得材料抓得越多越好。我们只做一件事：替大模型算清<strong>什么时候继续查、什么时候果断停手</strong>。</p>
+      </div>
+
+      <footer class="cmp">
+        <b>正式申报占位（提交前按申报书填入）</b>
+        项目全称：[据申报书核对] ／ 拟报等级：[校级 / 省级 / 国家级]<br>
+        指导教师：[姓名职称] ／ 汇报人与分工：[姓名及建模工程预算成员]
+      </footer>
+    </div>
+
+    <svg width="880" height="920" viewBox="0 0 880 920">
+      <!-- 外圆 r=405, cy=430 (顶 y=25, 底 y=835), 在 y=135 处弦宽超过 560px，文字绝对不压线 -->
+      <circle cx="440" cy="430" r="405" fill="#FFFFFF" stroke="#111214" stroke-width="3.5"/>
+      <text x="440" y="114" text-anchor="middle" font-size="30" font-weight="900" fill="#111214">盲目抓废料：更贵更错</text>
+      <text x="440" y="156" text-anchor="middle" font-size="24" font-weight="500" fill="#4A4D52">多花 36.2% 字数反而写乱</text>
+
+      <!-- 中环 r=286, cy=505, 下移至更宽弦区并收紧文字长度，保证充足留白不碰黑边 -->
+      <circle cx="440" cy="505" r="286" fill="#E7E7E2" stroke="#111214" stroke-width="3.5"/>
+      <text x="440" y="308" text-anchor="middle" font-size="28" font-weight="900" fill="#111214">两家独立官网交叉把关</text>
+      <text x="440" y="348" text-anchor="middle" font-size="24" font-weight="500" fill="#2A2D32">锁死 26 题真未来（12-9 出分）</text>
+
+      <!-- 红色圆心 r=160, cy=596 -->
+      <circle cx="440" cy="596" r="160" fill="#C43628" stroke="#111214" stroke-width="3.5"/>
+      <text x="440" y="574" text-anchor="middle" font-size="56" font-weight="900" fill="#FFFFFF">-15.19%</text>
+      <text x="440" y="624" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">少查反而误差更小</text>
+      <text x="440" y="664" text-anchor="middle" font-size="20" font-weight="600" fill="#FFFFFF">413 次实跑仅花 0.18 元</text>
+
+      <!-- 完全移出外圆底弧下方，彻底零碰线 -->
+      <text x="440" y="882" text-anchor="middle" font-size="24" font-weight="800" fill="#111214">先把圆心里的停手账算清，再向外决定查不查</text>
+    </svg>
+  </div>
+</body>
+</html>

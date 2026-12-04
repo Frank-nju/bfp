@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>方向 1 封面 · 瑞士撞色大字报与强网格</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #FFFFFF; color: #121417;
+    font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    width: 1920px; height: 1080px;
+    display: grid; grid-template-columns: 820px 1fr;
+  }
+
+  /* 左半：43% 普鲁士深青满版色块（一眼建立巨数字冲击，与方向 3 完全拉开色彩与骨架距离） */
+  .left-slab {
+    background: #132D54; color: #FFFFFF;
+    padding: 64px 68px 60px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .kicker-coral {
+    display: inline-block; width: fit-content;
+    background: #D94538; color: #FFFFFF;
+    padding: 10px 22px; font-size: 24px; font-weight: 800;
+  }
+  .giant-num {
+    font-family: "Bahnschrift", "Franklin Gothic Heavy", "Noto Sans SC", sans-serif;
+    font-size: 228px; font-weight: 900; line-height: 0.9;
+    letter-spacing: -0.05em; font-variant-numeric: tabular-nums;
+    color: #FFFFFF; margin: 16px 0 8px;
+  }
+  .giant-num span { font-size: 112px; color: #FF7F73; margin-left: 6px; }
+  .hammer-note {
+    font-size: 30px; font-weight: 700; line-height: 1.48; color: #F2F6FA;
+    border-top: 2px solid rgba(255,255,255,0.28); padding-top: 26px;
+  }
+  .left-meta {
+    font-size: 20px; color: #CED9E8; font-weight: 500;
+  }
+
+  /* 右半：57% 纯白硬网格证据区 */
+  .right-col {
+    background: #FFFFFF;
+    padding: 58px 72px 54px 68px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .meta-top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 18px; border-bottom: 3px solid #121417;
+    font-size: 20px; color: #363C44; font-weight: 600;
+  }
+  .meta-top strong { color: #132D54; font-weight: 800; }
+
+  .title-block { padding: 12px 0; }
+  .tag-line { font-size: 22px; font-weight: 700; color: #C43225; margin-bottom: 16px; }
+  h1 {
+    font-size: 70px; font-weight: 900; line-height: 1.18;
+    letter-spacing: -0.02em; color: #121417; text-wrap: balance;
+    margin-bottom: 26px;
+  }
+  .plain-hook {
+    font-size: 28px; font-weight: 500; line-height: 1.56; color: #262A30;
+  }
+
+  .meta-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+    border-top: 2px solid #D3D6DC; border-bottom: 2px solid #121417;
+    padding: 22px 0;
+  }
+  .m-item b { display: block; font-size: 18px; color: #4C525C; margin-bottom: 6px; font-weight: 700; }
+  .m-item span { font-size: 22px; color: #121417; font-weight: 600; line-height: 1.4; }
+
+  .stat-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+  }
+  .stat { border-right: 1px solid #D3D6DC; padding-right: 24px; }
+  .stat:last-child { border-right: 0; padding-right: 0; }
+  .stat-k { font-size: 19px; color: #4A505A; font-weight: 600; margin-bottom: 8px; }
+  .stat-v {
+    font-family: "Bahnschrift", "Noto Sans SC", sans-serif;
+    font-size: 52px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums;
+    color: #132D54; margin-bottom: 10px;
+  }
+  .stat-v.red { color: #C43225; }
+  .stat-d { font-size: 24px; line-height: 1.38; color: #22262C; font-weight: 500; }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="left-slab">
+      <div>
+        <div class="kicker-coral">停手比硬查更值钱</div>
+        <div class="giant-num">-15.19<span>%</span></div>
+        <p class="hammer-note">少读 165 次额外材料，误差反而下降；事后复盘拦下的资料里，76.4% 一读就错。</p>
+      </div>
+      <div class="left-meta">南京大学数字经济与管理学院</div>
+    </div>
+
+    <div class="right-col">
+      <header class="meta-top">
+        <strong>2027 大学生创新训练计划预立项答辩</strong>
+        <span>2026 年 12 月 14 日</span>
+      </header>
+
+      <div class="title-block">
+        <div class="tag-line">BFP 有限预算决策项目（名称按正式申报书核对替换）</div>
+        <h1>有限预算下的智能预测与取证止损决策系统</h1>
+        <p class="plain-hook">让 AI 像老练的经济分析员一样，每步先算“下份材料值不值得花钱看”，看准就停手交卷，遇上二手噪音果断止损。</p>
+      </div>
+
+      <div class="meta-grid">
+        <div class="m-item"><b>拟申报等级与指导教师</b><span>[据正式申报书填入等级与导师]</span></div>
+        <div class="m-item"><b>汇报人与团队分工</b><span>[姓名] 领衔汇报与建模工程</span></div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat-k">跨市场回测验证</div>
+          <div class="stat-v">181 周末</div>
+          <div class="stat-d">千余次真实票房决策</div>
+        </div>
+        <div class="stat">
+          <div class="stat-k">真题排雷并封存</div>
+          <div class="stat-v red">40 到 26 题</div>
+          <div class="stat-d">十二月九日真未来出分</div>
+        </div>
+        <div class="stat">
+          <div class="stat-k">实时调用真实耗费</div>
+          <div class="stat-v">0.18 元</div>
+          <div class="stat-d">四百余次调用实扣账单</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

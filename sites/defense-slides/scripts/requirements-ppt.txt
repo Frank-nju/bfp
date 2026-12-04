@@ -1,0 +1,10 @@
+# Python dependencies to lint, render, re-export PDF/PPTX, and rebuild the archive
+playwright>=1.45.0
+python-pptx>=1.0.0
+Pillow>=10.0.0
+pypdf>=4.0.0
+python-docx>=1.1.0
+
+# Optional system tools (recommended for PPTX -> PDF/PNG visual verification):
+# - Chromium browser via: python -m playwright install chromium
+# - LibreOffice (soffice) + poppler (pdftoppm)

@@ -1,0 +1,25 @@
+# Python / Node 运行残留
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# 导出中间产物与日志（可从 HTML 源码重建）
+*.log
+pptx_verify/
+_pptx_assets/
+
+# 密钥与本地配置（本包已按离线需求裁剪，不应出现）
+.env
+.env.*
+!.env.example
+.secrets/
+config.local.json

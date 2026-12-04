@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>新模板 B（麦肯锡双字体咨询版）· 真题破局与预算</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #EFEBE4; color: #051C2C;
+    font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .slide {
+    position: relative; width: 1920px; height: 1080px;
+    padding: 62px 84px 48px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .pat { position: absolute; right: 0; top: 0; width: 580px; height: 320px; pointer-events: none; }
+  .kick { font-size: 20px; font-weight: 700; color: #006E4B; margin-bottom: 14px; }
+  h1 {
+    font-family: "Noto Serif SC", "Georgia", serif;
+    font-size: 52px; font-weight: 900; line-height: 1.24; color: #051C2C;
+    max-width: 1480px; text-wrap: balance;
+  }
+  .rule { width: 76px; height: 4px; background: #051C2C; margin-top: 22px; }
+
+  .cols {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+    margin-top: 16px;
+  }
+  .box {
+    background: #FFFFFF; border-top: 4px solid #051C2C;
+    padding: 34px 34px 30px; display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 460px;
+  }
+  .box.dark { background: #051C2C; color: #FFFFFF; border-top-color: #00805A; }
+  .tag { font-size: 20px; font-weight: 700; color: #B82B20; }
+  .box.dark .tag { color: #78E0B4; }
+  .big {
+    font-family: "Georgia", "Noto Serif SC", serif;
+    font-size: 72px; font-weight: 700; line-height: 1.05; margin: 16px 0;
+  }
+  .box p { font-size: 24px; line-height: 1.56; color: #243848; }
+  .box.dark p { color: #E2ECF4; }
+  .substat {
+    border-top: 1px solid #DED8CD; padding-top: 16px; margin-top: 16px;
+    font-size: 22px; font-weight: 700; color: #051C2C;
+  }
+  .box.dark .substat { border-top-color: #213C50; color: #78E0B4; }
+
+  .foot {
+    display: flex; justify-content: space-between;
+    font-size: 18px; color: #465766;
+    border-top: 1px solid #C6BFB2; padding-top: 16px;
+  }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <svg class="pat" viewBox="0 0 580 320">
+      <defs>
+        <pattern id="diag2" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+          <line x1="0" y1="0" x2="0" y2="16" stroke="#051C2C" stroke-width="1.2"/>
+        </pattern>
+        <linearGradient id="fade2" x1="0" x2="1">
+          <stop offset="0" stop-color="#EFEBE4" stop-opacity="1"/>
+          <stop offset="1" stop-color="#EFEBE4" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <rect width="580" height="320" fill="url(#diag2)" opacity="0.45"/>
+      <rect width="580" height="320" fill="url(#fade2)"/>
+    </svg>
+
+    <div>
+      <header class="kick meta">真题实战诊断与经费账本（2026 年 12 月 3 日最新）</header>
+      <h1>接通官方接口主动踩破两大真坑，连夜锁定 26 题真未来并用不到两毛钱跑通底座</h1>
+      <div class="rule"></div>
+    </div>
+
+    <div class="cols">
+      <div class="box">
+        <div>
+          <div class="tag">教训一：40 题真题同源冗余</div>
+          <div class="big" style="color:#B82B20;">+36.2%</div>
+          <p>硬加第二份同源消息后字数暴涨三成六，准确率反从 30.0% 降到 27.5%，净胜场数为零。</p>
+        </div>
+        <div class="substat">无固定模板原题合规率仅 8 到 9 / 19 题</div>
+      </div>
+
+      <div class="box dark">
+        <div>
+          <div class="tag">12-3 破局：两家官网交叉把关</div>
+          <div class="big" style="color:#78E0B4;">26 题</div>
+          <p>卡死互不从属官方来源与开奖前安全锁。今晚英国流感靠医院配社区诊所周报已果断改判。</p>
+        </div>
+        <div class="substat">12 月 9 日自动验收，提前两天写入交稿版</div>
+      </div>
+
+      <div class="box">
+        <div>
+          <div class="tag" style="color:#006E4B;">官方账户实扣总费用</div>
+          <div class="big" style="color:#051C2C;">0.18 元</div>
+          <p>已完成 413 次真实物理调用，单次半厘证明工程极其省钱；正式经费投向昂贵思考模型消融。</p>
+        </div>
+        <div class="substat">模型 35%｜云 25%｜学术印制 40%</div>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <span>真实账户余额由 37.93 降至 37.75 元实测留痕；正式预立项经费据申报书总额核定分配</span>
+      <span>2027 预立项核心交付</span>
+    </footer>
+  </div>
+</body>
+</html>

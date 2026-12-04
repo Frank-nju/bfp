@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>新模板 B（麦肯锡双字体咨询版）· 规模验证页</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #EFEBE4; color: #051C2C;
+    font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .slide {
+    position: relative; width: 1920px; height: 1080px;
+    padding: 62px 84px 48px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .pat { position: absolute; right: 0; top: 0; width: 580px; height: 320px; pointer-events: none; }
+  .kick { font-size: 20px; font-weight: 700; color: #006E4B; letter-spacing: 0.04em; margin-bottom: 14px; }
+  h1 {
+    font-family: "Noto Serif SC", "Georgia", serif;
+    font-size: 56px; font-weight: 900; line-height: 1.24; color: #051C2C;
+    max-width: 1320px; text-wrap: balance;
+  }
+  .rule { width: 76px; height: 4px; background: #051C2C; margin: 26px 0 0; }
+
+  .mid {
+    display: grid; grid-template-columns: 740px 1fr; gap: 68px; align-items: start;
+    margin-top: 22px;
+  }
+  .prose { display: flex; flex-direction: column; gap: 24px; }
+  .prose p { font-size: 26px; line-height: 1.66; color: #1E3242; }
+  .prose strong { color: #051C2C; font-weight: 800; }
+
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .card {
+    background: #FFFFFF; padding: 36px 34px 32px;
+    border-top: 4px solid #051C2C;
+  }
+  .card.hl {
+    background: #051C2C; color: #FFFFFF;
+    border-top-color: #00805A;
+  }
+  .num {
+    font-family: "Georgia", "Noto Serif SC", serif;
+    font-size: 86px; font-weight: 700; line-height: 1; letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums; color: #051C2C;
+  }
+  .num small { font-size: 32px; margin-left: 4px; }
+  .hl .num { color: #78E0B4; }
+  .lab { font-size: 24px; line-height: 1.48; color: #2D4050; margin-top: 14px; }
+  .hl .lab { color: #E2ECF4; }
+
+  .card.wide {
+    grid-column: span 2;
+    display: grid; grid-template-columns: 280px 1fr; gap: 28px; align-items: center;
+    padding: 32px 36px; border-top-color: #006E4B;
+  }
+  .card.wide .num { font-size: 64px; color: #006E4B; }
+
+  .foot {
+    display: flex; justify-content: space-between;
+    font-size: 18px; color: #465766;
+    border-top: 1px solid #C6BFB2; padding-top: 16px;
+  }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <svg class="pat" viewBox="0 0 580 320">
+      <defs>
+        <pattern id="diag" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+          <line x1="0" y1="0" x2="0" y2="16" stroke="#051C2C" stroke-width="1.2"/>
+        </pattern>
+        <linearGradient id="fade" x1="0" x2="1">
+          <stop offset="0" stop-color="#EFEBE4" stop-opacity="1"/>
+          <stop offset="1" stop-color="#EFEBE4" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <rect width="580" height="320" fill="url(#diag)" opacity="0.45"/>
+      <rect width="580" height="320" fill="url(#fade)"/>
+    </svg>
+
+    <div>
+      <header class="kick">跨市场规模实证：181 个未见周末票房对照</header>
+      <h1>让取证管家主动放弃低价值材料后，不仅少查一成五资料，预测误差还显著下降</h1>
+      <div class="rule"></div>
+    </div>
+
+    <div class="mid">
+      <div class="prose">
+        <p>把 1986 年电影《紫色》少读反而躲开误判的故事，放大到连续 <strong>181 个未见周末、1,086 次真实决策</strong>里：在相同选材顺序下对比强制每次必读首选卡。</p>
+        <p>加上边际成本停读开关后，阅读量净省 <strong>165 次</strong>，概率误差降幅落在严苛零下区间；事后复盘那 165 次被拦下的查询，<strong>126 次只要真读了就会把对改错</strong>。</p>
+      </div>
+
+      <div class="cards">
+        <div class="card hl">
+          <div class="num">-15.19<small>%</small></div>
+          <div class="lab">总查询量从 1,086 降到 921 次，净省下 165 次多余读取</div>
+        </div>
+        <div class="card">
+          <div class="num" style="color:#B82B20;">126 / 165</div>
+          <div class="lab">被停读拦下的材料中，七成六（76.4%）事后一读就推错</div>
+        </div>
+        <div class="card wide">
+          <div class="num">-0.00395</div>
+          <div class="lab">概率误差 Brier 显著降低；比固定永远读首选卡同样省读 15.19%，为 12 月升级双官网把关奠定定量证据。</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <span>来源：团队跨市场留出样本回测记录（前置特征工程已将基线误差由 0.245 降至 0.204）；南京大学大创项目</span>
+      <span>181 周末对照结论</span>
+    </footer>
+  </div>
+</body>
+</html>

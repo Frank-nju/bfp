@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>方向 1 个案与规模验证 · 瑞士撞色大字报与强网格</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #FFFFFF; color: #121417;
+    font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .grid {
+    width: 1920px; height: 1080px;
+    display: grid; grid-template-columns: 880px 1fr;
+  }
+
+  /* 左半深海蓝：1986《紫色》真实个案故事 */
+  .case-panel {
+    background: #132D54; color: #FFFFFF;
+    padding: 54px 64px 52px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .kicker { font-size: 20px; font-weight: 700; color: #FF9489; border-bottom: 2px solid rgba(255,255,255,0.22); padding-bottom: 14px; }
+  .case-panel h1 {
+    font-size: 52px; font-weight: 900; line-height: 1.22; color: #FFFFFF;
+    margin: 18px 0 14px;
+  }
+  .case-sub { font-size: 25px; line-height: 1.54; color: #DCE6F2; }
+
+  .timeline-list {
+    margin: 16px 0;
+    border-top: 2px solid rgba(255,255,255,0.24);
+  }
+  .trow {
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+    display: grid; grid-template-columns: 180px 1fr; gap: 20px; align-items: baseline;
+  }
+  .trow b {
+    font-family: "Bahnschrift", "Noto Sans SC", sans-serif;
+    font-size: 38px; font-weight: 900; color: #FFFFFF; font-variant-numeric: tabular-nums;
+  }
+  .trow.bad b { color: #FF8C80; }
+  .trow.good b { color: #7EE0B5; }
+  .trow div span { display: block; font-size: 24px; font-weight: 700; color: #FFFFFF; margin-bottom: 4px; }
+  .trow div p { font-size: 24px; line-height: 1.44; color: #D4DFEC; }
+
+  .case-foot { font-size: 20px; color: #BFD0E4; font-weight: 500; }
+
+  /* 右半纯白：181 周末 / 1,086 次决策算总账 */
+  .scale-panel {
+    background: #FFFFFF;
+    padding: 54px 68px 52px 64px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .right-top {
+    display: flex; justify-content: space-between; font-size: 20px; color: #4A505A; font-weight: 600;
+    border-bottom: 3px solid #121417; padding-bottom: 14px;
+  }
+  h2 {
+    font-size: 46px; font-weight: 900; line-height: 1.24; color: #121417;
+    margin: 14px 0 8px;
+  }
+  .control-note {
+    font-size: 24px; line-height: 1.48; color: #2E343D;
+    border-left: 4px solid #132D54; padding-left: 20px; margin-bottom: 10px;
+  }
+
+  .kpi-pair {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 36px;
+    border-top: 2px solid #D3D6DC; border-bottom: 2px solid #121417;
+    padding: 22px 0;
+  }
+  .kpi b {
+    display: block; font-family: "Bahnschrift", "Noto Sans SC", sans-serif;
+    font-size: 68px; font-weight: 900; line-height: 1; color: #132D54;
+    font-variant-numeric: tabular-nums; margin-bottom: 8px;
+  }
+  .kpi.red b { color: #B82B20; }
+  .kpi span { display: block; font-size: 24px; line-height: 1.4; color: #262A30; font-weight: 600; }
+
+  .counterfactual h3 { font-size: 26px; font-weight: 800; color: #121417; margin-bottom: 12px; }
+  .sub-foot { font-size: 19px; color: #4A505A; }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="case-panel">
+      <div>
+        <header class="kicker">真实典型个案：1986 年北美周末票房排行榜</header>
+        <h1>《紫色》为什么“停手不查”反而赢了？</h1>
+        <p class="case-sub">当周《紫色》刚刚拿下榜首，系统面临抉择：要不要再花一份阅读预算看附带的榜单评论卡。</p>
+      </div>
+
+      <div class="timeline-list">
+        <div class="trow">
+          <b>46.42%</b>
+          <div>
+            <span>读前冷静直觉：保守看衰连庄</span>
+            <p>未看多余卡片时判断卫冕概率低于一半，模型保持警惕。</p>
+          </div>
+        </div>
+        <div class="trow bad">
+          <b>49.08%</b>
+          <div>
+            <span>强行加读误导：反把错误判断推高</span>
+            <p>硬喂局部偏乐观统计后概率虚高抬升，次周实际被《比弗利山落魄记》夺冠。</p>
+          </div>
+        </div>
+        <div class="trow good">
+          <b>果断停手</b>
+          <div>
+            <span>取证管家拦下一读即错的陷阱</span>
+            <p>当场判定额外材料收益太薄、拒绝加读，原地躲开误判还省预算。</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="case-foot">前置特征工程已将历史票房基线误差由 0.245 压至 0.204（准确率 69.58%）。</footer>
+    </div>
+
+    <div class="scale-panel">
+      <div>
+        <header class="right-top">
+          <span>放大到跨市场全样本算总账</span>
+          <span>181 个未见周末 / 1,086 次决策</span>
+        </header>
+        <h2>停读开关在规模验证里“既省钱又减错”</h2>
+        <p class="control-note">严格控制同一选材顺序对照：开启智能停读 vs 强制每次都读首选附加材料。</p>
+      </div>
+
+      <div class="kpi-pair">
+        <div class="kpi">
+          <b>-15.19%</b>
+          <span>总阅读次数由 1,086 降至 921 次，净省 165 次查询</span>
+        </div>
+        <div class="kpi red">
+          <b>-0.00395</b>
+          <span>概率误差显著下降（置信区间全在零以下）</span>
+        </div>
+      </div>
+
+      <div class="counterfactual">
+        <h3>事后核验被拦下来的 165 次材料，结果惊人一致</h3>
+        <svg width="908" height="220" viewBox="0 0 908 220">
+          <!-- 126 / 165 = 76.36% -> 宽 693, 39 / 165 = 23.64% -> 宽 215 -->
+          <rect x="0" y="24" width="693" height="74" fill="#B82B20"/>
+          <text x="24" y="70" font-size="28" font-weight="900" fill="#FFFFFF">126 次一读反而把预测推错（占 76.4%）</text>
+
+          <rect x="698" y="24" width="210" height="74" fill="#D5D9E0"/>
+          <text x="803" y="70" text-anchor="middle" font-size="24" font-weight="800" fill="#121417">39 次</text>
+
+          <text x="0" y="138" font-size="24" font-weight="700" fill="#121417">事后平均恶化幅度 +0.02602</text>
+          <text x="908" y="138" text-anchor="end" font-size="24" font-weight="600" fill="#4A505A">比固定只读首选卡省读同幅且误差更低</text>
+          <line x1="0" y1="168" x2="908" y2="168" stroke="#D3D6DC" stroke-width="2"/>
+          <text x="0" y="202" font-size="24" font-weight="600" fill="#4A505A">未过极严 +0.001 等价边界，催生 12 月新规</text>
+        </svg>
+      </div>
+
+      <footer class="sub-foot">严格留出 181 个后续周末验证，无未来票房信息泄露。</footer>
+    </div>
+  </div>
+</body>
+</html>

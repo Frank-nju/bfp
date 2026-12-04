@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>模板 13（单图母图）· P4-5 《紫色》与 165 次毒丸比例圆</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #F8F8F6; color: #111214;
+    font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    position: relative; width: 1920px; height: 1080px;
+    padding: 76px 96px 68px;
+    display: grid; grid-template-columns: 760px 1fr; gap: 68px; align-items: center;
+  }
+  .left {
+    height: 920px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .meta-top { font-size: 22px; font-weight: 700; color: #4A4D52; letter-spacing: 0.06em; }
+  h1 {
+    font-size: 58px; font-weight: 900; line-height: 1.24; color: #111214;
+    margin: 20px 0 28px; text-wrap: balance;
+  }
+  .txt {
+    font-size: 26px; line-height: 1.7; color: #26292E; max-width: 700px;
+  }
+  .txt strong { color: #C43628; font-weight: 900; }
+
+  .cmp {
+    border-top: 3px solid #111214; padding-top: 22px;
+    font-size: 24px; line-height: 1.62; color: #26292E;
+  }
+  .cmp b { display: block; font-size: 23px; color: #111214; margin-bottom: 8px; font-weight: 800; }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="left">
+      <div>
+        <header class="meta-top">案例实证：1986 年票房《紫色》到 181 个未见周末</header>
+        <h1>被拦下的额外查询里，四分之三多都是“一读就错”的毒丸</h1>
+        <p class="txt">当年《紫色》刚拿周末榜首，未加资料时系统冷静给出 <strong>46.42%</strong> 连庄概率；强喂附加卡反而误抬到 <strong>49.08%</strong>，次周真把冠军丢掉。放到 181 个周末千余次决策里对比同选材必读首选：停读净省 <strong>15.19%</strong>（165 次），概率误差显著降低 0.00395。</p>
+      </div>
+
+      <footer class="cmp">
+        <b>对照补充与特征底座</b>
+        165 次被拦材料中事后 126 次真会恶化结果（均值 +0.02602）；另比固定读首选卡 A 同样省读 15.19% 且误差更低，前置特征已将基线误差从 0.245 压至 0.204。
+      </footer>
+    </div>
+
+    <svg width="900" height="900" viewBox="0 0 900 900">
+      <!-- 整圆代表被管家果断拦下的 165 次额外读取
+           126 / 165 = 76.36% (274.9°) 朱红弧块 + 39 / 165 = 23.64% (85.1°) 浅灰弧块
+           圆心 (450, 440)，半径 R=345 -->
+      <circle cx="450" cy="420" r="345" fill="#E7E7E2" stroke="#111214" stroke-width="3.5"/>
+
+      <!-- 朱红大扇区：从 -90°(顶部) 顺时针画 274.9° 到 184.9° -->
+      <path d="M 450,420 L 450,75 A 345,345 0 1 1 106.3,390.5 Z" fill="#C43628" stroke="#111214" stroke-width="3.5"/>
+
+      <!-- 中心纯白数据锚心圆 -->
+      <circle cx="450" cy="420" r="144" fill="#FFFFFF" stroke="#111214" stroke-width="3.5"/>
+      <text x="450" y="404" text-anchor="middle" font-size="60" font-weight="900" fill="#C43628">76.4%</text>
+      <text x="450" y="452" text-anchor="middle" font-size="24" font-weight="800" fill="#111214">126 / 165 次拦对</text>
+
+      <!-- 大红扇区下方极宽阔腹部标注（cy=420, r=144 -> 底部 564..785，绝不碰撞中心白圆！） -->
+      <text x="455" y="646" text-anchor="middle" font-size="30" font-weight="900" fill="#FFFFFF">一读就把对的推错</text>
+      <text x="455" y="688" text-anchor="middle" font-size="24" font-weight="600" fill="#FFFFFF">如《紫色》误抬到 49.08%</text>
+
+      <!-- 灰区内部深黑标注（左上象限） -->
+      <text x="292" y="246" text-anchor="middle" font-size="24" font-weight="800" fill="#111214">39 次</text>
+      <text x="292" y="280" text-anchor="middle" font-size="20" font-weight="600" fill="#3A3D42">占比 23.6%</text>
+
+      <!-- 下方总结指标句 -->
+      <text x="450" y="846" text-anchor="middle" font-size="24" font-weight="800" fill="#111214">1,086 次决策净省 165 次阅读，停手比硬读错得少得多</text>
+    </svg>
+  </div>
+</body>
+</html>

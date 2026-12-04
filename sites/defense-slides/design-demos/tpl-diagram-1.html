@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>新模板 C（图谱箭头企业架构版）· 流程与系统底座</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #F3F7FC; color: #0B2545;
+    font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    width: 1920px; height: 1080px;
+    padding: 50px 72px 46px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  h1 { font-size: 50px; font-weight: 900; line-height: 1.2; color: #0B2545; }
+  .sub { font-size: 24px; color: #364E6B; margin-top: 8px; }
+  .sec-label { font-size: 20px; font-weight: 800; color: #165EB8; margin-bottom: 10px; }
+
+  .chevrons {
+    display: flex; height: 126px; width: 1776px;
+  }
+  .step {
+    flex: 1; height: 126px; background: #165EB8; color: #FFFFFF;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 0 36px 0 64px;
+    clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 50%, calc(100% - 34px) 100%, 0 100%, 34px 50%);
+    margin-right: -18px;
+  }
+  .step:first-child {
+    clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 50%, calc(100% - 34px) 100%, 0 100%);
+    padding-left: 38px;
+  }
+  .step:nth-child(2) { background: #145AB0; }
+  .step:nth-child(3) { background: #B54B0D; }
+  .step:nth-child(4) { background: #0B2545; margin-right: 0; }
+  .step b { font-size: 28px; font-weight: 800; }
+  .step span { font-size: 20px; color: #EFF5FC; margin-top: 4px; }
+
+  .lower {
+    display: grid; grid-template-columns: 1080px 1fr; gap: 52px; align-items: stretch;
+  }
+  .layers { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+  .lay { display: flex; height: 104px; }
+  .lay-tag {
+    width: 196px; background: #0B2545; color: #FFFFFF;
+    font-size: 22px; font-weight: 800;
+    display: flex; align-items: center; padding-left: 24px;
+  }
+  .lay-cells {
+    flex: 1; display: flex; gap: 10px;
+    background: #FFFFFF; border: 2.5px solid #0B2545; padding: 8px;
+  }
+  .cell {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 700; color: #FFFFFF; padding: 0 8px; text-align: center;
+  }
+  .c1 { background: #165EB8; } .c2 { background: #B54B0D; }
+  .c3 { background: #0E6E58; } .c4 { background: #5A4099; }
+  .lay.base .lay-tag { background: #3D5675; }
+  .lay.base .lay-cells { background: #DCE7F5; }
+  .lay.base .cell { background: #2D4566; color: #FFFFFF; }
+  .summary-text { font-size: 24px; line-height: 1.54; color: #1E3552; margin-top: 6px; }
+
+  .icon-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+  }
+  .ic {
+    background: #FFFFFF; border: 2.5px solid #0B2545;
+    padding: 18px 22px;
+    display: flex; align-items: center; gap: 18px;
+  }
+  .ic svg { width: 46px; height: 46px; flex-shrink: 0; fill: none; stroke: #165EB8; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+  .ic div b { display: block; font-size: 22px; font-weight: 800; color: #0B2545; }
+  .ic div span { display: block; font-size: 18px; color: #364E6B; margin-top: 2px; }
+
+  .foot { font-size: 18px; color: #405978; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div>
+      <h1>外挂“取证管家”全流程与四道防线系统架构</h1>
+      <p class="sub">底层大模型零重训只管老实阅读作答，把钱花在刀刃上的全部决策都在外面完成</p>
+    </div>
+
+    <div>
+      <div class="sec-label">一次预测的完整动作链条</div>
+      <div class="chevrons">
+        <div class="step"><b>1 先看核心线索</b><span>省钱直答给出初判把握</span></div>
+        <div class="step"><b>2 管家算边际账</b><span>够稳直接停手交卷止损</span></div>
+        <div class="step"><b>3 验两家独立官网</b><span>拦截同源滞后水贴与噪声</span></div>
+        <div class="step"><b>4 赛前封存等开奖</b><span>物理锁死答案事后自动结算</span></div>
+      </div>
+    </div>
+
+    <div class="lower">
+      <div>
+        <div class="sec-label">三层解耦系统架构（低成本可换任意底模）</div>
+        <div class="layers">
+          <div class="lay"><div class="lay-tag">交互与输出</div><div class="lay-cells"><div class="cell c1">极简规范约束</div><div class="cell c2">防格式坍塌</div><div class="cell c3">概率校准</div><div class="cell c4">可解释留痕</div></div></div>
+          <div class="lay"><div class="lay-tag">管家智能层</div><div class="lay-cells"><div class="cell c1">边际收益测算</div><div class="cell c2">独立源审查</div><div class="cell c3">特征先导</div><div class="cell c4">成本封顶开关</div></div></div>
+          <div class="lay base"><div class="lay-tag">防偷看底座</div><div class="lay-cells"><div class="cell">时间锁封存 / 官网哈希取证 / 接口预算审计表</div></div></div>
+        </div>
+        <p class="summary-text">所有环节彼此解耦：哪怕把底层换成明年更贵的推理长思考模型，这套取证止损逻辑与防泄露账本照样无缝复用。</p>
+      </div>
+
+      <div class="icon-grid">
+        <div class="ic">
+          <svg viewBox="0 0 40 40"><circle cx="17" cy="17" r="10"/><path d="M25 25l10 10"/></svg>
+          <div><b>只抓一手官网</b><span>拒读二次转发与宽泛公报</span></div>
+        </div>
+        <div class="ic">
+          <svg viewBox="0 0 40 40"><path d="M8 20h24M20 8v24"/></svg>
+          <div><b>两步严格封顶</b><span>绝不无休止循环抓材料</span></div>
+        </div>
+        <div class="ic">
+          <svg viewBox="0 0 40 40"><rect x="7" y="16" width="26" height="18" rx="2"/><path d="M13 16v-5a7 7 0 0 1 14 0v5"/></svg>
+          <div><b>未来真值死锁</b><span>开奖前物理隔绝标准答案</span></div>
+        </div>
+        <div class="ic">
+          <svg viewBox="0 0 40 40"><path d="M7 22l9 9 17-19"/></svg>
+          <div><b>强制短答合规</b><span>拯救原题格式写偏大坑</span></div>
+        </div>
+        <div class="ic">
+          <svg viewBox="0 0 40 40"><path d="M8 31V20M18 31V11M28 31V16"/></svg>
+          <div><b>真金白银审计</b><span>413 次调用仅花 0.18 元</span></div>
+        </div>
+        <div class="ic">
+          <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="12"/><path d="M20 13v8l5 3"/></svg>
+          <div><b>自动定时验收</b><span>12 月 9 日自动追分落地</span></div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="foot">南京大学数字经济与管理学院 · 2027 大学生创新训练计划预立项方法体系总图</footer>
+  </div>
+</body>
+</html>

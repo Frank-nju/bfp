@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P03 痛点剖析 · 为什么大语言模型在动态预测中常常"白搜一通"</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .prob-grid {
+    flex: 1; display: grid; grid-template-columns: 1fr 780px; gap: 40px;
+    padding: 12px 0; align-items: stretch;
+  }
+  .pain-list {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+  }
+  .pain-item {
+    background: var(--white); border: 1.5px solid var(--line); border-radius: 6px;
+    padding: 24px 28px; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px;
+  }
+  .pain-item.beige { background: var(--beige-soft); }
+  .pain-head { display: flex; align-items: center; gap: 12px; }
+  .ptag { padding: 4px 12px; border-radius: 4px; background: var(--brick); flex-shrink: 0; }
+  .pain-item.beige .ptag { background: var(--brown); }
+  .ptag p { font-size: 19px; font-weight: 800; color: #FFFFFF; }
+  .pain-item h2 { font-size: 28px; font-weight: 900; color: var(--ink); }
+  .pain-item p.ptxt { font-size: 27px; line-height: 1.48; color: var(--body); }
+
+  .story-box {
+    background: var(--beige-soft); border: 1.5px solid var(--line); border-radius: 6px;
+    padding: 24px 28px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .sb-title { font-size: 29px; font-weight: 900; color: var(--ink); margin-bottom: 4px; }
+  .sb-sub { font-size: 22px; line-height: 1.42; color: var(--brown); font-weight: 700; }
+  .sb-note {
+    background: var(--white); border: 1.5px solid var(--brown-line); border-radius: 4px;
+    padding: 18px 22px;
+  }
+  .sb-note p { font-size: 27px; line-height: 1.46; color: var(--ink); }
+  .sb-note strong { color: var(--brick); }
+</style>
+</head>
+<body>
+  <div class="slide-canvas">
+    <div class="slide-top">
+      <div class="kicker-row meta">
+        <div class="kicker-pill"><p>第一部分 痛点剖析与研究切口</p></div>
+        <div class="kicker-sub"><p>基于 20 余篇前沿文献综述，直击现有智能体的三大预测误区</p></div>
+      </div>
+      <h1 class="slide-title">直觉以为“搜得越多越准”，可动态预测中却踩进三大误区</h1>
+      <p class="slide-lead">信息未定前盲目叠加新闻不但白烧钱，还常混入重复噪音与时间泄露，很难科学判断功过。</p>
+      <div class="h-rule-ink" style="margin-top:4px;"></div>
+    </div>
+
+    <div class="prob-grid">
+      <div class="pain-list">
+        <div class="pain-item">
+          <div class="pain-head"><div class="ptag meta"><p>痛点 1｜证据混杂</p></div><h2>分不清“反复转载”与“实质新进展”</h2></div>
+          <p class="ptxt">多家媒体转同一公告看似声量大其实零增量；粗暴按来源去重又会漏掉同一机构新修订。</p>
+        </div>
+
+        <div class="pain-item beige">
+          <div class="pain-head"><div class="ptag meta"><p>痛点 2｜收益倒挂</p></div><h2>概率分变低，扣掉摩擦与搜索费反亏本</h2></div>
+          <p class="ptxt">Prophet Arena 已证实概率分高未必模拟回本，乱搜多烧调用费，甚至把稳健初判推偏。</p>
+        </div>
+
+        <div class="pain-item">
+          <div class="pain-head"><div class="ptag meta"><p>痛点 3｜归因不清</p></div><h2>端到端比分数，分不出谁真起作用</h2></div>
+          <p class="ptxt">搜索策略与大模型微调混测，加之历史网页事后改版，无法审计智能体是否看懂增量。</p>
+        </div>
+      </div>
+
+      <div class="story-box">
+        <div>
+          <p class="sb-title">思想实验：同报“并购 70%”，下一步相同吗？</p>
+          <p class="sb-sub meta">面对新流出的一篇批文报道，两种状态截然相反</p>
+        </div>
+
+        <svg width="722" height="390" viewBox="0 0 722 390">
+          <rect x="6" y="14" width="326" height="156" rx="6" fill="#FFFFFF" stroke="#2B2520" stroke-width="1.8"/>
+          <text x="26" y="58" font-size="24" font-weight="900" fill="#221E1B">状态甲：已读监管批文</text>
+          <text x="26" y="98" font-size="21" font-weight="600" fill="#615850">手握核心事实（估 70%）</text>
+          <text x="26" y="138" font-size="21" font-weight="700" fill="#6E533B">再看批文转载 ＝ 浪费钱</text>
+
+          <line x1="332" y1="92" x2="394" y2="92" stroke="#6E533B" stroke-width="2.5"/>
+          <polygon points="392,84 408,92 392,100" fill="#6E533B"/>
+          <rect x="412" y="24" width="302" height="136" rx="6" fill="#EAE4D8" stroke="#2B2520" stroke-width="1.8"/>
+          <text x="434" y="78" font-size="24" font-weight="900" fill="#6E533B">应立即降级停手</text>
+          <text x="434" y="120" font-size="21" font-weight="600" fill="#3D3630">把预算留给别的新行动</text>
+
+          <rect x="6" y="212" width="326" height="156" rx="6" fill="#FFFFFF" stroke="#BD2A1E" stroke-width="2.2"/>
+          <text x="26" y="256" font-size="24" font-weight="900" fill="#BD2A1E">状态乙：仅靠历史先验</text>
+          <text x="26" y="296" font-size="21" font-weight="600" fill="#615850">尚未读过批文（估 70%）</text>
+          <text x="26" y="336" font-size="21" font-weight="700" fill="#BD2A1E">遇批文报道 ＝ 重要缺口</text>
+
+          <line x1="332" y1="290" x2="394" y2="290" stroke="#BD2A1E" stroke-width="2.5"/>
+          <polygon points="392,282 408,290 392,298" fill="#BD2A1E"/>
+          <rect x="412" y="222" width="302" height="136" rx="6" fill="#BD2A1E"/>
+          <text x="434" y="276" font-size="24" font-weight="900" fill="#FFFFFF">应立刻阅读吸收</text>
+          <text x="434" y="318" font-size="21" font-weight="600" fill="#FAF8F4">虽属转载但补全空白</text>
+        </svg>
+
+        <div class="sb-note">
+          <p><strong>核心启示：</strong>只靠概率不够决策，必须将<strong>“已掌握信息状态”</strong>设为控制变量。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-wrap">
+      <div class="h-rule-light"></div>
+      <footer class="slide-foot meta">
+        <p>文献切口：填补“同事件同时点改变已知背景条件下的增量取证与归因”空白</p>
+        <p>南京大学数字经济与管理学院</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

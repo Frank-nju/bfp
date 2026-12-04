@@ -1,0 +1,61 @@
+/* Warm Academic Linework System (Larger Projection Typography + Lower Density + Balanced Box Fill) */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --paper: #FAF8F4;
+  --white: #FFFFFF;
+  --beige: #EAE4D8;
+  --beige-soft: #F3EFE7;
+  --brown: #6E533B;
+  --brown-line: #B59F89;
+  --brick: #BD2A1E;
+  --brick-soft: #F9EAE8;
+  --ink: #221E1B;
+  --body: #3D3630;
+  --muted: #615850;
+  --line: #2B2520;
+  --hairline: #D8CFC2;
+}
+
+html, body {
+  width: 1920px; height: 1080px; overflow: hidden;
+  background: var(--paper); color: var(--ink);
+  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.slide-canvas {
+  position: relative; width: 1920px; height: 1080px;
+  background: var(--paper);
+  padding: 44px 72px 36px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+
+/* 顶部统一学术页眉：放大字号提升教室可读性 */
+.slide-top { display: flex; flex-direction: column; gap: 10px; }
+.kicker-row { display: flex; align-items: center; gap: 16px; }
+.kicker-pill {
+  background: var(--beige); border: 1.5px solid var(--line);
+  padding: 5px 15px; border-radius: 999px; width: fit-content;
+}
+.kicker-pill p { font-size: 20px; font-weight: 800; color: var(--ink); }
+.kicker-pill.brick { background: var(--brick); border-color: var(--brick); }
+.kicker-pill.brick p { color: #FFFFFF; }
+.kicker-pill.brown { background: var(--brown); border-color: var(--brown); }
+.kicker-pill.brown p { color: #FFFFFF; }
+.kicker-sub p { font-size: 21px; font-weight: 700; color: var(--muted); }
+
+h1.slide-title {
+  font-size: 50px; font-weight: 900; line-height: 1.18;
+  color: var(--ink); letter-spacing: -0.015em;
+}
+.slide-lead { font-size: 27px; line-height: 1.46; color: var(--body); font-weight: 500; }
+
+/* 显式实心分隔线，保证 PPTX 原生图形高保真 */
+.h-rule-ink { width: 100%; height: 2px; background: var(--line); }
+.h-rule-warm { width: 100%; height: 1.5px; background: var(--brown-line); }
+.h-rule-light { width: 100%; height: 1px; background: var(--hairline); }
+
+.foot-wrap { display: flex; flex-direction: column; gap: 8px; }
+.slide-foot { display: flex; justify-content: space-between; align-items: center; }
+.slide-foot p { font-size: 19px; font-weight: 600; color: var(--muted); }

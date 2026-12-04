@@ -1,0 +1,24 @@
+# Office / 二进制产物必须按二进制处理，避免行尾转换破坏文件
+*.pptx binary
+*.docx binary
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.mp3  binary
+*.zip  binary
+*.woff binary
+*.woff2 binary
+
+# 文本统一 LF
+* text=auto eol=lf
+*.svg text
+*.md  text
+*.html text
+*.css text
+*.js  text
+*.mjs text
+*.py  text
+*.json text
+*.yml text
+*.txt text
