@@ -18,7 +18,7 @@
 | --- | --- | --- | --- |
 | `sites/defense-slides/` | 98 | 26.14 MB | 答辩 PPT 工程：pptx、pdf、放映台、12 页源码、导出母稿、渲染图、19 页设计样张、原始材料、构建脚本 |
 | `research/references/huashu-design/` | 159 | 9.88 MB | 视觉/导出工具链（v3.5.0，MIT）：SKILL.md、17 篇规范、19 个脚本、3 组共 52 种样张、vendor 兜底 JS、LICENSE |
-| `research/*.md` | 43 | 0.17 MB | 42 份 `.zh-CN.md` 研究/设计/实验说明 + `research/README.md` |
+| `research/*.md` | 43 | 0.45 MB | 42 份 `.zh-CN.md` 研究/设计/实验说明 + `research/README.md` |
 | `research/specs/` | 2 | 0.01 MB | 实验规格说明 |
 | `tools/` | 1 | 0.01 MB | `verify_package.py`：断链、密钥、超大文件自检 |
 | 根目录 | 6 | 0.03 MB | `README.md`、`PROJECT_README.md`、`MANIFEST.md`、`package.json`、`.gitignore`、`.gitattributes` |
