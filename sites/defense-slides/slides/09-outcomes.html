@@ -1,140 +1,152 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<title>P09 预期成果与展望 · 五项交付与数字经济应用图景</title>
-<link rel="stylesheet" href="../shared/tokens.css">
-<style>
-  .out-grid {
-    flex: 1; display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 38px;
-    padding: 10px 0; align-items: stretch;
-  }
-  .deliv-list { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-  .drow {
-    flex: 1; background: var(--white); border: 1.5px solid var(--line); border-radius: 6px;
-    padding: 14px 22px; display: grid; grid-template-columns: 104px 1fr; gap: 18px; align-items: center;
-  }
-  .drow.beige { background: var(--beige-soft); }
-  .dbadge {
-    background: var(--beige); border: 1.5px solid var(--line); border-radius: 4px;
-    padding: 8px 0; text-align: center;
-  }
-  .drow.hot .dbadge { background: var(--brick); border-color: var(--brick); }
-  .dbadge p { font-size: 20px; font-weight: 900; color: var(--ink); }
-  .drow.hot .dbadge p { color: #FFFFFF; }
-  .dbody h2 { font-size: 26px; font-weight: 900; color: var(--ink); margin-bottom: 4px; }
-  .dbody p { font-size: 25px; line-height: 1.38; color: var(--body); }
+  <meta charset="utf-8" />
+  <title>09 · 预期成果与应用</title>
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <style>
+    .main-stage {
+      flex: 1; display: grid; grid-template-columns: 1fr 440px 1fr; gap: 22px;
+      align-items: center; min-height: 0;
+    }
+    .side-col {
+      display: flex; flex-direction: column; justify-content: space-between;
+      gap: 24px; height: 100%; padding: 14px 0;
+    }
+    .out-item {
+      border-left: 6px solid var(--burgundy);
+      padding: 8px 0 8px 20px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .out-item.c2 { border-left-color: var(--crimson); }
+    .out-item.c3 { border-left-color: var(--rose-mid); }
+    .out-item.c5 { border-left-color: var(--bronze); }
+    .out-t { font-family: var(--serif); font-size: 26px; font-weight: 700; color: var(--ink); line-height: 1.26; }
+    .out-d { font-size: 21px; line-height: 1.5; color: var(--body); }
 
-  .vision-box {
-    background: var(--beige-soft); border: 1.5px solid var(--line); border-radius: 6px;
-    padding: 24px 28px; display: flex; flex-direction: column; justify-content: space-between;
-  }
-  .vb-head h2 { font-size: 29px; font-weight: 900; color: var(--ink); margin-bottom: 4px; }
-  .vb-head p { font-size: 22px; font-weight: 700; color: var(--brown); }
-  .vb-foot {
-    background: var(--white); border: 1.5px solid var(--brick); border-radius: 4px;
-    padding: 18px 22px;
-  }
-  .vb-foot p { font-size: 25px; line-height: 1.46; color: var(--ink); }
-  .vb-foot strong { color: var(--brick); }
-</style>
+    .center-col {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px;
+    }
+    .donut-wrap { width: 410px; height: 360px; display: flex; align-items: center; justify-content: center; }
+    .out4-box {
+      width: 100%; text-align: center;
+      border-top: 4px solid var(--gold); padding-top: 10px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .out4-t { font-family: var(--serif); font-size: 23px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+    .out4-d { font-size: 19px; color: var(--body); line-height: 1.4; }
+
+    .app-band {
+      background: var(--beige); border: 1px solid var(--line);
+      border-radius: 10px; padding: 16px 24px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .app-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .app-h { font-size: 23px; font-weight: 700; color: var(--crimson); }
+    .app-sub { font-size: 19px; color: var(--body); }
+    .app-cols {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+      border-top: 1px solid var(--line); padding-top: 10px;
+    }
+    .app-item { display: flex; flex-direction: column; gap: 4px; }
+    .app-item .k { font-size: 21px; font-weight: 700; color: var(--ink); }
+    .app-item .v { font-size: 19px; color: var(--body); line-height: 1.38; }
+    .app-foot {
+      font-size: 19px; font-weight: 700; color: var(--burgundy);
+      border-top: 1px dashed var(--line); padding-top: 8px;
+    }
+  </style>
 </head>
 <body>
-  <div class="slide-canvas">
-    <div class="slide-top">
-      <div class="kicker-row meta">
-        <div class="kicker-pill brick"><p>第六部分 预期成果与未来图景</p></div>
-        <div class="kicker-sub"><p>兼顾顶会学术表达、开源复现工具与数字经济实务前景</p></div>
-      </div>
+  <main class="slide-canvas">
+    <nav class="top-bar">
+      <div class="tb-item"><p>背景与问题</p></div>
+      <div class="tb-item"><p>研究方法</p></div>
+      <div class="tb-item"><p>实施过程</p></div>
+      <div class="tb-item active"><p>预期成果</p></div>
+      <div class="tb-item"><p>团队保障</p></div>
+      <div class="tb-item"><p>总结致谢</p></div>
+    </nav>
+
+    <header class="slide-head">
       <h1 class="slide-title">一年后打算交出五项扎实成果，让 AI 学会像研究员一样算账</h1>
-      <p class="slide-lead">从防泄漏配对数据集到纸面交易评估报告，既冲刺高水平论文，也为经管决策留下可复用的研究工具。</p>
-      <div class="h-rule-ink" style="margin-top:4px;"></div>
-    </div>
+      <p class="slide-lead">从防泄漏配对数据集到纸面交易评估报告，既冲刺高水平论文，也为预测智能与经管决策留下可复用的研究工具。</p>
+      <div class="head-rule"><div class="head-rule-accent"></div></div>
+    </header>
 
-    <div class="out-grid">
-      <div class="deliv-list">
-        <div class="drow beige">
-          <div class="dbadge meta"><p>成果 1</p></div>
-          <div class="dbody">
-            <h2>防泄漏配对样本集与核验规范</h2>
-            <p>试点覆盖 50–100 个事件家族，附来源依赖标注与等价核验清单。</p>
-          </div>
+    <section class="main-stage">
+      <div class="side-col">
+        <div class="out-item">
+          <p class="out-t">成果 1 · 防泄漏配对样本集与核验规范</p>
+          <p class="out-d">试点覆盖 50–100 个事件家族，附带完整来源依赖标注、双时间戳档案与等价核验清单。</p>
         </div>
-
-        <div class="drow">
-          <div class="dbadge meta"><p>成果 2</p></div>
-          <div class="dbody">
-            <h2>三层拆解原型系统与开源代码</h2>
-            <p>沉淀可复现的数据快照、训练配置与双轨评测流水线。</p>
-          </div>
-        </div>
-
-        <div class="drow beige">
-          <div class="dbadge meta"><p>成果 3</p></div>
-          <div class="dbody">
-            <h2>系统消融与跨模型迁移报告</h2>
-            <p>完整汇报概率误差、校准度、计算开销与事件家族置信区间。</p>
-          </div>
-        </div>
-
-        <div class="drow hot">
-          <div class="dbadge meta"><p>成果 4</p></div>
-          <div class="dbody">
-            <h2>高水平学术论文手稿与结题报告</h2>
-            <p>瞄准 ICML / NeurIPS / ICLR 或权威交叉期刊投稿发表。</p>
-          </div>
-        </div>
-
-        <div class="drow">
-          <div class="dbadge meta"><p>成果 5</p></div>
-          <div class="dbody">
-            <h2>Polymarket 真实事件纸面评估报告</h2>
-            <p>揭示交易摩擦与调研开销下，预测改善转化为收益的边界条件。</p>
-          </div>
+        <div class="out-item c5">
+          <p class="out-t">成果 5 · Polymarket 真实事件纸面评估报告</p>
+          <p class="out-d">定量揭示交易摩擦、盘口深度与调研开销下，预测校准改善转化为真实净收益的边界条件。</p>
         </div>
       </div>
 
-      <div class="vision-box">
-        <div class="vb-head">
-          <h2>未来应用图景：走进数字经济决策一线</h2>
-          <p class="meta">让大模型从被动聊天的工具，成长为懂成本、辨真伪的理性研究助手</p>
+      <div class="center-col">
+        <div class="donut-wrap">
+          <svg viewBox="0 0 420 390" width="380" height="352" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(210,195)">
+              <path d="M 0,-172 A 172,172 0 0,1 163.6,-53.2 L 89.4,-29.0 A 94,94 0 0,0 0,-94 Z" fill="#A51E29" stroke="#F8F6F2" stroke-width="5"/>
+              <path d="M 163.6,-53.2 A 172,172 0 0,1 101.1,139.2 L 55.2,76.0 A 94,94 0 0,0 89.4,-29.0 Z" fill="#C56D71" stroke="#F8F6F2" stroke-width="5"/>
+              <path d="M 101.1,139.2 A 172,172 0 0,1 -101.1,139.2 L -55.2,76.0 A 94,94 0 0,0 55.2,76.0 Z" fill="#B88C45" stroke="#F8F6F2" stroke-width="5"/>
+              <path d="M -101.1,139.2 A 172,172 0 0,1 -163.6,-53.2 L -89.4,-29.0 A 94,94 0 0,0 -55.2,76.0 Z" fill="#89634C" stroke="#F8F6F2" stroke-width="5"/>
+              <path d="M -163.6,-53.2 A 172,172 0 0,1 0,-172 L 0,-94 A 94,94 0 0,0 -89.4,-29.0 Z" fill="#681521" stroke="#F8F6F2" stroke-width="5"/>
+
+              <text x="-76" y="-88" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">成果 1</text>
+              <text x="76" y="-88" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">成果 2</text>
+              <text x="122" y="42" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">成果 3</text>
+              <text x="0" y="142" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">成果 4</text>
+              <text x="-122" y="42" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">成果 5</text>
+
+              <text x="0" y="-6" text-anchor="middle" font-family="Noto Serif SC, serif" font-size="31" font-weight="700" fill="#681521">五项</text>
+              <text x="0" y="34" text-anchor="middle" font-family="Noto Serif SC, serif" font-size="31" font-weight="700" fill="#681521">扎实成果</text>
+            </g>
+          </svg>
         </div>
-
-        <svg width="744" height="440" viewBox="0 0 744 440">
-          <line x1="372" y1="215" x2="158" y2="88" stroke="#6E533B" stroke-width="2.2" stroke-dasharray="7 5"/>
-          <line x1="372" y1="215" x2="586" y2="88" stroke="#6E533B" stroke-width="2.2" stroke-dasharray="7 5"/>
-          <line x1="372" y1="215" x2="372" y2="365" stroke="#BD2A1E" stroke-width="2.4" stroke-dasharray="7 5"/>
-
-          <rect x="14" y="24" width="286" height="96" rx="6" fill="#FFFFFF" stroke="#2B2520" stroke-width="1.8"/>
-          <text x="157" y="64" text-anchor="middle" font-size="24" font-weight="900" fill="#221E1B">企业并购与金融研判</text>
-          <text x="157" y="100" text-anchor="middle" font-size="20" font-weight="600" fill="#615850">区分公告新进展与媒体回音</text>
-
-          <rect x="444" y="24" width="286" height="96" rx="6" fill="#FFFFFF" stroke="#2B2520" stroke-width="1.8"/>
-          <text x="587" y="64" text-anchor="middle" font-size="24" font-weight="900" fill="#221E1B">宏观政策与产业跟踪</text>
-          <text x="587" y="100" text-anchor="middle" font-size="20" font-weight="600" fill="#615850">动态修订预期并严控调研费</text>
-
-          <rect x="142" y="324" width="460" height="96" rx="6" fill="#EAE4D8" stroke="#2B2520" stroke-width="1.8"/>
-          <text x="372" y="364" text-anchor="middle" font-size="24" font-weight="900" fill="#6E533B">可审计的理性研究工具</text>
-          <text x="372" y="400" text-anchor="middle" font-size="20" font-weight="600" fill="#3D3630">防泄密快照、开销可控、预测模型可插拔</text>
-
-          <circle cx="372" cy="212" r="88" fill="#BD2A1E" stroke="#2B2520" stroke-width="2.2"/>
-          <text x="372" y="206" text-anchor="middle" font-size="26" font-weight="900" fill="#FFFFFF">自适应取证</text>
-          <text x="372" y="242" text-anchor="middle" font-size="22" font-weight="700" fill="#FAF8F4">理性决策研究</text>
-        </svg>
-
-        <div class="vb-foot">
-          <p><strong>长远愿景：</strong>为大语言模型从被动回答旧知识，迈向主动调查与理性决策提供可验证的实证路线。</p>
+        <div class="out4-box">
+          <p class="out4-t">成果 4 · 高水平学术论文与结题报告</p>
+          <p class="out4-d">瞄准 ICML / NeurIPS / ICLR 或经管交叉权威期刊投稿。</p>
         </div>
       </div>
-    </div>
 
-    <div class="foot-wrap">
-      <div class="h-rule-light"></div>
-      <footer class="slide-foot meta">
-        <p>预期指标完全同步《2027 大学生创新训练项目计划申请书》第 11 页五项成果条款</p>
-        <p>南京大学数字经济与管理学院</p>
-      </footer>
-    </div>
-  </div>
+      <div class="side-col">
+        <div class="out-item c2">
+          <p class="out-t">成果 2 · 三层拆解原型系统与开源代码</p>
+          <p class="out-d">沉淀完整可复现的数据快照管道、配对训练配置与双轨防泄漏评测流水线。</p>
+        </div>
+        <div class="out-item c3">
+          <p class="out-t">成果 3 · 系统消融与跨模型迁移报告</p>
+          <p class="out-d">完整汇报概率误差、校准度、计算检索开销与事件家族聚类置信区间。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="app-band">
+      <div class="app-top">
+        <p class="app-h">未来应用图景：走进数字经济决策一线</p>
+        <p class="app-sub">让大模型从被动聊天的工具，成长为懂成本、辨真伪的理性研究助手</p>
+      </div>
+      <div class="app-cols">
+        <div class="app-item">
+          <p class="k">金融与资本市场研判</p>
+          <p class="v">快速区分公告新进展与媒体二手回音，抑制过度交易。</p>
+        </div>
+        <div class="app-item">
+          <p class="k">宏观政策与产业跟踪</p>
+          <p class="v">面对滚动政策信号动态修订预期，严控调研预算。</p>
+        </div>
+        <div class="app-item">
+          <p class="k">可审计的理性研究基座</p>
+          <p class="v">防泄漏快照、开销可控、下游预测器按需插拔替换。</p>
+        </div>
+      </div>
+      <p class="app-foot">长远愿景：为大语言模型从被动回答旧知识，迈向主动调查与理性预测决策提供可验证的实证路线。</p>
+    </section>
+  </main>
 </body>
 </html>

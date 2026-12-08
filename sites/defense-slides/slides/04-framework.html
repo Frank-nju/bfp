@@ -1,102 +1,114 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<title>P04 总体构想 · 把“找证据”和“估概率”彻底拆开</title>
-<link rel="stylesheet" href="../shared/tokens.css">
-<style>
-  .core-grid {
-    flex: 1; display: grid; grid-template-columns: 790px 1fr; gap: 44px;
-    padding: 10px 0; align-items: stretch;
-  }
-  .core-left { display: flex; flex-direction: column; justify-content: space-between; }
-  .big-concept { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
-  .big-concept p { font-size: 36px; font-weight: 900; line-height: 1.3; color: var(--ink); }
-  .big-concept strong { color: var(--brick); font-weight: 900; }
-  .core-p { font-size: 26px; line-height: 1.5; color: var(--body); }
+  <meta charset="utf-8" />
+  <title>04 · 总体研究框架</title>
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <style>
+    .body-grid {
+      flex: 1; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 26px;
+      min-height: 0; align-items: stretch;
+    }
+    .left-col { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .sub-h {
+      font-family: var(--serif); font-size: 31px; font-weight: 700;
+      color: var(--ink); line-height: 1.28;
+    }
+    .sub-p { font-size: 21px; color: var(--body); line-height: 1.42; }
 
-  .three-roles { display: flex; flex-direction: column; gap: 16px; flex: 1; justify-content: center; margin-top: 14px; }
-  .role-row {
-    background: var(--white); border: 1.5px solid var(--line); border-radius: 6px;
-    padding: 20px 24px; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 4px;
-  }
-  .role-row.beige { background: var(--beige-soft); }
-  .role-row strong { font-size: 24px; color: var(--brick); font-weight: 900; }
-  .role-row p { font-size: 26px; line-height: 1.46; color: var(--ink); }
+    .mod-stack { display: flex; flex-direction: column; gap: 6px; flex: 1; justify-content: center; }
+    .mod-card {
+      background: var(--beige-soft); border: 1px solid var(--line);
+      border-left: 6px solid var(--crimson); border-radius: 10px;
+      padding: 16px 20px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .mod-card.m2 { border-left-color: var(--gold); }
+    .mod-card.m3 { border-left-color: var(--burgundy); }
+    .mod-t { font-size: 24px; font-weight: 700; color: var(--ink); }
+    .mod-d { font-size: 21px; line-height: 1.48; color: var(--body); }
+    .mod-arrow {
+      text-align: center; font-size: 24px; font-weight: 700; color: var(--crimson); line-height: 1;
+    }
 
-  .ring-right {
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
-  }
-</style>
+    .foot-strip {
+      background: var(--beige); border-radius: 8px; padding: 12px 18px;
+      font-size: 20px; color: var(--body); line-height: 1.42;
+    }
+
+    .right-col {
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 4px 0;
+    }
+    .ring-box { width: 760px; height: 730px; display: flex; align-items: center; justify-content: center; }
+    .ring-cap {
+      font-family: var(--serif); font-size: 24px; font-weight: 700;
+      color: var(--burgundy); text-align: center; line-height: 1.36;
+    }
+  </style>
 </head>
 <body>
-  <div class="slide-canvas">
-    <div class="slide-top">
-      <div class="kicker-row meta">
-        <div class="kicker-pill"><p>第二部分 我们打算做什么 · 总体架构</p></div>
-        <div class="kicker-sub"><p>规划可重放、可审计、可独立替换的三层拆解研究框架</p></div>
-      </div>
+  <main class="slide-canvas">
+    <nav class="top-bar">
+      <div class="tb-item"><p>背景与问题</p></div>
+      <div class="tb-item active"><p>研究方法</p></div>
+      <div class="tb-item"><p>实施过程</p></div>
+      <div class="tb-item"><p>预期成果</p></div>
+      <div class="tb-item"><p>团队保障</p></div>
+      <div class="tb-item"><p>总结致谢</p></div>
+    </nav>
+
+    <header class="slide-head">
       <h1 class="slide-title">把“什么时候继续查”和“拿到证据怎么估”彻底拆开来</h1>
-      <p class="slide-lead">下游预测器保持不动，上游每一次搜索、精读和停手到底值不值，功过才能算得清清楚楚。</p>
-      <div class="h-rule-ink" style="margin-top:4px;"></div>
-    </div>
+      <p class="slide-lead">下游预测器全程保持冻结，上游每一次搜索、精读和停手到底值不值，功过才能算得清清楚楚。</p>
+      <div class="head-rule"><div class="head-rule-accent"></div></div>
+    </header>
 
-    <div class="core-grid">
-      <div class="core-left">
+    <section class="body-grid">
+      <div class="left-col">
         <div>
-          <div class="big-concept">
-            <p>我们打算从<strong>“已知状态”</strong>圆心出发，</p>
-            <p>往外搭出三层独立运转的模块</p>
-          </div>
-          <p class="core-p">各层通过标准结构文件衔接，支持单事件完整重放与换模型迁移：</p>
+          <p class="sub-h">我们打算从“已知状态”圆心出发，往外搭出三层独立运转的模块</p>
+          <p class="sub-p">各层通过标准结构化接口衔接，支持单事件完整重放与跨模型无缝迁移：</p>
         </div>
-
-        <div class="three-roles">
-          <div class="role-row">
-            <p><strong>① 上游研究策略（拟用 7B–8B 开源模型）</strong>看清手里事实与剩余预算，自主决定去搜、精读、算账或停手。</p>
+        <div class="mod-stack">
+          <div class="mod-card">
+            <p class="mod-t">① 上游研究策略（拟用 7B–8B 开源模型）</p>
+            <p class="mod-d">盯住手里已知事实与剩余预算，自主决定去搜、精读、算账或见好就收。</p>
           </div>
-          <div class="role-row beige">
-            <p><strong>② 固定下游预测器（全程保持冻结）</strong>只按初始状态和带出处的调查报告更新概率，保证干净归因。</p>
+          <p class="mod-arrow">↓</p>
+          <div class="mod-card m2">
+            <p class="mod-t">② 固定下游预测器（全程保持冻结）</p>
+            <p class="mod-d">只按初始状态和带出处的调查报告更新概率，保证上游策略的功劳干净归因。</p>
           </div>
-          <div class="role-row">
-            <p><strong>③ 独立防泄漏双轨评估器</strong>事件结算后才解锁结局，同步检验概率准度与纸面净收益。</p>
+          <p class="mod-arrow">↓</p>
+          <div class="mod-card m3">
+            <p class="mod-t">③ 独立防泄漏双轨评估器</p>
+            <p class="mod-d">事件真实结算后才解锁结局，同步检验概率校准准确度与扣费后纸面净收益。</p>
           </div>
         </div>
+        <p class="foot-strip">题型规划：训练期先打穿二元与互斥单选，底层接口同步为多选、数值与排名留好扩展位。</p>
       </div>
 
-      <div class="ring-right">
-        <svg width="920" height="700" viewBox="0 0 920 700">
-          <defs>
-            <marker id="arr-warm" markerWidth="11" markerHeight="11" refX="8" refY="5.5" orient="auto">
-              <path d="M 0,1 L 10,5.5 L 0,10 Z" fill="#2B2520"/>
-            </marker>
-          </defs>
-          <circle cx="460" cy="350" r="340" fill="#FFFFFF" stroke="#2B2520" stroke-width="2.5"/>
-          <text x="460" y="96" text-anchor="middle" font-size="27" font-weight="900" fill="#221E1B">最外层：冻结预测器与双轨评估</text>
-          <text x="460" y="134" text-anchor="middle" font-size="22" font-weight="600" fill="#615850">概率误差、校准度与扣除摩擦后的净收益</text>
+      <div class="right-col">
+        <div class="ring-box">
+          <svg viewBox="0 0 760 730" width="760" height="730" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="380" cy="365" r="355" fill="#F2E5E5" />
+            <circle cx="380" cy="398" r="264" fill="#D8A1A4" />
+            <circle cx="380" cy="434" r="168" fill="#A51E29" />
 
-          <circle cx="460" cy="422" r="254" fill="#EAE4D8" stroke="#2B2520" stroke-width="2.2"/>
-          <text x="460" y="252" text-anchor="middle" font-size="25" font-weight="900" fill="#6E533B">中环：上游调研调度与识重</text>
-          <text x="460" y="288" text-anchor="middle" font-size="22" font-weight="700" fill="#3D3630">检索、精读、数值计算与见好就收</text>
+            <text x="380" y="76" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="27" font-weight="700" fill="#681521">最外层：冻结预测器与双轨评估</text>
+            <text x="380" y="110" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="21" fill="#4A4342">概率误差、校准度与扣除摩擦后的净收益</text>
 
-          <circle cx="460" cy="500" r="134" fill="#BD2A1E" stroke="#2B2520" stroke-width="2.2"/>
-          <text x="460" y="490" text-anchor="middle" font-size="34" font-weight="900" fill="#FFFFFF">已知状态</text>
-          <text x="460" y="532" text-anchor="middle" font-size="21" font-weight="700" fill="#FAF8F4">规则、时点与预算</text>
+            <text x="380" y="210" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="27" font-weight="700" fill="#681521">中环：上游调研调度与识重</text>
+            <text x="380" y="244" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="21" fill="#24252A">检索、精读、数值计算与见好就收</text>
 
-          <line x1="606" y1="500" x2="682" y2="500" stroke="#2B2520" stroke-width="2.5" marker-end="url(#arr-warm)"/>
-          <line x1="726" y1="366" x2="778" y2="366" stroke="#2B2520" stroke-width="2.5" marker-end="url(#arr-warm)"/>
-        </svg>
-        <p class="meta" style="font-size:23px; font-weight:800; color:#6E533B; text-align:center;">每一步动作都从“已知状态”出发，绝不把下游模型能力混算成搜索功劳</p>
+            <text x="380" y="424" text-anchor="middle" font-family="Noto Serif SC, serif" font-size="38" font-weight="700" fill="#FFFFFF">已知状态</text>
+            <text x="380" y="468" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#F5E6D3">规则、时点与预算</text>
+            <text x="380" y="502" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="19" fill="#F2E5E5">受控输入原点</text>
+          </svg>
+        </div>
+        <p class="ring-cap">每一步动作都从“已知状态”出发，绝不把下游模型能力混算成搜索功劳</p>
       </div>
-    </div>
-
-    <div class="foot-wrap">
-      <div class="h-rule-light"></div>
-      <footer class="slide-foot meta">
-        <p>题型规划：训练期先打穿二元与互斥单选，底层接口同步为多选、数值与排名留好扩展位</p>
-        <p>南京大学数字经济与管理学院</p>
-      </footer>
-    </div>
-  </div>
+    </section>
+  </main>
 </body>
 </html>

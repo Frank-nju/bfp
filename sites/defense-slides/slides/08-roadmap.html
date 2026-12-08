@@ -1,119 +1,149 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<title>P08 一年期蓝图 · 2026.11 至 2027.10 四阶段实施计划</title>
-<link rel="stylesheet" href="../shared/tokens.css">
-<style>
-  .road-zone {
-    flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 10px 0; gap: 18px;
-  }
-  .stage-grid {
-    flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; align-items: stretch;
-  }
-  .scard {
-    background: var(--white); border: 1.5px solid var(--line); border-radius: 6px;
-    padding: 24px 24px; display: flex; flex-direction: column; justify-content: center; gap: 12px;
-  }
-  .scard.beige { background: var(--beige-soft); }
-  .scard.mid { background: var(--beige); }
-  .scard.focus { background: var(--brick-soft); border-color: var(--brick); }
-  .s-pill { width: fit-content; padding: 4px 13px; border-radius: 4px; background: var(--brown); }
-  .scard.beige .s-pill { background: var(--ink); }
-  .scard.mid .s-pill { background: var(--brown); }
-  .scard.focus .s-pill { background: var(--brick); }
-  .s-pill p { font-size: 19px; font-weight: 800; color: #FFFFFF; }
-  .scard h2 { font-size: 27px; font-weight: 900; color: var(--ink); }
-  .scard p.stxt { font-size: 25px; line-height: 1.48; color: var(--body); }
+  <meta charset="utf-8" />
+  <title>08 · 四季推进路线</title>
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <style>
+    .phases-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+      flex: 1.15; min-height: 0;
+    }
+    .phase-col { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+    .p-head {
+      padding: 10px 14px; border-radius: 7px; text-align: center;
+    }
+    .p-head.h1 { background: var(--burgundy); }
+    .p-head.h2 { background: var(--crimson); }
+    .p-head.h3 { background: var(--gold); }
+    .p-head.h4 { background: var(--bronze); }
+    .p-head p { font-size: 20px; font-weight: 700; color: #FFFFFF; }
 
-  .milestone-band { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
-  .mbox {
-    background: var(--beige-soft); border: 1.5px solid var(--line); border-radius: 6px;
-    padding: 22px 26px; display: flex; flex-direction: column; gap: 8px;
-  }
-  .mbox.brick { background: var(--brick); border-color: var(--line); }
-  .mbox h3 { font-size: 27px; font-weight: 900; color: var(--ink); }
-  .mbox.brick h3 { color: #FFFFFF; }
-  .mbox p { font-size: 25px; line-height: 1.46; color: var(--body); }
-  .mbox.brick p { color: #FAF8F4; }
-</style>
+    .p-card {
+      background: var(--beige-soft); border: 1px solid var(--line);
+      border-radius: 10px; padding: 18px 18px; flex: 1;
+      display: flex; flex-direction: column; justify-content: flex-start; gap: 8px;
+    }
+    .p-card.active {
+      background: var(--white); border: 2px solid var(--crimson);
+    }
+    .p-tag { font-size: 19px; font-weight: 700; color: var(--crimson); }
+    .p-card.c3 .p-tag { color: var(--bronze); }
+    .p-title { font-family: var(--serif); font-size: 25px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+    .p-body { font-size: 20px; line-height: 1.5; color: var(--body); }
+
+    .p-arrow {
+      text-align: center; font-size: 22px; font-weight: 700; color: var(--crimson); line-height: 1;
+    }
+
+    .month-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    }
+    .m-seg {
+      border-radius: 7px; padding: 10px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .m-seg.s1 { background: var(--burgundy); }
+    .m-seg.s2 { background: var(--crimson); }
+    .m-seg.s3 { background: var(--gold); }
+    .m-seg.s4 { background: var(--bronze); }
+    .m-seg p { font-size: 19px; font-weight: 700; color: #FFFFFF; }
+
+    .mile-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+      flex: 0.65; min-height: 0;
+    }
+    .mile-card {
+      background: var(--white); border: 1px solid var(--line);
+      border-top: 5px solid var(--burgundy); border-radius: 10px;
+      padding: 18px 24px;
+      display: flex; flex-direction: column; justify-content: center; gap: 8px;
+    }
+    .mile-card.m2 {
+      background: var(--rose-soft); border-color: var(--rose-light);
+      border-top: 5px solid var(--crimson);
+    }
+    .mile-t { font-family: var(--serif); font-size: 26px; font-weight: 700; color: var(--burgundy); }
+    .mile-card.m2 .mile-t { color: var(--crimson); }
+    .mile-d { font-size: 21px; line-height: 1.5; color: var(--ink); }
+  </style>
 </head>
 <body>
-  <div class="slide-canvas">
-    <div class="slide-top">
-      <div class="kicker-row meta">
-        <div class="kicker-pill"><p>第五部分 一年期实施蓝图</p></div>
-        <div class="kicker-sub"><p>严格对照申请书四季排期：先打通单事件原型，再扩样本规模与跨模型迁移</p></div>
-      </div>
+  <main class="slide-canvas">
+    <nav class="top-bar">
+      <div class="tb-item"><p>背景与问题</p></div>
+      <div class="tb-item"><p>研究方法</p></div>
+      <div class="tb-item active"><p>实施过程</p></div>
+      <div class="tb-item"><p>预期成果</p></div>
+      <div class="tb-item"><p>团队保障</p></div>
+      <div class="tb-item"><p>总结致谢</p></div>
+    </nav>
+
+    <header class="slide-head">
       <h1 class="slide-title">一年按四季推进，紧扣明年四月中期考核交出主对照答卷</h1>
-      <p class="slide-lead">把搭沙盒、扩配对训练、拓全题型与长周期纸面结算拆成四个清晰阶段，节奏稳扎稳打。</p>
-      <div class="h-rule-ink" style="margin-top:4px;"></div>
-    </div>
+      <p class="slide-lead">把搭沙盒、扩配对训练、拓全题型与长周期纸面结算拆成四个清晰阶段，里程碑明确、节奏稳扎稳打。</p>
+      <div class="head-rule"><div class="head-rule-accent"></div></div>
+    </header>
 
-    <div class="road-zone">
-      <svg width="1776" height="126" viewBox="0 0 1776 126">
-        <polygon points="0,0 418,0 448,63 418,126 0,126" fill="#F3EFE7" stroke="#2B2520" stroke-width="2"/>
-        <text x="28" y="50" font-size="24" font-weight="900" fill="#221E1B">阶段一：2026.11–2027.01</text>
-        <text x="28" y="92" font-size="21" font-weight="600" fill="#3D3630">定规范、搭沙盒与小规模试点</text>
-
-        <polygon points="438,0 864,0 894,63 864,126 438,126 468,63" fill="#BD2A1E" stroke="#2B2520" stroke-width="2"/>
-        <text x="490" y="50" font-size="24" font-weight="900" fill="#FFFFFF">阶段二：2027.02–04 中期</text>
-        <text x="490" y="92" font-size="21" font-weight="700" fill="#FAF8F4">配对训练扩展与多基线对照</text>
-
-        <polygon points="884,0 1310,0 1340,63 1310,126 884,126 914,63" fill="#D8CABB" stroke="#2B2520" stroke-width="2"/>
-        <text x="936" y="50" font-size="24" font-weight="900" fill="#221E1B">阶段三：2027.05–2027.07</text>
-        <text x="936" y="92" font-size="21" font-weight="600" fill="#3D3630">全题型泛化与跨模型迁移</text>
-
-        <polygon points="1330,0 1776,0 1776,126 1330,126 1360,63" fill="#6E533B" stroke="#2B2520" stroke-width="2"/>
-        <text x="1382" y="50" font-size="24" font-weight="900" fill="#FFFFFF">阶段四：2027.08–2027.10</text>
-        <text x="1382" y="92" font-size="21" font-weight="600" fill="#FAF8F4">前瞻结算、纸面算账与验收</text>
-      </svg>
-
-      <div class="stage-grid">
-        <div class="scard beige">
-          <div class="s-pill meta"><p>首期起步</p></div>
-          <h2>规范与沙盒搭建</h2>
-          <p class="stxt">冻结状态与等价核验规则，搭好防泄漏快照环境，在二元与单选子集做首轮试点。</p>
+    <section class="phases-grid">
+      <div class="phase-col">
+        <div class="p-head h1"><p>阶段一：2026.11 – 2027.01</p></div>
+        <div class="p-card">
+          <p class="p-tag">首期起步</p>
+          <p class="p-title">规范与沙盒搭建</p>
+          <p class="p-body">冻结状态与等价核验规则，搭好防泄漏快照环境，在二元与单选子集做首轮小规模试点。</p>
         </div>
-
-        <div class="scard focus">
-          <div class="s-pill meta"><p>中期冲刺</p></div>
-          <h2>4 月中期核心对照</h2>
-          <p class="stxt">扩充事件家族样本，系统展开配对强化学习、多基线与三级市场可见性实验。</p>
-        </div>
-
-        <div class="scard mid">
-          <div class="s-pill meta"><p>横向扩展</p></div>
-          <h2>全题型与跨模迁移</h2>
-          <p class="stxt">拓展到多选、数值与排名全题型，检验策略换到未见下游预测器时是否稳健。</p>
-        </div>
-
-        <div class="scard">
-          <div class="s-pill meta"><p>收官交卷</p></div>
-          <h2>结算与论文收尾</h2>
-          <p class="stxt">集中清算前期封存事件，核算纸面净盈亏与敏感区间，整理开源代码与论文投稿。</p>
-        </div>
+        <p class="p-arrow">↓</p>
       </div>
 
-      <div class="milestone-band">
-        <div class="mbox brick">
-          <h3>2027 年 4 月中期节点（决定正式立项等级）</h3>
-          <p>计划交付可复现配对训练代码、多基线主对照及阶段分析报告，争取拿到高评级。</p>
+      <div class="phase-col">
+        <div class="p-head h2"><p>阶段二：2027.02 – 04 中期</p></div>
+        <div class="p-card active">
+          <p class="p-tag">中期冲刺 · 核心节点</p>
+          <p class="p-title">4 月中期核心对照</p>
+          <p class="p-body">扩充事件家族样本至 50–100 个，系统展开配对强化学习、多基线对比与三级市场可见性实验。</p>
         </div>
-        <div class="mbox">
-          <h3>2027 年 1 月阶段快照与滚动前瞻积累</h3>
-          <p>1 月中旬固定首期试点分析快照形成初稿，同期持续封存未揭晓事件档案。</p>
-        </div>
+        <p class="p-arrow">↓</p>
       </div>
-    </div>
 
-    <div class="foot-wrap">
-      <div class="h-rule-light"></div>
-      <footer class="slide-foot meta">
-        <p>进度口径：完全对应《2027 大学生创新训练项目计划申请书》第 12–13 页年度及首期细化排期</p>
-        <p>南京大学数字经济与管理学院</p>
-      </footer>
-    </div>
-  </div>
+      <div class="phase-col">
+        <div class="p-head h3"><p>阶段三：2027.05 – 2027.07</p></div>
+        <div class="p-card c3">
+          <p class="p-tag">横向扩展</p>
+          <p class="p-title">全题型与跨模型迁移</p>
+          <p class="p-body">拓展到多选、数值与排名全题型，检验上游研究策略换到未见下游预测器时是否依然稳健。</p>
+        </div>
+        <p class="p-arrow">↓</p>
+      </div>
+
+      <div class="phase-col">
+        <div class="p-head h4"><p>阶段四：2027.08 – 2027.10</p></div>
+        <div class="p-card c3">
+          <p class="p-tag">收官交卷</p>
+          <p class="p-title">结算与论文收尾</p>
+          <p class="p-body">集中结算前期封存的真实前瞻事件，核算纸面净盈亏与敏感区间，整理开源代码与论文投稿。</p>
+        </div>
+        <p class="p-arrow">↓</p>
+      </div>
+    </section>
+
+    <section class="month-bar">
+      <div class="m-seg s1"><p>11 月</p><p>12 月</p><p>01 月</p></div>
+      <div class="m-seg s2"><p>02 月</p><p>03 月</p><p>04 月</p></div>
+      <div class="m-seg s3"><p>05 月</p><p>06 月</p><p>07 月</p></div>
+      <div class="m-seg s4"><p>08 月</p><p>09 月</p><p>10 月</p></div>
+    </section>
+
+    <section class="mile-grid">
+      <div class="mile-card">
+        <p class="mile-t">2027 年 1 月 · 阶段快照与滚动前瞻积累</p>
+        <p class="mile-d">1 月中旬固定首期试点分析快照形成初稿，同期持续封存未揭晓事件的双时间戳档案，为后续结算蓄水。</p>
+      </div>
+      <div class="mile-card m2">
+        <p class="mile-t">2027 年 4 月 · 中期节点（决定正式立项等级）</p>
+        <p class="mile-d">计划交付完整可复现配对训练代码、多基线主对照实验与阶段分析报告，全力争取拿到国家级高评级。</p>
+      </div>
+    </section>
+  </main>
 </body>
 </html>

@@ -1,93 +1,120 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<title>P01 封面 · 面向开放域事件预测的智能体自适应信息获取与决策优化研究</title>
-<link rel="stylesheet" href="../shared/tokens.css">
-<style>
-  .cover-canvas {
-    width: 1920px; height: 1080px; background: var(--paper);
-    padding: 58px 76px 52px;
-    display: grid; grid-template-columns: 860px 1fr; gap: 48px; align-items: stretch;
-  }
-  .left-pane {
-    height: 100%; display: flex; flex-direction: column; justify-content: space-between;
-    padding: 8px 0;
-  }
-  .uni-pill {
-    width: fit-content; padding: 7px 18px; border-radius: 999px;
-    background: var(--beige); border: 1.5px solid var(--line);
-    margin-bottom: 30px;
-  }
-  .uni-pill p { font-size: 21px; font-weight: 800; color: var(--ink); }
+  <meta charset="utf-8" />
+  <title>01 · 封面</title>
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <style>
+    .cover-wrap {
+      width: 1920px; height: 1080px;
+      background: var(--paper);
+      display: grid; grid-template-columns: 920px 1fr;
+      overflow: hidden;
+    }
+    .left-panel {
+      background: var(--burgundy);
+      padding: 68px 66px 60px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      color: #FFFFFF;
+    }
+    .eyebrow-row {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 24px;
+    }
+    .gold-bar { width: 7px; height: 32px; background: var(--gold); border-radius: 3px; }
+    .eyebrow-text {
+      font-size: 24px; font-weight: 700; color: #F5E6D3; letter-spacing: 0.03em;
+    }
+    .cover-title {
+      font-family: var(--serif);
+      font-size: 64px; font-weight: 700; line-height: 1.24;
+      color: #FFFFFF; margin-bottom: 20px;
+    }
+    .cover-sub {
+      font-size: 28px; font-weight: 700; line-height: 1.42;
+      color: #F3D9C6; margin-bottom: 22px;
+    }
+    .cover-lead {
+      font-size: 24px; line-height: 1.56; color: #EFE5E5;
+      max-width: 780px;
+    }
+    .meta-block {
+      border-top: 1px solid rgba(255,255,255,0.28);
+      padding-top: 26px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px;
+    }
+    .meta-k { font-size: 19px; color: #D8B4B8; margin-bottom: 6px; font-weight: 500; }
+    .meta-v { font-size: 25px; font-weight: 700; color: #FFFFFF; line-height: 1.35; }
+    .meta-v.gold { color: #F3D9A6; }
 
-  h1.cover-h1 {
-    font-size: 56px; font-weight: 900; line-height: 1.24; color: var(--ink);
-    letter-spacing: -0.02em; margin-bottom: 28px;
-  }
-  .cover-lead { font-size: 30px; line-height: 1.58; color: var(--body); font-weight: 500; }
-  .cover-lead strong { color: var(--brick); font-weight: 900; }
-
-  .team-card { display: flex; flex-direction: column; gap: 18px; }
-  .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 32px; }
-  .tg-item { display: flex; flex-direction: column; gap: 4px; }
-  .tg-k { font-size: 20px; font-weight: 800; color: var(--brown); }
-  .tg-v { font-size: 26px; font-weight: 800; color: var(--ink); }
-
-  .ring-pane {
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-  }
-</style>
+    .right-panel {
+      background: var(--paper);
+      padding: 44px 44px 42px;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    }
+    .ring-stage {
+      width: 860px; height: 860px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bottom-motto {
+      font-family: var(--serif);
+      font-size: 27px; font-weight: 700; color: var(--ink);
+      text-align: center; line-height: 1.42; max-width: 860px;
+    }
+  </style>
 </head>
 <body>
-  <div class="cover-canvas">
-    <div class="left-pane">
+  <main class="cover-wrap">
+    <section class="left-panel">
       <div>
-        <div class="uni-pill meta"><p>南京大学数字经济与管理学院 · 2027 大创预立项答辩</p></div>
-        <h1 class="cover-h1">面向开放域事件预测的<br>智能体自适应信息获取<br>与决策优化研究</h1>
-        <p class="cover-lead">在事件尘埃落定前，我们打算教会 AI 在花钱搜索之前，先看清<strong>手里已经知道什么、再多查一步值不值</strong>，把概率准度变成扣完调研费后的真收益。</p>
+        <div class="eyebrow-row">
+          <div class="gold-bar"></div>
+          <p class="eyebrow-text">南京大学数字经济与管理学院 · 2027 大创预立项答辩</p>
+        </div>
+        <h1 class="cover-title">预测智能：<br />从“复述过去”迈向<br />“预判未来”</h1>
+        <p class="cover-sub">面向开放域事件预测的智能体自适应信息获取与决策优化研究</p>
+        <p class="cover-lead">当静态知识库已被读遍，“尚未发生的未来”正成为衡量通用人工智能的下一代试金石。我们探索如何让智能体在未知结局前理性获取信息、辨明真伪、算清边际成本并做出校准决策。</p>
       </div>
-
-      <div class="team-card">
-        <div class="h-rule-ink"></div>
-        <div class="team-grid meta">
-          <div class="tg-item">
-            <p class="tg-k">项目负责人</p>
-            <p class="tg-v">李知非</p>
-          </div>
-          <div class="tg-item">
-            <p class="tg-k">指导教师</p>
-            <p class="tg-v">黄海涛 副教授</p>
-          </div>
-          <div class="tg-item">
-            <p class="tg-k">团队成员</p>
-            <p class="tg-v">邱新聖、高铭、陈曦</p>
-          </div>
-          <div class="tg-item">
-            <p class="tg-k">项目定位与期限</p>
-            <p class="tg-v">一年期（2026.11—2027.10）</p>
-          </div>
+      <div class="meta-block">
+        <div>
+          <p class="meta-k">项目负责人</p>
+          <p class="meta-v">李知非</p>
+        </div>
+        <div>
+          <p class="meta-k">指导教师</p>
+          <p class="meta-v gold">黄海涛</p>
+        </div>
+        <div>
+          <p class="meta-k">团队成员</p>
+          <p class="meta-v">邱新聖、高铭、陈曦</p>
+        </div>
+        <div>
+          <p class="meta-k">项目定位与期限</p>
+          <p class="meta-v">一年期（2026.11—2027.10）</p>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="ring-pane">
-      <svg width="860" height="860" viewBox="0 0 860 860">
-        <circle cx="430" cy="430" r="410" fill="#FFFFFF" stroke="#2B2520" stroke-width="2.5"/>
-        <text x="430" y="96" text-anchor="middle" font-size="29" font-weight="900" fill="#221E1B">外环现状：盲目多搜越查越乱</text>
-        <text x="430" y="138" text-anchor="middle" font-size="23" font-weight="600" fill="#615850">重复转载堆砌，缺成本与时间边界</text>
+    <section class="right-panel">
+      <div class="ring-stage">
+        <svg viewBox="0 0 860 860" width="860" height="860" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="430" cy="430" r="415" fill="#F2E5E5" />
+          <circle cx="430" cy="462" r="312" fill="#D8A1A4" />
+          <circle cx="430" cy="496" r="204" fill="#A51E29" />
 
-        <circle cx="430" cy="524" r="296" fill="#EAE4D8" stroke="#2B2520" stroke-width="2.2"/>
-        <text x="430" y="318" text-anchor="middle" font-size="28" font-weight="900" fill="#221E1B">中环设计：先看手牌再决定出手</text>
-        <text x="430" y="358" text-anchor="middle" font-size="22" font-weight="700" fill="#3D3630">条件配对、等价约束与防时间泄漏</text>
+          <text x="430" y="96" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="31" font-weight="700" fill="#681521">外环现状：静态知识与回溯问答</text>
+          <text x="430" y="134" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="22" fill="#4A4342">读遍历史结局，静态基准趋于饱和与数据污染</text>
 
-        <circle cx="430" cy="624" r="176" fill="#BD2A1E" stroke="#2B2520" stroke-width="2.2"/>
-        <text x="430" y="588" text-anchor="middle" font-size="38" font-weight="900" fill="#FFFFFF">真决策价值</text>
-        <text x="430" y="640" text-anchor="middle" font-size="23" font-weight="700" fill="#FAF8F4">省预算、辨真伪、算净利</text>
-        <text x="430" y="680" text-anchor="middle" font-size="21" font-weight="600" fill="#F9EAE8">面向 2027 年四月中期考核</text>
-      </svg>
-      <p class="meta" style="font-size:24px; font-weight:800; color:#6E533B; margin-top:12px;">不盲目堆参数规模，专攻“先问值不值、再决定查不查”</p>
-    </div>
-  </div>
+          <text x="430" y="246" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="31" font-weight="700" fill="#681521">中环浪潮：开放域预测智能</text>
+          <text x="430" y="284" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="22" fill="#24252A">面对未知结局，动态聚合信号、防泄漏与概率校准</text>
+
+          <text x="430" y="482" text-anchor="middle" font-family="Noto Serif SC, serif" font-size="44" font-weight="700" fill="#FFFFFF">信息价值决策</text>
+          <text x="430" y="532" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="25" font-weight="700" fill="#F5E6D3">看清已知 · 辨真伪 · 算净利</text>
+          <text x="430" y="568" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="21" fill="#F2E5E5">先问值不值得查，再决定要不要查</text>
+        </svg>
+      </div>
+      <p class="bottom-motto">不盲目堆参数规模，专攻“未知结局下的理性取证与决策效用”</p>
+    </section>
+  </main>
 </body>
 </html>

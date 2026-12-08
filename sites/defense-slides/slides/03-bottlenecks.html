@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>03 · 领域三大瓶颈</title>
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <style>
+    .body-grid {
+      flex: 1; display: grid; grid-template-columns: 1.14fr 0.86fr; gap: 28px;
+      min-height: 0;
+    }
+    .left-col { display: flex; flex-direction: column; gap: 14px; justify-content: space-between; }
+    .p-card {
+      background: var(--beige-soft); border: 1px solid var(--line);
+      border-left: 6px solid var(--crimson); border-radius: 10px;
+      padding: 20px 24px; flex: 1;
+      display: flex; flex-direction: column; justify-content: center; gap: 9px;
+    }
+    .p-card.c2 { border-left-color: var(--gold); }
+    .p-card.c3 { border-left-color: var(--burgundy); }
+    .p-title { font-size: 27px; font-weight: 700; color: var(--crimson); line-height: 1.28; }
+    .p-card.c2 .p-title { color: var(--bronze); }
+    .p-card.c3 .p-title { color: var(--burgundy); }
+    .p-body { font-size: 22px; line-height: 1.5; color: var(--ink); }
+
+    .right-col { display: flex; flex-direction: column; gap: 12px; justify-content: space-between; }
+    .cut-head {
+      font-family: var(--serif); font-size: 34px; font-weight: 700;
+      color: var(--burgundy); line-height: 1.28;
+    }
+    .cut-sub { font-size: 22px; line-height: 1.5; color: var(--body); }
+
+    .flow-box {
+      display: flex; flex-direction: column; gap: 8px; flex: 1; justify-content: flex-end;
+    }
+    .old-box {
+      background: var(--beige); border: 1px solid var(--line);
+      border-radius: 10px; padding: 18px 22px;
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .old-box .k { font-size: 24px; font-weight: 700; color: var(--ink); }
+    .old-box .v { font-size: 21px; line-height: 1.46; color: var(--body); }
+    .arrow-down {
+      text-align: center; font-size: 30px; font-weight: 700; color: var(--crimson); line-height: 1;
+    }
+    .new-box {
+      background: var(--crimson); border-radius: 10px; padding: 24px 24px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .new-box .k { font-size: 27px; font-weight: 700; color: #FFFFFF; line-height: 1.3; }
+    .new-box .v { font-size: 21px; line-height: 1.5; color: #F5E6E6; }
+  </style>
+</head>
+<body>
+  <main class="slide-canvas">
+    <nav class="top-bar">
+      <div class="tb-item active"><p>背景与问题</p></div>
+      <div class="tb-item"><p>研究方法</p></div>
+      <div class="tb-item"><p>实施过程</p></div>
+      <div class="tb-item"><p>预期成果</p></div>
+      <div class="tb-item"><p>团队保障</p></div>
+      <div class="tb-item"><p>总结致谢</p></div>
+    </nav>
+
+    <header class="slide-head">
+      <h1 class="slide-title">前沿模型虽已具备初步校准力，却卡在“信息获取与决策”三大瓶颈</h1>
+      <p class="slide-lead">ICLR 2026 Prophet Arena 实证指出：大模型预测的短板不在语言推理，而在信源误判、动态聚合滞后与成本归因不清。</p>
+      <div class="head-rule"><div class="head-rule-accent"></div></div>
+    </header>
+
+    <section class="body-grid">
+      <div class="left-col">
+        <div class="p-card">
+          <p class="p-title">瓶颈一 · 把媒体回音当成十条独立新消息</p>
+          <p class="p-body">前沿模型常误判网络信源的独立性：十家平台转同一份公告，模型误当成十条独立佐证；若是粗暴按网站去重，又会把同一机构新发布的季度修订漏掉。</p>
+        </div>
+        <div class="p-card c2">
+          <p class="p-title">瓶颈二 · 概率分变好看，扣完花销反亏本</p>
+          <p class="p-body">Prophet Arena 已证实，哪怕概率误差降下来，临近结算时模型更新仍慢于人类市场；一旦把搜索账单、交易延迟和盘口价差算进去，照样可能赔钱。</p>
+        </div>
+        <div class="p-card c3">
+          <p class="p-title">瓶颈三 · 全搅在一起测，好坏说不清归谁</p>
+          <p class="p-body">找证据和估概率绑在一起比最终分，加上历史网页事后常被改写，赢了也分不清是查得好、猜得巧，还是悄悄偷看了未来答案。</p>
+        </div>
+      </div>
+
+      <div class="right-col">
+        <div class="sec-bar"><p>我们的科学切入口</p></div>
+        <p class="cut-head">跳出“只看最终分”，把已知信息状态管起来</p>
+        <p class="cut-sub">业界已有联网检索、自主停手和前瞻评测，但在同一未揭晓事件下按“手里已知什么”做受控对照仍是空白。</p>
+
+        <div class="flow-box">
+          <div class="old-box">
+            <p class="k">主流做法：端到端只比最终考分</p>
+            <p class="v">搜索与预测混测、不看已知背景、不算交易摩擦与信息边际成本。</p>
+          </div>
+          <p class="arrow-down">↓</p>
+          <div class="new-box">
+            <p class="k">我们打算：把“已知信息状态”做成受控变量</p>
+            <p class="v">彻底拆开找证据与估概率、做同事件条件配对、建独立防泄漏与纸面净利账本。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

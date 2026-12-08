@@ -1,133 +1,167 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<title>P05 核心方法 · 用双类配对与动作一致约束教 AI 看清手牌</title>
-<link rel="stylesheet" href="../shared/tokens.css">
-<style>
-  .inno-wrap {
-    flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 34px;
-    padding: 10px 0; align-items: stretch;
-  }
-  .inno-card {
-    background: var(--white); border: 1.5px solid var(--line); border-radius: 6px;
-    padding: 24px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-  }
-  .inno-card.beige { background: var(--beige-soft); }
-  .i-pill {
-    width: fit-content; padding: 4px 14px; border-radius: 4px; background: var(--brick);
-    margin-bottom: 8px;
-  }
-  .inno-card.beige .i-pill { background: var(--brown); }
-  .i-pill p { font-size: 19px; font-weight: 800; color: #FFFFFF; }
-  .inno-card h2 { font-size: 30px; font-weight: 900; color: var(--ink); margin-bottom: 8px; }
-  .inno-desc { font-size: 26px; line-height: 1.48; color: var(--body); }
+  <meta charset="utf-8" />
+  <title>05 · 双类配对强化学习</title>
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <style>
+    .body-grid {
+      flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 26px;
+      min-height: 0;
+    }
+    .col { display: flex; flex-direction: column; gap: 11px; min-height: 0; }
+    .c-title { font-family: var(--serif); font-size: 29px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+    .c-sub { font-size: 20px; color: var(--body); line-height: 1.4; }
 
-  .sub-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .tbox {
-    background: var(--beige-soft); border: 1.5px solid var(--brown-line); border-radius: 4px;
-    padding: 14px 16px; display: flex; flex-direction: column; gap: 5px;
-  }
-  .tbox .tb-k { font-size: 20px; font-weight: 900; color: var(--brick); }
-  .tbox.good .tb-k { color: var(--brown); }
-  .tbox .tb-v { font-size: 22px; line-height: 1.38; color: var(--ink); font-weight: 700; }
-</style>
+    .pair-stack { display: flex; flex-direction: column; gap: 12px; flex: 1; justify-content: center; }
+    .pair-row {
+      display: grid; grid-template-columns: 1fr 32px 1fr; align-items: stretch; gap: 10px;
+      flex: 1;
+    }
+    .p-box {
+      background: var(--beige-soft); border: 1px solid var(--line);
+      border-radius: 10px; padding: 16px 18px;
+      display: flex; flex-direction: column; justify-content: center; gap: 7px;
+    }
+    .p-box.crimson { background: var(--crimson); border: none; }
+    .p-box.white { background: var(--white); }
+    .p-box .t { font-size: 23px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+    .p-box .d { font-size: 20px; color: var(--body); line-height: 1.44; }
+    .p-box.crimson .t { color: #FFFFFF; }
+    .p-box.crimson .d { color: #F5E6E6; }
+    .arrow-mid {
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; font-weight: 700; color: var(--crimson);
+    }
+
+    .tri-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    }
+    .tri-item {
+      background: var(--beige); border: 1px solid var(--line);
+      border-radius: 8px; padding: 13px 12px; text-align: center;
+      display: flex; flex-direction: column; gap: 5px; justify-content: center;
+    }
+    .tri-item .k { font-size: 21px; font-weight: 700; color: var(--crimson); }
+    .tri-item .v { font-size: 18px; color: var(--body); line-height: 1.36; }
+
+    .eq-grid {
+      display: grid; grid-template-columns: 0.94fr 1.06fr; gap: 14px;
+      flex: 1; align-items: stretch;
+    }
+    .eq-left { display: flex; flex-direction: column; gap: 12px; justify-content: space-between; }
+    .eq-card {
+      background: var(--beige-soft); border: 1px solid var(--line);
+      border-radius: 10px; padding: 18px 20px; flex: 1;
+      display: flex; flex-direction: column; justify-content: center; gap: 7px;
+    }
+    .eq-card .t { font-size: 23px; font-weight: 700; color: var(--ink); }
+    .eq-card .d { font-size: 20px; color: var(--body); line-height: 1.44; }
+
+    .eq-right {
+      background: var(--crimson); border-radius: 10px; padding: 24px 22px;
+      display: flex; flex-direction: column; justify-content: center; gap: 12px;
+    }
+    .eq-right .t { font-size: 26px; font-weight: 700; color: #FFFFFF; line-height: 1.3; }
+    .eq-right .hl {
+      background: rgba(255,255,255,0.16); border-radius: 7px; padding: 10px 14px;
+    }
+    .eq-right .hl p { font-size: 21px; font-weight: 700; color: #F5E6D3; text-align: center; }
+    .eq-right .d { font-size: 20px; color: #F5E6E6; line-height: 1.48; }
+
+    .honest-strip {
+      background: var(--beige); border-left: 5px solid var(--burgundy);
+      border-radius: 8px; padding: 13px 18px;
+      font-size: 20px; color: var(--ink); line-height: 1.42;
+    }
+  </style>
 </head>
 <body>
-  <div class="slide-canvas">
-    <div class="slide-top">
-      <div class="kicker-row meta">
-        <div class="kicker-pill brick"><p>第三部分 核心方法设计（创新一与二）</p></div>
-        <div class="kicker-sub"><p>先用监督微调学规范动作，再用结果奖励强化学习与散度约束练出判断力</p></div>
-      </div>
-      <h1 class="slide-title">怎么教 AI 分清甲和乙？我们打算设计“双类配对”训练</h1>
-      <p class="slide-lead">一边用真差异配对教它辨别新事实与重复转载，一边用等价视图约束稳住行动直觉。</p>
-      <div class="h-rule-ink" style="margin-top:4px;"></div>
-    </div>
+  <main class="slide-canvas">
+    <nav class="top-bar">
+      <div class="tb-item"><p>背景与问题</p></div>
+      <div class="tb-item active"><p>研究方法</p></div>
+      <div class="tb-item"><p>实施过程</p></div>
+      <div class="tb-item"><p>预期成果</p></div>
+      <div class="tb-item"><p>团队保障</p></div>
+      <div class="tb-item"><p>总结致谢</p></div>
+    </nav>
 
-    <div class="inno-wrap">
-      <div class="inno-card">
-        <div>
-          <div class="i-pill meta"><p>创新一｜条件信息配对</p></div>
-          <h2>同一事件同一时点，只换已知手牌</h2>
-          <p class="inno-desc">把同一篇新报道分别递给两种背景状态，借结果奖励强化学习让它学会因势利导。</p>
-        </div>
+    <header class="slide-head">
+      <h1 class="slide-title">如何让智能体学会辨识信息增量？设计“双类配对”强化学习</h1>
+      <p class="slide-lead">一边用条件配对教它辨别新事实与重复转载，一边用等价视图约束稳住行动直觉，避免被表面措辞带偏。</p>
+      <div class="head-rule"><div class="head-rule-accent"></div></div>
+    </header>
 
-        <svg width="810" height="280" viewBox="0 0 810 280">
-          <rect x="4" y="12" width="366" height="114" rx="6" fill="#FAF8F4" stroke="#2B2520" stroke-width="1.6"/>
-          <text x="24" y="56" font-size="24" font-weight="900" fill="#221E1B">手牌甲：尚缺核心批文</text>
-          <text x="24" y="96" font-size="21" font-weight="600" fill="#615850">面对新报道重算把握再行动</text>
-
-          <line x1="370" y1="69" x2="430" y2="69" stroke="#BD2A1E" stroke-width="2.5"/>
-          <polygon points="428,61 444,69 428,77" fill="#BD2A1E"/>
-          <rect x="448" y="12" width="356" height="114" rx="6" fill="#BD2A1E"/>
-          <text x="470" y="56" font-size="24" font-weight="900" fill="#FFFFFF">鼓励：继续查、精读或算账</text>
-          <text x="470" y="96" font-size="21" font-weight="600" fill="#FAF8F4">补齐真正的信息缺口</text>
-
-          <rect x="4" y="154" width="366" height="114" rx="6" fill="#EAE4D8" stroke="#2B2520" stroke-width="1.6"/>
-          <text x="24" y="198" font-size="24" font-weight="900" fill="#221E1B">手牌乙：已读同源公告</text>
-          <text x="24" y="238" font-size="21" font-weight="600" fill="#3D3630">再遇多家媒体重复转载</text>
-
-          <line x1="370" y1="211" x2="430" y2="211" stroke="#6E533B" stroke-width="2.5"/>
-          <polygon points="428,203 444,211 428,219" fill="#6E533B"/>
-          <rect x="448" y="154" width="356" height="114" rx="6" fill="#FFFFFF" stroke="#6E533B" stroke-width="2.2"/>
-          <text x="470" y="198" font-size="24" font-weight="900" fill="#6E533B">鼓励：果断略过并收手</text>
-          <text x="470" y="238" font-size="21" font-weight="600" fill="#3D3630">省下预算，避开回音误导</text>
-        </svg>
-
-        <div class="sub-trio meta">
-          <div class="tbox">
-            <p class="tb-k">同源转载</p>
-            <p class="tb-v">复述旧公告零增量，直接拦</p>
+    <section class="body-grid">
+      <div class="col">
+        <div class="sec-bar"><p>创新一 · 条件信息配对</p></div>
+        <p class="c-title">同一事件同一时点，只换已知手牌</p>
+        <p class="c-sub">把同一条新线索分别递给两种背景状态，借结果奖励强化学习让它学会因势利导。</p>
+        <div class="pair-stack">
+          <div class="pair-row">
+            <div class="p-box">
+              <p class="t">状态甲：尚缺关键一线信号</p>
+              <p class="d">手里仅凭历史先验，面对新证据需先重算把握再定行动。</p>
+            </div>
+            <div class="arrow-mid"><p>›</p></div>
+            <div class="p-box crimson">
+              <p class="t">鼓励：继续查、精读或算账</p>
+              <p class="d">补齐真正的信息缺口，哪怕是二手转载也值得追根溯源。</p>
+            </div>
           </div>
-          <div class="tbox good">
-            <p class="tb-k">同源新修订</p>
-            <p class="tb-v">同一机构发新进展，必须留</p>
-          </div>
-          <div class="tbox good">
-            <p class="tb-k">跨源独立估</p>
-            <p class="tb-v">不同路径交叉核验降偏差</p>
+          <div class="pair-row">
+            <div class="p-box">
+              <p class="t">状态乙：已掌握同源原始信息</p>
+              <p class="d">手里已读完官方原文，再遇多家媒体重复转载回音。</p>
+            </div>
+            <div class="arrow-mid"><p>›</p></div>
+            <div class="p-box white">
+              <p class="t">鼓励：果断略过并收手</p>
+              <p class="d">省下预算与算力，避免被同源回音误导造成过度自信。</p>
+            </div>
           </div>
         </div>
-      </div>
-
-      <div class="inno-card beige">
-        <div>
-          <div class="i-pill meta"><p>创新二｜等价动作一致约束</p></div>
-          <h2>换种说法或打乱顺序，决策不能乱晃</h2>
-          <p class="inno-desc">事实、来源和预算完全相同，仅改排列顺序或措辞时，用散度约束稳住有限研究动作。</p>
-        </div>
-
-        <svg width="810" height="280" viewBox="0 0 810 280">
-          <rect x="4" y="14" width="300" height="112" rx="6" fill="#FFFFFF" stroke="#2B2520" stroke-width="1.6"/>
-          <text x="24" y="58" font-size="24" font-weight="900" fill="#221E1B">等价视图 甲</text>
-          <text x="24" y="98" font-size="21" font-weight="600" fill="#615850">排序 [1 → 2]，标准表述</text>
-
-          <rect x="4" y="152" width="300" height="112" rx="6" fill="#FFFFFF" stroke="#2B2520" stroke-width="1.6"/>
-          <text x="24" y="196" font-size="24" font-weight="900" fill="#221E1B">等价视图 乙</text>
-          <text x="24" y="236" font-size="21" font-weight="600" fill="#615850">逆序 [2 → 1]，同义改写</text>
-
-          <path d="M 314 70 L 380 140 L 314 210" fill="none" stroke="#2B2520" stroke-width="2.4"/>
-          <rect x="394" y="42" width="412" height="196" rx="6" fill="#FFFFFF" stroke="#BD2A1E" stroke-width="2.2"/>
-          <text x="416" y="92" font-size="24" font-weight="900" fill="#BD2A1E">只约束有限动作概率分布</text>
-          <text x="416" y="136" font-size="21" font-weight="700" fill="#221E1B">动作：检索｜阅读｜算账｜停止</text>
-          <text x="416" y="174" font-size="20" font-weight="600" fill="#615850">不强求自由生成的搜索词字字相同</text>
-          <text x="416" y="210" font-size="20" font-weight="700" fill="#6E533B">并实测是否削弱对真新信息的灵敏度</text>
-        </svg>
-
-        <div style="background:#FFFFFF; border:1.5px solid #2B2520; border-radius:4px; padding:18px 22px;">
-          <p style="font-size:26px; line-height:1.46; color:#221E1B;"><strong>诚实对照设计：</strong>专门保留无约束训练与确定性去重规则作基线——赢不过简单规则绝不硬夸。</p>
+        <div class="tri-strip">
+          <div class="tri-item">
+            <p class="k">同源转载</p>
+            <p class="v">复述旧公告零增量，直接拦</p>
+          </div>
+          <div class="tri-item">
+            <p class="k">同源新修订</p>
+            <p class="v">同一机构新进展，必须留</p>
+          </div>
+          <div class="tri-item">
+            <p class="k">跨源独立估</p>
+            <p class="v">不同路径交叉核验，降偏差</p>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="foot-wrap">
-      <div class="h-rule-light"></div>
-      <footer class="slide-foot meta">
-        <p>方法口径：严格同步《2027 大学生创新训练项目计划申请书》第 7、9–10 页创新条款</p>
-        <p>南京大学数字经济与管理学院</p>
-      </footer>
-    </div>
-  </div>
+      <div class="col">
+        <div class="sec-bar burgundy"><p>创新二 · 等价动作一致约束</p></div>
+        <p class="c-title">换种说法或打乱顺序，决策不能乱晃</p>
+        <p class="c-sub">事实、来源和预算完全相同，仅改排列顺序或措辞时，用散度约束稳住有限研究动作。</p>
+        <div class="eq-grid">
+          <div class="eq-left">
+            <div class="eq-card">
+              <p class="t">等价视图 甲</p>
+              <p class="d">证据排序 [1 → 2]，标准原始表述，预算与截止时点一致。</p>
+            </div>
+            <div class="eq-card">
+              <p class="t">等价视图 乙</p>
+              <p class="d">证据逆序 [2 → 1]，同义改写表述，信息量严格等价。</p>
+            </div>
+          </div>
+          <div class="eq-right">
+            <p class="t">只约束有限动作概率分布</p>
+            <div class="hl"><p>动作：检索 | 阅读 | 算账 | 停止</p></div>
+            <p class="d">不强求自由生成的搜索词字字相同，只在离散动作层施加一致性约束，并实测是否削弱对真新信息的灵敏度。</p>
+          </div>
+        </div>
+        <p class="honest-strip">诚实对照设计：专门保留无约束训练与确定性去重规则作基线——赢不过简单规则绝不硬夸。</p>
+      </div>
+    </section>
+  </main>
 </body>
 </html>

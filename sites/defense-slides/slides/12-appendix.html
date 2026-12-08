@@ -1,68 +1,88 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<title>P12 专家提问备查 · 2-5 分钟核心追问速查卡</title>
-<link rel="stylesheet" href="../shared/tokens.css">
-<style>
-  .qa-grid {
-    flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
-    gap: 24px; padding: 12px 0;
-  }
-  .qbox {
-    background: var(--white); border: 1.5px solid var(--line); border-radius: 6px;
-    padding: 26px 30px; display: flex; flex-direction: column; justify-content: center; gap: 12px;
-  }
-  .qbox.beige { background: var(--beige-soft); }
-  .qhead { display: flex; align-items: center; gap: 14px; }
-  .qbadge { padding: 5px 14px; border-radius: 4px; background: var(--brown); flex-shrink: 0; }
-  .qbadge.brick { background: var(--brick); }
-  .qbadge p { font-size: 20px; font-weight: 800; color: #FFFFFF; line-height: 1.2; }
-  .qbox h2 { font-size: 28px; font-weight: 900; color: var(--ink); line-height: 1.3; }
-  .qbox p.qans { font-size: 26px; line-height: 1.5; color: var(--body); }
-</style>
+  <meta charset="utf-8" />
+  <title>12 · 评委高频追问速查表</title>
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <style>
+    .qa-grid {
+      flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+      gap: 22px; min-height: 0;
+    }
+    .qa-card {
+      background: var(--beige-soft); border: 1px solid var(--line);
+      border-radius: 10px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .qa-head {
+      background: var(--crimson); padding: 10px 22px;
+    }
+    .qa-card.c2 .qa-head { background: var(--burgundy); }
+    .qa-card.c3 .qa-head { background: var(--gold); }
+    .qa-card.c4 .qa-head { background: var(--bronze); }
+    .qa-head p { font-size: 21px; font-weight: 700; color: #FFFFFF; }
+
+    .qa-body {
+      padding: 22px 26px; flex: 1;
+      display: flex; flex-direction: column; justify-content: center; gap: 12px;
+    }
+    .qa-q {
+      font-family: var(--serif); font-size: 28px; font-weight: 700;
+      color: var(--ink); line-height: 1.3;
+    }
+    .qa-a { font-size: 22px; line-height: 1.54; color: var(--body); }
+  </style>
 </head>
 <body>
-  <div class="slide-canvas">
-    <div class="slide-top">
-      <div class="kicker-row meta">
-        <div class="kicker-pill brick"><p>附录备查卡（仅专家 2—5 分钟追问时翻出）</p></div>
-        <div class="kicker-sub"><p>围绕创新边界、算力可行性、防时间泄漏与纸面模拟的四组应答口径</p></div>
-      </div>
+  <main class="slide-canvas">
+    <nav class="top-bar">
+      <div class="tb-item"><p>背景与问题</p></div>
+      <div class="tb-item"><p>研究方法</p></div>
+      <div class="tb-item"><p>实施过程</p></div>
+      <div class="tb-item"><p>预期成果</p></div>
+      <div class="tb-item"><p>团队保障</p></div>
+      <div class="tb-item active"><p>总结致谢</p></div>
+    </nav>
+
+    <header class="slide-head">
       <h1 class="slide-title">评委高频追问速查表</h1>
-      <p class="slide-lead">台上 5 分钟聚焦故事、蓝图与思路；进入提问环节后，团队成员可按以下口径从容回应细节。</p>
-      <div class="h-rule-ink" style="margin-top:4px;"></div>
-    </div>
+      <p class="slide-lead">台上 5 分钟聚焦预测智能大势、架构蓝图与研究思路；进入提问环节后，团队成员可按以下口径从容回应细节。</p>
+      <div class="head-rule"><div class="head-rule-accent"></div></div>
+    </header>
 
-    <div class="qa-grid">
-      <div class="qbox">
-        <div class="qhead"><div class="qbadge brick meta"><p>追问 1</p></div><h2>和 CoBRA、AlphaBet 相比，我们的新意在哪？</h2></div>
-        <p class="qans">已有工作多在静态问答里做单步工具触发；我们打算在同一未揭晓事件、同一时点下受控改变已知背景，用条件配对和等价动作约束，把转载、同源修订与独立估测拆开。</p>
+    <section class="qa-grid">
+      <div class="qa-card">
+        <div class="qa-head"><p>追问 1 · 学术创新边界</p></div>
+        <div class="qa-body">
+          <p class="qa-q">和 Prophet Arena、CoBRA、AlphaBet 相比，我们的新意在哪？</p>
+          <p class="qa-a">现有工作或做静态问答单步工具触发，或做端到端基准榜单；我们聚焦同一未揭晓事件、同一时点下受控改变“已知背景”，用条件配对和等价动作约束，把同源转载、同源修订与跨源独立估测真正拆开。</p>
+        </div>
       </div>
 
-      <div class="qbox beige">
-        <div class="qhead"><div class="qbadge meta"><p>追问 2</p></div><h2>外部接口不返词元概率、算力有限怎么落地？</h2></div>
-        <p class="qans">我们打算用本地 7B–8B 开源模型直接读取有限动作的对数概率，首轮先跑稳无约束配对训练作底线，再结合导师平台、LoRA 微调与离线检索缓存控制开销。</p>
+      <div class="qa-card c2">
+        <div class="qa-head"><p>追问 2 · 算力与接口约束</p></div>
+        <div class="qa-body">
+          <p class="qa-q">闭源接口不返词元概率、本科生算力有限怎么落地？</p>
+          <p class="qa-a">我们打算用本地 7B–8B 开源模型直接读取有限离散动作的对数概率，首轮先跑稳无约束配对训练作底线，再结合导师课题组计算平台、LoRA 轻量化微调与离线检索缓存复用严控总开销。</p>
+        </div>
       </div>
 
-      <div class="qbox beige">
-        <div class="qhead"><div class="qbadge meta"><p>追问 3</p></div><h2>历史网页常被事后修改，怎么防“未来泄漏”？</h2></div>
-        <p class="qans">不靠简单的搜索日期截断，而是做三级市场可见性隔离、记录每条资料的发布与抓取双时间戳，并在结果揭晓前封存预测与快照，事后按事件家族聚类算置信区间。</p>
+      <div class="qa-card c3">
+        <div class="qa-head"><p>追问 3 · 防未来泄漏审计</p></div>
+        <div class="qa-body">
+          <p class="qa-q">历史网页常被事后修改，怎么防“未来泄漏”？</p>
+          <p class="qa-a">不靠简单的搜索日期截断，而是做三级市场可见性隔离、严格留存每条资料的“发布时间”与“抓取时间”双时间戳，在开奖前封存预测与证据快照，事后按事件家族聚类计算置信区间。</p>
+        </div>
       </div>
 
-      <div class="qbox">
-        <div class="qhead"><div class="qbadge brick meta"><p>追问 4</p></div><h2>纸面交易涉不涉及真钱？低 Brier 也会亏吗？</h2></div>
-        <p class="qans">全程零真实资金交易，只在公开基准快照上纯纸面回放。Prophet Arena 已表明高概率精度不自动盈利，扣掉执行延迟、价差、订单簿深度与调用费才看得清真实收益边界。</p>
+      <div class="qa-card c4">
+        <div class="qa-head"><p>追问 4 · 经管价值与合规</p></div>
+        <div class="qa-body">
+          <p class="qa-q">纸面交易涉不涉及真钱？低 Brier 为什么也会亏？</p>
+          <p class="qa-a">全程零真实资金交易，只在公开基准与事前快照上纯纸面回放。ICLR 2026 Prophet Arena 已证明高概率精度不自动等于盈利，扣掉执行延迟、盘口价差、订单簿深度与调用费才看得清真实收益边界。</p>
+        </div>
       </div>
-    </div>
-
-    <div class="foot-wrap">
-      <div class="h-rule-light"></div>
-      <footer class="slide-foot meta">
-        <p>备查依据：《南京大学大学生创新训练项目计划申请书（2026.11.13）》第 7–15 页与文献综述全稿</p>
-        <p>南京大学数字经济与管理学院</p>
-      </footer>
-    </div>
-  </div>
+    </section>
+  </main>
 </body>
 </html>

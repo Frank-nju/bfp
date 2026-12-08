@@ -1,61 +1,123 @@
-/* Warm Academic Linework System (Larger Projection Typography + Lower Density + Balanced Box Fill) */
+/* ==========================================================================
+   Exact Visual Clone of User's NJU Burgundy & Gold Academic Template
+   Dense, crisp, authoritative density matching hand-edited BFP_2027答辩.pptx
+   Palette:
+     Deep Burgundy: #681521 | Crimson: #A51E29 | Antique Gold: #B88C45
+     Rose Gradient: #C56D71 / #D8A1A4 / #F2E5E5 / #EAD1CF
+     Warm Paper:    #F8F6F2 / #EBE7DF / #F3E9D7 / #D8D0C6 / #FFFFFF
+     Ink / Body:    #24252A / #4B4443 / #665F5E
+   ========================================================================== */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --paper: #FAF8F4;
+  --burgundy: #681521;
+  --crimson: #A51E29;
+  --rose-mid: #C56D71;
+  --rose-light: #D8A1A4;
+  --rose-soft: #F2E5E5;
+  --rose-tint: #EAD1CF;
+
+  --gold: #B88C45;
+  --gold-soft: #F3E9D7;
+  --bronze: #89634C;
+
+  --paper: #F8F6F2;
+  --beige: #EBE7DF;
+  --beige-soft: #F2EFE9;
   --white: #FFFFFF;
-  --beige: #EAE4D8;
-  --beige-soft: #F3EFE7;
-  --brown: #6E533B;
-  --brown-line: #B59F89;
-  --brick: #BD2A1E;
-  --brick-soft: #F9EAE8;
-  --ink: #221E1B;
-  --body: #3D3630;
-  --muted: #615850;
-  --line: #2B2520;
-  --hairline: #D8CFC2;
+  --line: #D8D0C6;
+
+  --ink: #24252A;
+  --body: #4A4342;
+  --muted: #6E6664;
+
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+  --sans: "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
 }
 
 html, body {
   width: 1920px; height: 1080px; overflow: hidden;
   background: var(--paper); color: var(--ink);
-  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  font-family: var(--sans);
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
 }
 
 .slide-canvas {
   position: relative; width: 1920px; height: 1080px;
   background: var(--paper);
-  padding: 44px 72px 36px;
-  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 20px 46px 24px;
+  display: flex; flex-direction: column; justify-content: flex-start; gap: 14px;
 }
 
-/* 顶部统一学术页眉：放大字号提升教室可读性 */
-.slide-top { display: flex; flex-direction: column; gap: 10px; }
-.kicker-row { display: flex; align-items: center; gap: 16px; }
-.kicker-pill {
-  background: var(--beige); border: 1.5px solid var(--line);
-  padding: 5px 15px; border-radius: 999px; width: fit-content;
+/* Exact Top-Right 6-Chapter Bar (matching user's template Slides 02-12) */
+.top-bar {
+  display: flex; justify-content: flex-end; align-items: center; gap: 16px;
 }
-.kicker-pill p { font-size: 20px; font-weight: 800; color: var(--ink); }
-.kicker-pill.brick { background: var(--brick); border-color: var(--brick); }
-.kicker-pill.brick p { color: #FFFFFF; }
-.kicker-pill.brown { background: var(--brown); border-color: var(--brown); }
-.kicker-pill.brown p { color: #FFFFFF; }
-.kicker-sub p { font-size: 21px; font-weight: 700; color: var(--muted); }
+.tb-item {
+  padding: 5px 16px; border-radius: 6px;
+}
+.tb-item p {
+  font-size: 19px; font-weight: 500; color: var(--muted); line-height: 1.2;
+}
+.tb-item.active {
+  background: var(--crimson);
+}
+.tb-item.active p {
+  color: #FFFFFF; font-weight: 700;
+}
 
+/* Exact Template Title Block + Crimson Accent Divider */
+.slide-head { display: flex; flex-direction: column; gap: 6px; }
 h1.slide-title {
-  font-size: 50px; font-weight: 900; line-height: 1.18;
-  color: var(--ink); letter-spacing: -0.015em;
+  font-family: var(--serif);
+  font-size: 48px; font-weight: 700; line-height: 1.18;
+  color: var(--ink); letter-spacing: -0.01em;
 }
-.slide-lead { font-size: 27px; line-height: 1.46; color: var(--body); font-weight: 500; }
+.slide-lead {
+  font-size: 24px; line-height: 1.4; color: var(--body); font-weight: 400;
+}
+.head-rule {
+  width: 100%; height: 2px; background: var(--line); margin-top: 4px;
+  position: relative;
+}
+.head-rule-accent {
+  width: 132px; height: 3px; background: var(--crimson);
+  position: absolute; left: 0; top: -0.5px;
+}
 
-/* 显式实心分隔线，保证 PPTX 原生图形高保真 */
-.h-rule-ink { width: 100%; height: 2px; background: var(--line); }
-.h-rule-warm { width: 100%; height: 1.5px; background: var(--brown-line); }
-.h-rule-light { width: 100%; height: 1px; background: var(--hairline); }
+/* Reusable Soft-Corner Template Header Bars & Cards */
+.sec-bar {
+  width: 100%; padding: 8px 18px; border-radius: 7px;
+  background: var(--crimson); color: #FFFFFF;
+}
+.sec-bar.burgundy { background: var(--burgundy); }
+.sec-bar.gold { background: var(--gold); }
+.sec-bar p { font-size: 22px; font-weight: 700; color: #FFFFFF; line-height: 1.25; }
 
-.foot-wrap { display: flex; flex-direction: column; gap: 8px; }
-.slide-foot { display: flex; justify-content: space-between; align-items: center; }
-.slide-foot p { font-size: 19px; font-weight: 600; color: var(--muted); }
+.tpl-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 20px;
+}
+.tpl-card.beige {
+  background: var(--beige);
+  border-color: var(--line);
+}
+.tpl-card.beige-soft {
+  background: var(--beige-soft);
+  border-color: var(--line);
+}
+.tpl-card.rose {
+  background: var(--rose-soft);
+  border-color: var(--rose-light);
+}
+.tpl-card.burgundy {
+  background: var(--burgundy);
+  border: none; color: #FFFFFF;
+}
+.tpl-card.crimson {
+  background: var(--crimson);
+  border: none; color: #FFFFFF;
+}

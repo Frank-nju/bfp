@@ -1,105 +1,106 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<title>P11 总结与致谢 · 先问值不值得查，再做会算账的预测人</title>
-<link rel="stylesheet" href="../shared/tokens.css">
-<style>
-  .close-grid {
-    flex: 1; display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 38px;
-    padding: 12px 0; align-items: stretch;
-  }
-  .recap-stack { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
-  .rcard {
-    background: var(--white); border: 1.5px solid var(--line); border-radius: 6px;
-    padding: 24px 28px; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px;
-  }
-  .rcard.beige { background: var(--beige-soft); }
-  .rtag { width: fit-content; padding: 4px 13px; border-radius: 4px; background: var(--brown); }
-  .rcard.red .rtag { background: var(--brick); }
-  .rtag p { font-size: 19px; font-weight: 800; color: #FFFFFF; line-height: 1.2; }
-  .rcard h2 { font-size: 29px; font-weight: 900; color: var(--ink); }
-  .rcard p.rtxt { font-size: 26px; line-height: 1.46; color: var(--body); }
+  <meta charset="utf-8" />
+  <title>11 · 总结与致谢</title>
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <style>
+    .q-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+      flex: 1; min-height: 0;
+    }
+    .q-card {
+      background: var(--beige-soft); border: 1px solid var(--line);
+      border-top: 6px solid var(--crimson); border-radius: 10px;
+      padding: 28px 26px;
+      display: flex; flex-direction: column; justify-content: center; gap: 14px;
+    }
+    .q-card.c2 { border-top-color: var(--gold); }
+    .q-card.c3 { border-top-color: var(--burgundy); }
+    .q-pill {
+      display: inline-block; width: fit-content;
+      background: var(--crimson); border-radius: 6px; padding: 5px 16px;
+    }
+    .q-card.c2 .q-pill { background: var(--gold); }
+    .q-card.c3 .q-pill { background: var(--burgundy); }
+    .q-pill p { font-size: 19px; font-weight: 700; color: #FFFFFF; }
+    .q-title {
+      font-family: var(--serif); font-size: 34px; font-weight: 700;
+      color: var(--ink); line-height: 1.25;
+    }
+    .q-body { font-size: 22px; line-height: 1.56; color: var(--body); }
 
-  .vision-end {
-    background: var(--beige); border: 2px solid var(--line); border-radius: 6px;
-    padding: 40px 44px; display: flex; flex-direction: column; justify-content: space-between;
-  }
-  .ve-pill { width: fit-content; padding: 7px 18px; border-radius: 999px; background: var(--brick); }
-  .ve-pill p { font-size: 20px; font-weight: 800; color: #FFFFFF; }
-  .ve-quote { margin: 12px 0; display: flex; flex-direction: column; gap: 8px; }
-  .ve-quote p { font-size: 50px; font-weight: 900; line-height: 1.26; color: var(--ink); }
-  .ve-quote p.hl { color: var(--brick); }
+    .closing-banner {
+      background: var(--burgundy); border-radius: 12px;
+      padding: 40px 48px;
+      display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 32px;
+      align-items: center; min-height: 290px;
+    }
+    .cb-left { display: flex; flex-direction: column; gap: 14px; }
+    .cb-eyebrow { font-size: 21px; font-weight: 700; color: #F3D9A6; letter-spacing: 0.04em; }
+    .cb-slogan {
+      font-family: var(--serif); font-size: 52px; font-weight: 700;
+      color: #FFFFFF; line-height: 1.26;
+    }
+    .cb-thanks { font-size: 23px; color: #F2E5E5; margin-top: 4px; }
 
-  .ve-team {
-    background: var(--white); border: 1.5px solid var(--brown-line); border-radius: 6px;
-    padding: 24px 28px; display: flex; flex-direction: column; gap: 10px;
-  }
-  .ve-team .vt-k { font-size: 21px; font-weight: 900; color: var(--brown); margin-bottom: 2px; }
-  .ve-team p { font-size: 26px; line-height: 1.44; color: var(--ink); font-weight: 600; }
-  .ve-ask p { font-size: 32px; font-weight: 900; color: var(--ink); }
-</style>
+    .cb-right {
+      border-left: 2px solid rgba(255,255,255,0.28); padding-left: 32px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .cb-rh { font-size: 22px; font-weight: 700; color: #F3D9A6; }
+    .cb-rp { font-size: 21px; color: #FFFFFF; line-height: 1.48; }
+  </style>
 </head>
 <body>
-  <div class="slide-canvas">
-    <div class="slide-top">
-      <div class="kicker-row meta">
-        <div class="kicker-pill"><p>第八部分 首尾呼应与致谢</p></div>
-        <div class="kicker-sub"><p>回到开头那场并购研判：面对同一个 70%，我们打算教会 AI 问清三件事</p></div>
+  <main class="slide-canvas">
+    <nav class="top-bar">
+      <div class="tb-item"><p>背景与问题</p></div>
+      <div class="tb-item"><p>研究方法</p></div>
+      <div class="tb-item"><p>实施过程</p></div>
+      <div class="tb-item"><p>预期成果</p></div>
+      <div class="tb-item"><p>团队保障</p></div>
+      <div class="tb-item active"><p>总结致谢</p></div>
+    </nav>
+
+    <header class="slide-head">
+      <h1 class="slide-title">迈向未知结局的预测智能：看清已知、辨明增量、算清净利</h1>
+      <p class="slide-lead">未来一年，我们打算把条件配对强化学习与防泄漏纸面交易评估合到一起，做出真正懂进退的预测智能研究。</p>
+      <div class="head-rule"><div class="head-rule-accent"></div></div>
+    </header>
+
+    <section class="q-grid">
+      <div class="q-card">
+        <div class="q-pill"><p>第一问</p></div>
+        <p class="q-title">手里已经知道什么？</p>
+        <p class="q-body">把已知信息背景做成受控条件，让智能体一眼分清同源转载回音、机构新修订与跨源独立估测。</p>
       </div>
-      <h1 class="slide-title">按下搜索键之前，先看清手牌、辨明真伪、算清实利</h1>
-      <p class="slide-lead">未来一年，我们打算把配对强化学习与防泄漏纸面交易评估合到一起，做出真正懂进退的预测研究。</p>
-      <div class="h-rule-ink" style="margin-top:4px;"></div>
-    </div>
-
-    <div class="close-grid">
-      <div class="recap-stack">
-        <div class="rcard red">
-          <div class="rtag meta"><p>第一问</p></div>
-          <h2>手里已经知道什么？</h2>
-          <p class="rtxt">把已知背景做成受控条件，让模型一眼分清同源转载、机构新修订与独立估测。</p>
-        </div>
-
-        <div class="rcard beige">
-          <div class="rtag meta"><p>第二问</p></div>
-          <h2>再多查一步值不值？</h2>
-          <p class="rtxt">拆开上游找证据与下游估概率，用结果奖励和动作一致约束练出见好就收的判断力。</p>
-        </div>
-
-        <div class="rcard">
-          <div class="rtag meta"><p>第三问</p></div>
-          <h2>扣完开销到底赚不赚？</h2>
-          <p class="rtxt">拉起事前封存防偷看防线，在纸面账本里扣掉滑点、延迟与调用费，算清真实净收益。</p>
-        </div>
+      <div class="q-card c2">
+        <div class="q-pill"><p>第二问</p></div>
+        <p class="q-title">再多查一步值不值？</p>
+        <p class="q-body">彻底拆开上游找证据与下游估概率，用结果奖励和等价动作一致约束练出见好就收的判断力。</p>
       </div>
-
-      <div class="vision-end">
-        <div>
-          <div class="ve-pill meta"><p>汇报完毕，恳请指导</p></div>
-          <div class="ve-quote">
-            <p>先问值不值得查，</p>
-            <p class="hl">再做会算账的预测人。</p>
-          </div>
-        </div>
-
-        <div class="ve-team">
-          <p class="vt-k">项目团队与指导支持</p>
-          <p>项目负责人与汇报人：李知非</p>
-          <p>团队核心成员：邱新聖、高铭、陈曦</p>
-          <p>指导教师：黄海涛 副教授</p>
-        </div>
-
-        <div class="ve-ask"><p>敬请各位评委老师批评指正，欢迎提问！</p></div>
+      <div class="q-card c3">
+        <div class="q-pill"><p>第三问</p></div>
+        <p class="q-title">扣完开销到底赚不赚？</p>
+        <p class="q-body">拉起事前封存防偷看防线，在独立纸面账本里扣掉滑点、延迟与调用费，算清真实净收益。</p>
       </div>
-    </div>
+    </section>
 
-    <div class="foot-wrap">
-      <div class="h-rule-light"></div>
-      <footer class="slide-foot meta">
-        <p>备注：自述控制在 5 分钟红线之内；下一页附 2—5 分钟专家追问速查卡，按需翻出</p>
-        <p>南京大学数字经济与管理学院</p>
-      </footer>
-    </div>
-  </div>
+    <section class="closing-banner">
+      <div class="cb-left">
+        <p class="cb-eyebrow">汇报完毕，恳请各位专家批评指正</p>
+        <p class="cb-slogan">先问值不值得查，<br />再做会算账的预测智能。</p>
+        <p class="cb-thanks">感谢聆听，欢迎各位评委老师提问！</p>
+      </div>
+      <div class="cb-right">
+        <p class="cb-rh">项目团队与指导支持</p>
+        <p class="cb-rp">项目负责人与汇报人：李知非</p>
+        <p class="cb-rp">团队核心成员：邱新聖、高铭、陈曦</p>
+        <p class="cb-rp">指导教师：黄海涛</p>
+        <p class="cb-rp">南京大学数字经济与管理学院</p>
+      </div>
+    </section>
+  </main>
 </body>
 </html>

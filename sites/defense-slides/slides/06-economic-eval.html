@@ -1,98 +1,136 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<title>P06 经管特色 · 防偷看审计与独立纸面交易账本</title>
-<link rel="stylesheet" href="../shared/tokens.css">
-<style>
-  .eval-zone {
-    flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 10px 0;
-  }
-  .eval-split {
-    flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: stretch; margin-top: 18px;
-  }
-  .track-card {
-    background: var(--white); border: 1.5px solid var(--line); border-radius: 6px;
-    padding: 26px 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
-  }
-  .track-card.beige { background: var(--beige-soft); }
-  .tr-tag { width: fit-content; padding: 5px 14px; border-radius: 4px; background: var(--brown); margin-bottom: 8px; }
-  .track-card.beige .tr-tag { background: var(--brick); }
-  .tr-tag p { font-size: 19px; font-weight: 800; color: #FFFFFF; }
-  .track-card h2 { font-size: 30px; font-weight: 900; color: var(--ink); }
-  .tr-list { display: flex; flex-direction: column; gap: 16px; flex: 1; justify-content: center; }
-  .tr-item {
-    background: var(--paper); border: 1.5px solid var(--brown-line); border-radius: 6px;
-    padding: 20px 24px; flex: 1; display: flex; align-items: center;
-  }
-  .track-card.beige .tr-item { background: var(--white); }
-  .tr-item p { font-size: 26px; line-height: 1.48; color: var(--body); }
-  .tr-item strong { color: var(--ink); font-weight: 900; }
-</style>
+  <meta charset="utf-8" />
+  <title>06 · 防泄漏与经济净收益评估</title>
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <style>
+    .top-steps {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    }
+    .st-box {
+      border-radius: 9px; padding: 13px 16px; text-align: center;
+      display: flex; flex-direction: column; gap: 5px; justify-content: center;
+    }
+    .st-box.s1 { background: var(--burgundy); color: #FFFFFF; }
+    .st-box.s2 { background: var(--crimson); color: #FFFFFF; }
+    .st-box.s3 { background: var(--beige); border: 1px solid var(--line); color: var(--ink); }
+    .st-box.s4 { background: var(--gold-soft); border: 1px solid #DFCCA8; color: var(--ink); }
+    .st-k { font-size: 22px; font-weight: 700; }
+    .st-v { font-size: 18px; line-height: 1.32; }
+    .st-box.s1 .st-v, .st-box.s2 .st-v { color: #F5E6E6; }
+    .st-box.s3 .st-v, .st-box.s4 .st-v { color: var(--body); }
+
+    .tracks-grid {
+      flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+      min-height: 0;
+    }
+    .track { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+    .tr-title {
+      font-family: var(--serif); font-size: 30px; font-weight: 700;
+      color: var(--ink); line-height: 1.24;
+    }
+    .tr-cards { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+    .tr-card {
+      background: var(--beige-soft); border: 1px solid var(--line);
+      border-left: 5px solid var(--burgundy); border-radius: 10px;
+      padding: 18px 22px; flex: 1;
+      display: flex; flex-direction: column; justify-content: center; gap: 8px;
+    }
+    .tr-card.gold { border-left-color: var(--gold); background: var(--white); }
+    .tr-card .k { font-size: 24px; font-weight: 700; color: var(--ink); }
+    .tr-card .v { font-size: 21px; line-height: 1.5; color: var(--body); }
+
+    .mini-flow {
+      background: var(--beige); border-radius: 8px; padding: 10px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .mini-flow p { font-size: 19px; font-weight: 700; color: var(--burgundy); }
+    .mini-flow.gold { background: var(--gold-soft); }
+    .mini-flow.gold p { color: var(--bronze); }
+
+    .compliance-bar {
+      background: var(--rose-soft); border: 1px solid var(--rose-light);
+      border-radius: 8px; padding: 12px 20px;
+      font-size: 21px; font-weight: 700; color: var(--burgundy); text-align: center;
+    }
+  </style>
 </head>
 <body>
-  <div class="slide-canvas">
-    <div class="slide-top">
-      <div class="kicker-row meta">
-        <div class="kicker-pill brown"><p>第三部分 经管特色评估（创新三）</p></div>
-        <div class="kicker-sub"><p>把“绝不偷看答案”与“扣完摩擦能不能赚钱”拆成两条独立防线</p></div>
-      </div>
+  <main class="slide-canvas">
+    <nav class="top-bar">
+      <div class="tb-item"><p>背景与问题</p></div>
+      <div class="tb-item active"><p>研究方法</p></div>
+      <div class="tb-item"><p>实施过程</p></div>
+      <div class="tb-item"><p>预期成果</p></div>
+      <div class="tb-item"><p>团队保障</p></div>
+      <div class="tb-item"><p>总结致谢</p></div>
+    </nav>
+
+    <header class="slide-head">
       <h1 class="slide-title">防偷看与算真账：光考分好看不够，还要过纸面净收益关</h1>
       <p class="slide-lead">我们打算在 FutureX 与 Polymarket 公开事件上拉起事前封存与纸面账本，把预测准度落回真实成本边界。</p>
-      <div class="h-rule-ink" style="margin-top:4px;"></div>
-    </div>
+      <div class="head-rule"><div class="head-rule-accent"></div></div>
+    </header>
 
-    <div class="eval-zone">
-      <svg width="1776" height="126" viewBox="0 0 1776 126">
-        <polygon points="0,0 418,0 448,63 418,126 0,126" fill="#EAE4D8" stroke="#2B2520" stroke-width="2"/>
-        <text x="28" y="50" font-size="25" font-weight="900" fill="#221E1B">① 三级市场信号隔离</text>
-        <text x="28" y="92" font-size="21" font-weight="600" fill="#3D3630">剥离市场价格的提前剧透</text>
+    <section class="top-steps">
+      <div class="st-box s1">
+        <p class="st-k">① 三级市场信号隔离</p>
+        <p class="st-v">剥离市场价格的提前剧透</p>
+      </div>
+      <div class="st-box s2">
+        <p class="st-k">② 开奖前封存快照</p>
+        <p class="st-v">记录发布与抓取双时间戳</p>
+      </div>
+      <div class="st-box s3">
+        <p class="st-k">③ 轨道一：概率体检</p>
+        <p class="st-v">布莱尔分数、对数损失与校准度</p>
+      </div>
+      <div class="st-box s4">
+        <p class="st-k">④ 轨道二：纸面算账</p>
+        <p class="st-v">扣完滑点、深度与检索费看净利</p>
+      </div>
+    </section>
 
-        <polygon points="438,0 864,0 894,63 864,126 438,126 468,63" fill="#D5C7B4" stroke="#2B2520" stroke-width="2"/>
-        <text x="494" y="50" font-size="25" font-weight="900" fill="#221E1B">② 开奖前封存快照</text>
-        <text x="494" y="92" font-size="21" font-weight="600" fill="#3D3630">记录发布与抓取双时间戳</text>
-
-        <polygon points="884,0 1310,0 1340,63 1310,126 884,126 914,63" fill="#8B6D52" stroke="#2B2520" stroke-width="2"/>
-        <text x="940" y="50" font-size="25" font-weight="900" fill="#FFFFFF">③ 轨道一：概率体检</text>
-        <text x="940" y="92" font-size="21" font-weight="600" fill="#FAF8F4">布莱尔分数、对数损失与校准度</text>
-
-        <polygon points="1330,0 1776,0 1776,126 1330,126 1360,63" fill="#BD2A1E" stroke="#2B2520" stroke-width="2"/>
-        <text x="1386" y="50" font-size="25" font-weight="900" fill="#FFFFFF">④ 轨道二：纸面算账</text>
-        <text x="1386" y="92" font-size="21" font-weight="600" fill="#FAF8F4">扣完滑点、深度与检索费看净利</text>
-      </svg>
-
-      <div class="eval-split">
-        <div class="track-card">
-          <div>
-            <div class="tr-tag meta"><p>左轨｜可信度底线</p></div>
-            <h2>全流程防时间泄漏审计</h2>
+    <section class="tracks-grid">
+      <div class="track">
+        <div class="sec-bar burgundy"><p>左轨 · 可信度底线</p></div>
+        <p class="tr-title">全流程防时间泄漏审计</p>
+        <div class="tr-cards">
+          <div class="tr-card">
+            <p class="k">三级市场可见性对照</p>
+            <p class="v">分别测试全隔离、末步融合市场价与全可见三档条件，彻底剥离预测市场价格自带的混杂影响，看清模型自身的真实研判增量。</p>
           </div>
-          <div class="tr-list">
-            <div class="tr-item"><p><strong>三级市场可见性对照：</strong>分别测试全隔离、末步融合市场价与全可见，剥离价格自带的混杂影响。</p></div>
-            <div class="tr-item"><p><strong>双时间戳与整族检验：</strong>每条资料留存发布与抓取时间，开奖前封存快照，事后按事件家族聚类算区间。</p></div>
+          <div class="tr-card">
+            <p class="k">双时间戳与整族检验</p>
+            <p class="v">每条资料严格留存“发布时间”与“抓取时间”双时间戳，开奖前封存预测与证据快照，事后按事件家族聚类计算置信区间。</p>
           </div>
-        </div>
-
-        <div class="track-card beige">
-          <div>
-            <div class="tr-tag meta"><p>右轨｜数经特色（纯纸面不碰真钱）</p></div>
-            <h2>独立纸面账本核算净回报</h2>
-          </div>
-          <div class="tr-list">
-            <div class="tr-item"><p><strong>计入真实交易摩擦：</strong>把固定执行延迟、盘口买卖价差、订单簿深度（允许部分成交）与手续费全算进去。</p></div>
-            <div class="tr-item"><p><strong>算清调研投入产出：</strong>再扣除模型推理与搜索接口账单，检验概率改善在什么边界下能变成净盈利。</p></div>
+          <div class="mini-flow">
+            <p>事前抓取快照 → 冻结提交预测 → 事后揭晓结算 → 按族聚类校验</p>
           </div>
         </div>
       </div>
-    </div>
 
-    <div class="foot-wrap">
-      <div class="h-rule-light"></div>
-      <footer class="slide-foot meta">
-        <p>合规边界：全程只在公开基准与历史/事前快照上做纯纸面模拟，绝不涉及任何真实资金交易</p>
-        <p>南京大学数字经济与管理学院</p>
-      </footer>
-    </div>
-  </div>
+      <div class="track">
+        <div class="sec-bar"><p>右轨 · 数经特色（纯纸面不碰真钱）</p></div>
+        <p class="tr-title">独立纸面账本核算净回报</p>
+        <div class="tr-cards">
+          <div class="tr-card gold">
+            <p class="k">计入真实交易摩擦</p>
+            <p class="v">把固定执行延迟、盘口买卖价差、订单簿深度（允许部分成交）与平台手续费全部算进纸面模拟撮合，杜绝理想化虚高收益。</p>
+          </div>
+          <div class="tr-card gold">
+            <p class="k">算清调研投入产出</p>
+            <p class="v">再扣除模型推理与搜索接口账单，画出净收益对成本与摩擦的敏感曲线，检验概率改善到底在什么边界下能变成真实净盈利。</p>
+          </div>
+          <div class="mini-flow gold">
+            <p>毛收益 − (价差滑点 + 延迟损耗 + 推理与检索费) = 纸面净利</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="compliance-bar">合规边界：全程只在公开基准与历史/事前快照上做纯纸面模拟，绝不涉及任何真实资金交易。</p>
+  </main>
 </body>
 </html>

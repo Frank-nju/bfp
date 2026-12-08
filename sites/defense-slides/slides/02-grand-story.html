@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>02 · 预测智能大浪潮</title>
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <style>
+    .body-grid {
+      flex: 1; display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 26px;
+      min-height: 0;
+    }
+    .col { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+    .sub-lead { font-size: 26px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+    .sub-note { font-size: 20px; color: var(--body); line-height: 1.35; }
+
+    .m-stack { display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .m-card {
+      background: var(--white); border: 1px solid var(--line);
+      border-left: 6px solid var(--crimson); border-radius: 10px;
+      padding: 15px 20px; display: flex; flex-direction: column; gap: 7px;
+      flex: 1; justify-content: center;
+    }
+    .m-card.gold { border-left-color: var(--gold); }
+    .m-card.burgundy { border-left-color: var(--burgundy); }
+    .m-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .m-title { font-size: 25px; font-weight: 700; color: var(--ink); }
+    .m-badge {
+      background: var(--rose-soft); padding: 4px 12px; border-radius: 6px;
+    }
+    .m-badge p { font-size: 18px; font-weight: 700; color: var(--burgundy); }
+    .m-badge.gold { background: var(--gold-soft); }
+    .m-badge.gold p { color: var(--bronze); }
+    .m-desc { font-size: 21px; line-height: 1.48; color: var(--body); }
+
+    .foot-note {
+      background: var(--beige); border-radius: 8px; padding: 12px 18px;
+      font-size: 21px; font-weight: 700; color: var(--burgundy); line-height: 1.38;
+    }
+
+    .econ-wrap {
+      flex: 1; display: flex; flex-direction: column; gap: 12px;
+      justify-content: space-between;
+    }
+    .econ-item {
+      background: var(--beige-soft); border: 1px solid var(--line);
+      border-radius: 10px; padding: 16px 22px;
+      display: flex; flex-direction: column; gap: 6px;
+      flex: 1; justify-content: center;
+    }
+    .econ-k { font-size: 25px; font-weight: 700; color: var(--crimson); }
+    .econ-h { font-size: 22px; font-weight: 700; color: var(--ink); }
+    .econ-p { font-size: 20px; line-height: 1.46; color: var(--body); }
+
+    .econ-hl {
+      background: var(--burgundy); border-radius: 10px; padding: 18px 22px;
+      display: flex; flex-direction: column; gap: 6px;
+      flex: 1; justify-content: center;
+    }
+    .econ-hl .econ-k { color: #F3D9A6; }
+    .econ-hl .econ-h { color: #FFFFFF; }
+    .econ-hl .econ-p { color: #F2E5E5; }
+  </style>
+</head>
+<body>
+  <main class="slide-canvas">
+    <nav class="top-bar">
+      <div class="tb-item active"><p>背景与问题</p></div>
+      <div class="tb-item"><p>研究方法</p></div>
+      <div class="tb-item"><p>实施过程</p></div>
+      <div class="tb-item"><p>预期成果</p></div>
+      <div class="tb-item"><p>团队保障</p></div>
+      <div class="tb-item"><p>总结致谢</p></div>
+    </nav>
+
+    <header class="slide-head">
+      <h1 class="slide-title">为什么“预测智能”正在成为 AI 的下一个核心前沿？</h1>
+      <p class="slide-lead">传统静态题库面临数据污染与饱和，“尚未发生的未来”天然防作弊，正成为学术界与产业界公认的下一代试金石。</p>
+      <div class="head-rule"><div class="head-rule-accent"></div></div>
+    </header>
+
+    <section class="body-grid">
+      <div class="col">
+        <div class="sec-bar"><p>2026 国际前沿共识 · 三大里程碑</p></div>
+        <p class="sub-lead">顶会与一线实验室共同把“预测”确立为智能新赛道</p>
+        <div class="m-stack">
+          <div class="m-card">
+            <div class="m-top">
+              <p class="m-title">ICLR 2026 · LLM-as-a-Prophet</p>
+              <div class="m-badge"><p>芝加哥大学 · Prophet Arena</p></div>
+            </div>
+            <p class="m-desc">正式提出“预测智能（Predictive Intelligence）”：用流动的未来事件替代易污染静态题库，综合检验推理、检索、概率校准与市场决策回报。</p>
+          </div>
+          <div class="m-card gold">
+            <div class="m-top">
+              <p class="m-title">ICML 2026 · AI Forecasting Workshop</p>
+              <div class="m-badge gold"><p>首尔专题研讨会</p></div>
+            </div>
+            <p class="m-desc">顶会首次将 AI 预测确立为通用智能核心难题，系统打通世界模型、不确定性量化、信息聚合机制与预测市场博弈。</p>
+          </div>
+          <div class="m-card burgundy">
+            <div class="m-top">
+              <p class="m-title">2026.11 · Epochal 创立宣言</p>
+              <div class="m-badge"><p>xAI 三位创始成员</p></div>
+            </div>
+            <p class="m-desc">直言“预测是智能的下一个前沿，每一次决策本质上都是一次预测”——当今 AI 读遍了所有故事的结局，却从未在未知结局中理解世界。</p>
+          </div>
+        </div>
+        <p class="foot-note">从“回溯已有知识”走向“在未知结局前主动研判”，这是大模型演进的必然跃迁。</p>
+      </div>
+
+      <div class="col">
+        <div class="sec-bar burgundy"><p>为什么是地道的数字经济学课题</p></div>
+        <p class="sub-lead">每一次面向未来的信息获取，背后都是三笔经济账</p>
+        <div class="econ-wrap">
+          <div class="econ-item">
+            <p class="econ-k">搜寻成本</p>
+            <p class="econ-h">多查一次要花算力、接口费和时间</p>
+            <p class="econ-p">现实里信息从不免费，研究的核心正是权衡多查一步的边际收获与花销，找到理性停手的边界节点。</p>
+          </div>
+          <div class="econ-item">
+            <p class="econ-k">信号独立性</p>
+            <p class="econ-h">十家媒体转同一份公告，只算一条证据</p>
+            <p class="econ-p">网络信息遍布二手回音，很像金融市场辨别噪声那样，必须把重复转载与真正的新进展拆开来看。</p>
+          </div>
+          <div class="econ-hl">
+            <p class="econ-k">经济回报</p>
+            <p class="econ-h">考分好看，扣完成本未必能赚回本钱</p>
+            <p class="econ-p">预测准了一点，放进有延迟、价差和调用费的真实市场账本里还能净盈利吗？这正是数字经管最该追问的。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

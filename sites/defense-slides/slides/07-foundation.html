@@ -1,100 +1,127 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<title>P07 研究基础与可行性 · 为什么这个硬题我们接得住</title>
-<link rel="stylesheet" href="../shared/tokens.css">
-<style>
-  .found-grid {
-    flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
-    padding: 12px 0; align-items: stretch;
-  }
-  .fcard {
-    background: var(--white); border: 1.5px solid var(--line); border-radius: 6px;
-    padding: 26px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
-  }
-  .fcard.beige { background: var(--beige-soft); }
-  .ftag { width: fit-content; padding: 4px 13px; border-radius: 4px; background: var(--brown); }
-  .fcard.accent .ftag { background: var(--brick); }
-  .ftag p { font-size: 19px; font-weight: 800; color: #FFFFFF; }
-  .fbig {
-    font-family: "Bahnschrift", "Noto Sans SC", sans-serif;
-    font-size: 54px; font-weight: 900; color: var(--brick); line-height: 1.08; margin-top: 8px;
-  }
-  .fcard.beige .fbig { color: var(--brown); }
-  .fcard h2 { font-size: 28px; font-weight: 900; color: var(--ink); margin: 10px 0 8px; }
-  .fcard p.fdesc { font-size: 26px; line-height: 1.48; color: var(--body); }
+  <meta charset="utf-8" />
+  <title>07 · 研究基础与难点拆解</title>
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <style>
+    .body-grid {
+      flex: 1; display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 26px;
+      min-height: 0;
+    }
+    .col { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
 
-  .ffoot {
-    border: 1.5px solid var(--hairline); background: var(--paper); border-radius: 4px;
-    padding: 16px 20px; min-height: 98px; display: flex; align-items: center;
-  }
-  .fcard.beige .ffoot { background: var(--white); }
-  .ffoot p { font-size: 22px; line-height: 1.42; color: var(--ink); font-weight: 700; }
+    .base-card {
+      background: var(--beige-soft); border: 1px solid var(--line);
+      border-radius: 10px; padding: 18px 22px; flex: 1;
+      display: flex; flex-direction: column; justify-content: center; gap: 10px;
+    }
+    .base-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+    .base-big { font-family: var(--serif); font-size: 38px; font-weight: 700; color: var(--crimson); line-height: 1.1; }
+    .base-sub { font-size: 24px; font-weight: 700; color: var(--ink); }
+    .base-p { font-size: 21px; line-height: 1.5; color: var(--body); }
 
-  .future-strip {
-    background: var(--beige); border: 1.5px solid var(--line); border-radius: 6px;
-    padding: 18px 28px;
-  }
-  .future-strip p { font-size: 26px; line-height: 1.45; color: var(--ink); font-weight: 700; }
-  .future-strip strong { color: var(--brick); }
-</style>
+    .plan-card {
+      background: var(--beige-soft); border: 1px solid var(--line);
+      border-radius: 10px; padding: 22px 24px; flex: 1;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .plan-big { font-family: var(--serif); font-size: 38px; font-weight: 700; color: var(--crimson); line-height: 1.15; }
+    .plan-sub { font-size: 25px; font-weight: 700; color: var(--ink); margin-top: 4px; }
+    .plan-p { font-size: 21px; line-height: 1.52; color: var(--body); }
+
+    .step-row {
+      display: grid; grid-template-columns: 1fr 22px 1fr 22px 1fr; align-items: stretch; gap: 6px;
+    }
+    .step-pill {
+      border-radius: 8px; padding: 14px 10px; text-align: center;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .step-pill.s1 { background: var(--burgundy); }
+    .step-pill.s2 { background: var(--crimson); }
+    .step-pill.s3 { background: var(--gold-soft); border: 1px solid #DFCCA8; }
+    .step-pill p { font-size: 21px; font-weight: 700; color: #FFFFFF; line-height: 1.25; }
+    .step-pill.s3 p { color: var(--ink); }
+    .step-arr {
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 700; color: var(--crimson);
+    }
+
+    .plan-foot {
+      background: var(--white); border-left: 5px solid var(--gold);
+      border-radius: 8px; padding: 14px 18px;
+      font-size: 20px; line-height: 1.48; color: var(--ink);
+    }
+
+    .bottom-banner {
+      background: var(--burgundy); border-radius: 10px; padding: 16px 24px;
+      font-size: 22px; font-weight: 700; color: #FFFFFF; line-height: 1.42;
+    }
+  </style>
 </head>
 <body>
-  <div class="slide-canvas">
-    <div class="slide-top">
-      <div class="kicker-row meta">
-        <div class="kicker-pill"><p>第四部分 为什么我们接得住</p></div>
-        <div class="kicker-sub"><p>源自申报书“已有基础与解决方法”：前期方法同源，对难点有清醒预案</p></div>
-      </div>
+  <main class="slide-canvas">
+    <nav class="top-bar">
+      <div class="tb-item"><p>背景与问题</p></div>
+      <div class="tb-item"><p>研究方法</p></div>
+      <div class="tb-item active"><p>实施过程</p></div>
+      <div class="tb-item"><p>预期成果</p></div>
+      <div class="tb-item"><p>团队保障</p></div>
+      <div class="tb-item"><p>总结致谢</p></div>
+    </nav>
+
+    <header class="slide-head">
       <h1 class="slide-title">既有同源早训和综述打底，也把三道技术坎的解法提前想透</h1>
-      <p class="slide-lead">立项前我们把方法脉络、文献边界与待补条件全部理清，拿到立项后就能按图施工。</p>
-      <div class="h-rule-ink" style="margin-top:4px;"></div>
-    </div>
+      <p class="slide-lead">立项前我们把方法脉络、文献边界与待补条件全部理清，拿到立项后就能按图施工、稳步落地。</p>
+      <div class="head-rule"><div class="head-rule-accent"></div></div>
+    </header>
 
-    <div class="found-grid">
-      <div class="fcard accent">
-        <div>
-          <div class="ftag meta"><p>底子一｜方法同源</p></div>
-          <p class="fbig">arXiv 预印本</p>
-          <h2>健雄早训积累配对停止经验</h2>
-          <p class="fdesc">李知非主持健雄书院早期科研项目，围绕检索停止构造过共享起点配对分支与成本盈亏模型，英文论文已提交预印本。</p>
+    <section class="body-grid">
+      <div class="col">
+        <div class="sec-bar"><p>底子一 · 方法同源</p></div>
+        <div class="base-card">
+          <div class="base-head">
+            <p class="base-big">arXiv 预印本</p>
+            <p class="base-sub">健雄早训积累配对停止经验</p>
+          </div>
+          <p class="base-p">李知非主持健雄书院早期科研项目，围绕检索停止构造过共享起点配对分支与成本盈亏模型，英文论文已提交预印本。</p>
+          <p class="base-p">团队兼具“数智长三角”数智经济调研经历，熟悉真实市场数据清洗、接口抓取与统计归因分析。</p>
         </div>
-        <div class="ffoot meta"><p>兼有“数智长三角”数智经济调研经历，熟悉真实市场数据分析</p></div>
+
+        <div class="sec-bar burgundy"><p>底子二 · 文献与规范</p></div>
+        <div class="base-card">
+          <div class="base-head">
+            <p class="base-big">20+ 篇精读</p>
+            <p class="base-sub">综述图谱与防漏清单就位</p>
+          </div>
+          <p class="base-p">已完成 20 余篇预测智能前沿精读与专题综述，清晰界定创新边界、多基线复现口径及防未来泄漏自查清单。</p>
+          <p class="base-p">事件数据结构、离散动作映射与纸面记账口径已写成工程规范，立项后即可直接指导代码开发。</p>
+        </div>
       </div>
 
-      <div class="fcard beige">
-        <div>
-          <div class="ftag meta"><p>底子二｜文献与规范</p></div>
-          <p class="fbig">20+ 篇精读</p>
-          <h2>综述图谱与防漏清单就位</h2>
-          <p class="fdesc">团队已完成 20 余篇顶会前沿文献精读与专题综述，界定了创新边界、多基线复现口径及防未来泄漏自查清单。</p>
+      <div class="col">
+        <div class="sec-bar"><p>预案三 · 难点拆解</p></div>
+        <div class="plan-card">
+          <div>
+            <p class="plan-big">三步解法</p>
+            <p class="plan-sub">直面算力、概率与沙盒三道硬坎</p>
+          </div>
+          <p class="plan-p">针对闭源接口不返动作概率、回放沙盒待搭、7B–8B 微调算力需统筹三项核心约束，提前定好可落地的“开源直读概率 + 先跑无约束底线 + 小样本测成本”三步工程解法。</p>
+
+          <div class="step-row">
+            <div class="step-pill s1"><p>开源直读概率</p></div>
+            <div class="step-arr"><p>▶</p></div>
+            <div class="step-pill s2"><p>先跑无约束底线</p></div>
+            <div class="step-arr"><p>▶</p></div>
+            <div class="step-pill s3"><p>小样本测成本</p></div>
+          </div>
+
+          <p class="plan-foot">算力兜底方案：依托导师课题组计算平台，采用 LoRA 轻量化微调与离线检索缓存复用，把训练与检索接口开销严格锁在预算之内。</p>
         </div>
-        <div class="ffoot meta"><p>数据结构、动作映射与记账口径已写成规范，直接指导后续开发</p></div>
       </div>
+    </section>
 
-      <div class="fcard">
-        <div>
-          <div class="ftag meta"><p>预案三｜难点拆解</p></div>
-          <p class="fbig">三步解法</p>
-          <h2>直面算力、概率与沙盒三道坎</h2>
-          <p class="fdesc">针对接口不返动作概率、回放沙盒待搭、7B–8B 算力需统筹，定好“开源直读概率 ＋ 先跑无约束底线 ＋ 小样本测成本”解法。</p>
-        </div>
-        <div class="ffoot meta"><p>依托导师课题平台，用 LoRA 与离线检索缓存稳控训练与调用开销</p></div>
-      </div>
-    </div>
-
-    <div class="future-strip">
-      <p><strong>推进思路：</strong>不回避尚待搭建的沙盒与训练管道，打算按<strong>“先小样本测单轨成本，再向 50–100 个事件家族稳步扩样”</strong>的节奏落地。</p>
-    </div>
-
-    <div class="foot-wrap">
-      <div class="h-rule-light"></div>
-      <footer class="slide-foot meta">
-        <p>依据：《2027 大学生创新训练项目计划申请书》第 13–15 页“已有基础、尚缺少的条件及解决方法”</p>
-        <p>南京大学数字经济与管理学院</p>
-      </footer>
-    </div>
-  </div>
+    <p class="bottom-banner">推进思路：不回避尚待搭建的沙盒与训练管道，严格按“先小样本测单轨成本，再向 50–100 个事件家族稳步扩样”的节奏落地。</p>
+  </main>
 </body>
 </html>
