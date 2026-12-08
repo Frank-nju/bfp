@@ -5,31 +5,26 @@
 
 本仓库归档这次答辩 PPT 的**全部制作产物与制作依赖**：可编辑 `.pptx`、矢量预览 PDF、可放映的 HTML 演示台、单页源码、19 页多方向设计样张、渲染对照图、口播稿与 Q&A 速查、追加中文原始材料，以及底层视觉/导出工具链（`huashu-design` 技能包）。**不含**实验数据、运行记录与上游参考源码仓库。
 
-## 2026-12-08 答辩更新
+## 2026-12-08 两版答辩稿
 
-当前使用版为 **紧凑排版稿（12 页）**。[可编辑 PPTX](sites/defense-slides/revisions/2026-12-08/BFP_2027大创预立项答辩_更新_紧凑排版.pptx) · [放映 PDF](sites/defense-slides/revisions/2026-12-08/BFP_2027大创预立项答辩_更新_紧凑排版.pdf) · [当日修订归档](sites/defense-slides/revisions/2026-12-08/README.md)
+两版均为 12 页，含 11 页主讲和 1 页问答备查。
 
-## 2026-12-04 制作包
+| 版本 | 编辑稿 | 放映稿 | 说明 |
+| --- | --- | --- | --- |
+| **预测智能大叙事紧凑版（源码同步）** | [PPTX](sites/defense-slides/revisions/2026-12-08/BFP_2027大创预立项答辩_大叙事源码同步版.pptx) | [PDF](sites/defense-slides/revisions/2026-12-08/BFP_2027大创预立项答辩_大叙事源码同步版.pdf) | 包含 HTML 单页源码、渲染图和配套提词。[交互演练](sites/defense-slides/index.html) · [导出母稿](sites/defense-slides/export-deck.html) |
+| **更新定稿 · 手工紧凑排版版** | [PPTX](sites/defense-slides/revisions/2026-12-08/BFP_2027大创预立项答辩_更新_紧凑排版.pptx) | [PDF](sites/defense-slides/revisions/2026-12-08/BFP_2027大创预立项答辩_更新_紧凑排版.pdf) | 按手工稿的排版密度调整更新定稿模板，保留其文字和主要图示。 |
 
-- 本版：**2026-12-04 叙事重构版**——「故事开篇 → 拉回前沿 → 拆解打算 → 首尾呼应」，11 页主讲合计约 4 分 36 秒
-- 打包归档：2026-12-04
-- 来源快照：上游 BFP 研究仓库 2026-12-03 20:19 终稿 ＋ 2026-12-04 重构变更包（33 个文件）
-- 规模：309 个文件 / 约 35.7 MB
+[当日修订归档](sites/defense-slides/revisions/2026-12-08/README.md) · [2026-12-04 制作包快照](https://github.com/Frank-nju/bfp/tree/d7d5fdfe15f4a6a720d518b8deafba23a663f0cb)
 
-![答辩终稿 12 页缩略图（P01–P06）](sites/defense-slides/renders/sheet-final-p01-p06.jpg)
+![预测智能大叙事紧凑版缩略图（P01–P06）](sites/defense-slides/renders/sheet-final-p01-p06.jpg)
 
 ---
 
-## 一、四件核心交付（下载即用）
+## 一、演练与使用
 
-| # | 交付物 | 路径 | 说明 |
-| --- | --- | --- | --- |
-| 1 | 交互演练总台 | `sites/defense-slides/index.html` | 11 页主讲 + P12 专家 Q&A 备查；浏览器直接打开，无需服务器 |
-| 2 | 矢量预览 PDF | `sites/defense-slides/BFP_2027大创预立项答辩_预览版.pdf` | Chromium 打印导出，1920×1080 全出血，适合传阅审校与现场备份 |
-| 3 | 可编辑 PowerPoint | `sites/defense-slides/BFP_2027大创预立项答辩_定稿模板.pptx` | 已填入项目全称、成员分工与指导教师；经 LibreOffice 还原验证无丢字截断 |
-| 4 | 口播稿与防守速查 | `research/DACHUANG_PRE_DEFENSE_20261214.zh-CN.md` | 严格对齐 11+1 页与《预立项答辩通知》的「5 分钟自述 + 2—5 分钟提问」 |
+将仓库下载到本地后，打开 [交互演练台](sites/defense-slides/index.html) 即可逐页放映大叙事源码版。两版均可直接使用上表的 PowerPoint 或 PDF 放映。
 
-放映快捷键：`→` / `空格` 翻页 · `N` 展开口播提词 · `T` 启动 5 分钟计时 · `G` 网格概览 · `F` 全屏。
+放映快捷键为 `→` 或 `空格` 翻页、`N` 展开提词、`T` 计时、`G` 返回概览、`F` 全屏。
 
 ---
 
@@ -42,14 +37,15 @@
 │  ├─ BFP_2027大创预立项答辩_预览版.pdf
 │  ├─ index.html                         # 交互演练总台（放映 + 提词 + 计时）
 │  ├─ export-deck.html                   # 12 页合一编译母稿（PDF/PPTX 导出输入）
-│  ├─ shared/tokens.css                  # 统一视觉变量（纸底/米黄/棕/砖红）
+│  ├─ shared/tokens.css                  # 大叙事源码版视觉变量
+│  ├─ revisions/2026-12-08/             # 两版当日存档与各轮修订
 │  ├─ slides/01-cover.html … 12-appendix.html   # 单页源码
 │  ├─ renders/                           # 单页渲染 PNG + 拼版 + PPTX 还原对照
 │  ├─ design-demos/                      # 19 页多方向样张、gallery 与单文件分享版
 │  ├─ materials/                         # 申请书、答辩通知、综述 PDF、视觉参考原图
 │  └─ scripts/                           # 导出 PDF/PPTX、重绘缩略图、重建离线包
 ├─ research/
-│  ├─ DACHUANG_PRE_DEFENSE_20261214.zh-CN.md    # 口播稿与 Q&A
+│  ├─ DACHUANG_PRE_DEFENSE_20261214.zh-CN.md    # 12-04 口播稿与 Q&A
 │  ├─ *.zh-CN.md                         # 42 份研究/设计/实验说明文档（内容底稿）
 │  ├─ specs/                             # 实验规格说明
 │  ├─ README.md                          # 研究入口总览
@@ -64,7 +60,7 @@
 
 ## 三、使用与重建
 
-**直接使用**：打开 `sites/defense-slides/index.html` 放映；交稿时提交 `.pptx`；审校看 PDF。
+**直接使用**：从上表下载对应版本。以下命令用于重建大叙事源码版的演示产物。
 
 **改稿重建**（Windows / macOS 均可，需 Python 3.11+）：
 
@@ -85,22 +81,20 @@ python sites/defense-slides/scripts/render_final_deck.py
 
 `export_fused_outputs.py` 可选调用 LibreOffice（`soffice`）与 poppler（`pdftoppm`）生成 PPTX→PDF→PNG 的还原验证图；缺这两个系统工具时自动跳过验证、只出 PDF 与 PPTX。若目标文件被阅读器占用，脚本会改写 `*_更新` 副本而不是失败。
 
-字体：正文 `Noto Sans SC`，拉丁数字 `Bahnschrift`；未装 Noto Sans SC 的机器回落到系统 `Microsoft YaHei`（微软雅黑），字号体系已按回落后字宽留余量。
+大叙事源码版在 `shared/tokens.css` 中定义了标题与正文的字体候选。
 
 ---
 
-## 四、视觉与结构规范
+## 四、大叙事源码版结构
 
-- 画布 1920×1080（16:9），44/72/36 px 安全边距，页眉胶囊 + 大标题 + 实心分隔线 + 页脚四段式。
-- 主色：纸底 `#FAF8F4`、米黄 `#EAE4D8`、棕 `#6E533B`、砖红 `#BD2A1E`、墨 `#221E1B`；全部变量集中在 `shared/tokens.css`。
-- 叙事：整场只咬住一个母题「同报并购 70%，值不值得再查一步」，P02 破题、P11 回到同一幕收尾。
-- 描述全部落在「已核验的公开事实 + 团队自有进展」两侧，未把工程链路通过写成预测增益；主讲口径约 4 分 36 秒，为 5 分钟红线留 20–35 秒缓冲。
+- 画布 1920×1080（16:9），采用酒红、暖纸色与金色，样式集中在 `shared/tokens.css`。
+- 主讲从开放域预测智能的研究背景切入，依次介绍研究瓶颈、取证方法、评估设计与实施计划。下表为网页演练台的配速。
 
 | 页 | 内容 | 时长 |
 | --- | --- | --- |
 | P01 | 封面：官方全称、实名团队与导师 | 0:00–0:18 |
-| P02 | 故事破题：同报 70%，该继续查还是马上停 | 0:18–0:55 |
-| P03 | 现实卡点：预测 AI 的三个毛病与切口 | 0:55–1:25 |
+| P02 | 领域背景：预测智能与信息经济学 | 0:18–0:55 |
+| P03 | 领域瓶颈：信源、动态聚合与归因 | 0:55–1:25 |
 | P04 | 总体构想：三层解耦、独立运转 | 1:25–1:52 |
 | P05 | 核心方法：双类配对与等价动作一致 | 1:52–2:22 |
 | P06 | 经管特色：防偷看底牌 + 纸面交易账本 | 2:22–2:50 |
@@ -108,7 +102,7 @@ python sites/defense-slides/scripts/render_final_deck.py
 | P08 | 一年期蓝图：四季推进与中期考核 | 3:16–3:40 |
 | P09 | 预期成果：五项交付与长期图景 | 3:40–4:02 |
 | P10 | 团队与经费：四人分工与预算规划 | 4:02–4:22 |
-| P11 | 首尾呼应：先问值不值得查，再做会算账的预测人 | 4:22–4:36 |
+| P11 | 总结：看清已知、辨明增量、算清净利 | 4:22–4:36 |
 | P12 | 备查卡：专家 2–5 分钟追问速查 | Q&A |
 
 ---

@@ -4,7 +4,23 @@
 
 ## 2026-12-08 答辩修订归档
 
-本次新增 [当日修订归档](sites/defense-slides/revisions/2026-12-08/README.md)，包含 14 个交付文件（8 个 PPTX、6 个 PDF）及版本索引。当前使用版为 12 页紧凑排版稿。以下制作包清单和指纹对应 2026-12-04 快照。
+[当日修订归档](sites/defense-slides/revisions/2026-12-08/README.md)包含 16 个交付文件（9 个 PPTX、7 个 PDF）和版本索引。两版均为 12 页。
+
+| 版本 | 归档文件 | 制作入口 |
+| --- | --- | --- |
+| 预测智能大叙事紧凑版（源码同步） | [PPTX](sites/defense-slides/revisions/2026-12-08/BFP_2027大创预立项答辩_大叙事源码同步版.pptx) · [PDF](sites/defense-slides/revisions/2026-12-08/BFP_2027大创预立项答辩_大叙事源码同步版.pdf) | [源码同步提交](https://github.com/Frank-nju/bfp/commit/abdab5752397f7c95cccb236be7e90490b9e72b5) · [交互演练](sites/defense-slides/index.html) |
+| 更新定稿 · 手工紧凑排版版 | [PPTX](sites/defense-slides/revisions/2026-12-08/BFP_2027大创预立项答辩_更新_紧凑排版.pptx) · [PDF](sites/defense-slides/revisions/2026-12-08/BFP_2027大创预立项答辩_更新_紧凑排版.pdf) | [修订归档](sites/defense-slides/revisions/2026-12-08/README.md) |
+
+当日两版交付文件的 SHA-256：
+
+```text
+708077B64FD91B97A7AF4E25832BB622C5CC472C9DD692AF59078FD68A1CE198  sites/defense-slides/revisions/2026-12-08/BFP_2027大创预立项答辩_大叙事源码同步版.pptx
+D5D3445D28FBA112AF0EC0283846173729DB288EBBFE04B097B67D20EF026E95  sites/defense-slides/revisions/2026-12-08/BFP_2027大创预立项答辩_大叙事源码同步版.pdf
+3CF10819A37FB9C4F4A1212668200A7D56721949F9F0FF4009DAC679A49F1395  sites/defense-slides/revisions/2026-12-08/BFP_2027大创预立项答辩_更新_紧凑排版.pptx
+9BF9AD3061BA67C6609C3E9A281C636C9A0303BB3FB833F462D406203930946A  sites/defense-slides/revisions/2026-12-08/BFP_2027大创预立项答辩_更新_紧凑排版.pdf
+```
+
+下文的一至六节及制作包指纹对应 [2026-12-04 快照](https://github.com/Frank-nju/bfp/tree/d7d5fdfe15f4a6a720d518b8deafba23a663f0cb)。
 
 ## 一、总量
 

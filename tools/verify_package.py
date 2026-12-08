@@ -39,6 +39,7 @@ TEXT_SUFFIX = {".md", ".html", ".py", ".js", ".mjs", ".css", ".json", ".txt", ".
 MD_TARGETS = [
     "README.md",
     "MANIFEST.md",
+    "sites/defense-slides/revisions/2026-12-08/README.md",
     "research/DACHUANG_PRE_DEFENSE_20261214.zh-CN.md",
 ]
 
@@ -67,6 +68,9 @@ def main() -> int:
         text = (ROOT / name).read_text(encoding="utf-8", errors="ignore")
         base = str(Path(name).parent.as_posix())
         refs = re.findall(r'(?:href|src)="([^"]+)"', text)
+        if name == "sites/defense-slides/index.html":
+            # The viewer loads these paths from its slide manifest at runtime.
+            refs += re.findall(r'\b(?:file|thumb):\s*"([^"]+)"', text)
         if name == "README.md":
             refs += re.findall(r"!\[[^\]]*\]\(([^)]+)\)", text)
         for ref in refs:
